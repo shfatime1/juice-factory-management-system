@@ -1,0 +1,10 @@
+kod,ad,tabedir,novbeli,vezifeler,platforma_rolu
+BAS_MUH,Baş mühəndis,,gündüz,Zavodun texniki və istehsal işinə ümumi rəhbərlik; növbə rəislərinin və texniki xidmətin işinə nəzarət; açıq nasazlıqlara və anbar xəbərdarlıqlarına baxış; struktur v1.0 dəyişikliklərinə razılıq,baş_muhendis
+NOV_REIS,Növbə rəisi,BAS_MUH,növbəli,Növbəni açır və bağlayır; operatorların çeklist doldurmasına nəzarət; növbə təhvilini verir və qəbul edir; açıq nasazlıqları növbəti növbəyə ötürür,novbe_reisi
+OPER,Proses operatoru,NOV_REIS,növbəli,Öz postunun qəbul çeklistini doldurur; prosesi izləyir; nasazlıq aşkar edəndə nasazlıq açır; qeydlərini növbə rəisinə bildirir,operator
+ELEKTRIK,Elektrik,BAS_MUH,növbəli,Elektrik nasazlıqlarını qəbul edib həll edir; mühərrik və elektrik avadanlığının profilaktikası; görülən işi nasazlıq kartında bağlayır,elektrik
+AVTOMAT,Avtomatika (KİP) mühəndisi,BAS_MUH,növbəli,"Sensor, aktuator və idarəetmə nasazlıqlarını qəbul edib həll edir; ölçü cihazlarının yoxlanması; nasazlıq kartında iş və səbəb qeyd edir",avtomatika
+MEXANIK,Mexanik,BAS_MUH,növbəli,Mexaniki nasazlıqları qəbul edib həll edir; anbardan ehtiyat hissə götürür; yağlama və planlı baxış; dayanma müddətini nasazlıq kartında göstərir,mexanik
+ANBARDAR,Anbardar,BAS_MUH,gündüz,Ehtiyat hissə və sərf materiallarının mədaxil və məxarici; qalıqların uçotu; minimumdan aşağı qalıq xəbərdarlıqlarına baxış; sifariş siyahısı,anbardar
+LABORANT,Laborant,BAS_MUH,gündüz,Xammal və hazır məhsulun keyfiyyət yoxlaması; gigiyena sinfinə uyğun nəzarət qeydləri; nəticələri növbə rəisinə bildirir,laborant
+ADMIN,Sistem administratoru,BAS_MUH,gündüz,İstifadəçi hesablarını yaradır və rolları təyin edir; platformanın işləməsi və ehtiyat nüsxəsi; istifadəçilərə dəstək,admin
