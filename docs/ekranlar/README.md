@@ -1,0 +1,169 @@
+# B5 — Ekran siyahısı və eskizlər
+
+`[Düymə]` istifadəçi əməlini, `▾` seçim siyahısını göstərir. `Z05`, `P05` və `Z05-PRS-01` repodakı zona, post və qurğu kodlarıdır. Göstərilən ekran icazələri təklifdir və T2 ilə C2 səlahiyyət matrisində təsdiqlənəcək.
+
+## 01. Giriş
+
+**Kim görür** — Bütün istifadəçilər.
+
+```text
+Şirə zavodu platforması
+İstifadəçi adı [________________]
+Parol          [________________]
+                          [Daxil ol]
+Xəta olduqda: istifadəçi adı və ya parol yanlışdır.
+```
+
+## 02. Ana panel
+
+**Kim görür** — Daxil olmuş bütün istifadəçilər. Menyu və qısa yollar rola görə göstərilir.
+
+```text
+Şirə zavodu | Ad soyad · Rol                          [Çıxış]
+[Ana panel] [Rola uyğun bölmələr…]
+Cari növbə və ya rola aid açıq işlər
+[Əsas əməl] [İkinci əməl]
+```
+
+| Rol | Ana paneldə qısa yollar |
+| --- | --- |
+| Proses operatoru | Növbəni qəbul et, nasazlıq aç, öz postuna bax |
+| Növbə rəisi | Cari növbəyə bax, növbəni təhvil ver və ya qəbul et |
+| Mexanik, elektrik, avtomatika mühəndisi | Mənim nasazlıqlarım, qurğu axtar |
+| Anbardar | Qalıqlara bax, mədaxil et, hərəkət tarixçəsinə bax |
+| Laborant | Laboratoriya zonasına və postuna bax |
+| Baş mühəndis | İdarə panelinə, aktiv nasazlıqlara və anbar xəbərdarlıqlarına bax |
+| Sistem administratoru | Hesabların və rolların idarə edilməsi. Bu modul ayrıca dəqiqləşdirilir. |
+
+## 03. Növbə qəbulu və çeklist
+
+**Kim görür** — Proses operatoru öz postunun çeklistini doldurur. Növbə rəisi cari növbədə kimlərin hansı postda olduğunu və çeklist vəziyyətini görür.
+
+```text
+Növbə qəbulu | Briqada · Tarix · Başlama saatı
+Post [P05 · Presləmə postu ▾]
+Çeklist bəndi                        Cavab       Qeyd
+Pres 1 işləyir (Z05-PRS-01)          [Hə] [Yox]  [__________]
+Z20-yə çıxarılan konteyner sayı      [____] ədəd
+[Növbəni qəbul et]                   [Tarixçə]
+```
+
+Çeklist bəndləri və vahidlər seçilmiş postdan gəlir. “Yox” cavabında qeyd məcburidir. Rəqəm tələb edən bənddə ölçü vahidi göstərilir.
+
+## 04. Növbə təhvili
+
+**Kim görür** — Cari növbə rəisi təhvili göndərir. Növbəti növbə rəisi təhvili görür və təsdiqləyir.
+
+```text
+Növbə təhvili | Cari briqada → Növbəti briqada
+İstehsal miqdarı [____] [vahid]  Dayanmalar [____] dəq
+Açıq nasazlıqlar (sistem əlavə edir)        [Karta bax]
+Yarımçıq işlər [___________________________________]
+Növbəti növbəyə qeyd [______________________________]
+[Təhvil ver] / [Təhvili qəbul et]              [Tarixçə]
+```
+
+Əsas düymə təhvilin vəziyyətinə və istifadəçinin növbəsinə görə dəyişir. Təhvil qəbul edilənədək yeni növbə açılmır. Məcburi sahələr C2-də razılaşdırılır.
+
+## 05. Nasazlıqlar
+
+**Kim görür** — Operator öz açdığı qeydləri, texniki heyət ona yönləndirilən işləri, növbə rəisi və baş mühəndis açıq nasazlıqları görür. Anbardar ehtiyat hissə hərəkəti üçün aidiyyəti nasazlığı görə bilir.
+
+```text
+Nasazlıqlar                                 [Nasazlıq aç]
+[Mənim işlərim] [Status ▾] [Zona ▾] [Qurğu ▾] [Axtar]
+Kod | Qurğu | Status | Məsul | Açılma vaxtı | [Karta bax]
+```
+
+“Nasazlıq aç” düyməsi açma səlahiyyəti olan rolda görünür.
+
+## 06. Nasazlıq kartı
+
+**Kim görür** — Operator nasazlığı açır. Təyin edilmiş mexanik, elektrik və ya avtomatika mühəndisi işi qəbul edir və bağlayır. Növbə rəisi və baş mühəndis izləyir. Anbardar bağlı anbar hərəkətini görə bilir.
+
+```text
+Nasazlıq kartı | Kod · Status · Məsul · Açılma vaxtı
+Zona [Z05 ▾] → Qurğu [Z05-PRS-01 ▾] → Komponent [▾]
+Nasazlıq növü [Kataloq ▾]   Dayanma var? [Hə] [Yox]
+Təsvir [___________________________________________]
+[Nasazlığı aç]
+
+Oxşar bağlı nasazlıqlar (F1)       [Mənbə karta bax]
+Ehtiyat hissələr                    [Hissə götür]
+[Qəbul et] → [İcraya başla] → [Bağla]
+Bağlama zamanı: səbəb · görülən iş · dayanma dəqiqəsi
+```
+
+Qəbul, icra və bağlama düymələrinin görünməsi statusdan və roldan asılıdır. Oxşar hallar bölməsində nəticələrin həlli və mənbə kartına keçid göstərilir.
+
+## 07. Anbar qalıqları
+
+**Kim görür** — Anbardar və baş mühəndis. Texniki heyət ehtiyat hissə seçərkən müvafiq qalığı görə bilir.
+
+```text
+Anbar qalıqları                        [Hərəkət tarixçəsi]
+[Material kodu və ya adı ilə axtar] [Yalnız aşağı qalıq]
+Kod | Material | Qalıq | Vahid | Minimum | Rəf | Vəziyyət
+                                             [Mədaxil et]
+```
+
+Minimumdan aşağı qalıq qırmızı rənglə və “Minimumdan aşağı” mətni ilə göstərilir. Qalıq anbar hərəkətlərindən hesablanır.
+
+## 08. Anbar hərəkəti
+
+**Kim görür** — Anbardar mədaxili və tarixçəni görür. Demo ssenarisində mexanik nasazlıq kartından məxaric edir. Digər rolların yazma və təsdiq icazələri C2-də müəyyənləşir.
+
+```text
+Anbar hərəkəti
+Növ [Mədaxil / Məxaric / İnventar düzəlişi ▾]
+Material [Kod və ya ad ▾]    Mövcud qalıq: …
+Miqdar [____] [vahid]        Qeyd [__________________]
+Nasazlıq [kartdan avtomatik] (məxaric zamanı)
+[Yadda saxla] [Ləğv et]
+Tarixçə: Vaxt | Növ | Material | Miqdar | Kim | Nasazlıq
+```
+
+Qalıq minimumdan aşağı düşdükdə anbardar və baş mühəndis xəbərdarlıq alır.
+
+## 09. Struktur
+
+**Kim görür** — Baş mühəndis, növbə rəisi, texniki heyət və işinə aid struktur məlumatına baxan operator. Anbardar komponentin ehtiyat koduna və qalığına baxa bilir.
+
+```text
+Struktur                       [Tag və ya adla axtar]
+[Z05 · Presləmə] → [Z05-PRS-01 · Pres] → [Komponent]
+Komponent kartı
+Kod | Kateqoriya | Texniki atributlar | Mənbə
+Ehtiyat hissə kodu | Qalıq                [Qurğuya qayıt]
+```
+
+## 10. Zavod planı
+
+**Kim görür** — Daxil olmuş istifadəçilər. Nasazlıq və növbə detallarına keçid rola görə göstərilir.
+
+```text
+Zavod planı                                    [Postları göstər]
+İnteraktiv xəritə: [Z04] [Z05 · P05] [Z06] …
+Seçilmiş zona: Z05 · Presləmə
+Funksiya | Gigiyena sinfi | Operator postları | Qurğular
+[Strukturda aç]                 [Açıq nasazlıqlara bax]
+```
+
+D3 üçün zona kartları CSV ilə tutuşdurulur. Yeri məlum olan postlar nöqtə ilə göstərilir. Yeri təsdiqlənməyən post kartda ayrıca qeyd edilir. E8-də xəritəyə canlı vəziyyət və növbədəki operator əlavə olunur.
+
+## 11. İdarə paneli
+
+**Kim görür** — Baş mühəndis.
+
+```text
+İdarə paneli                            [Cari növbə ▾]
+Növbədə kim var?    | Açıq nasazlıqlar (kritikliyə görə)
+Zonalar üzrə dayanma | Anbar və qayda xəbərdarlıqları
+[Növbəyə bax] [Nasazlıqlara bax] [Anbara bax] [Planı aç]
+```
+
+## T2 ilə razılaşdırılacaq məqamlar
+
+- Hər rolun əsas əməlini öz ana panelindən edə bildiyini və hansı modulları oxuya, yaza, yaxud təsdiqləyə bildiyini C2 ilə tutuşdurmaq.
+- Növbə təhvili formasının məcburi sahələrini və istehsal miqdarının vahidini dəqiqləşdirmək.
+- Nasazlıqdan götürülən ehtiyat hissənin məxaricində mexanik və anbardarın icazələrini dəqiqləşdirmək.
