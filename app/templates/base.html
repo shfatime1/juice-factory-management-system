@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Şirə zavodu platforması{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='platform.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="{{ url_for('home') }}">Şirə zavodu</a>
+      {# D4 supplies the signed-in account and navigation allowed for its role. #}
+      {% if account %}
+        <nav aria-label="Əsas menyu">
+          <a href="{{ url_for('home') }}">Ana panel</a>
+          {% for item in navigation | default([]) %}
+            <a href="{{ item.url }}">{{ item.label }}</a>
+          {% endfor %}
+        </nav>
+        <div class="account">
+          <span>{{ account.name }} · {{ account.role }}</span>
+          {% if logout_url %}
+            <form method="post" action="{{ logout_url }}">
+              {% if csrf_token is defined %}
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              {% endif %}
+              <button type="submit">Çıxış</button>
+            </form>
+          {% endif %}
+        </div>
+      {% else %}
+        <a class="header-link" href="{{ url_for('login') }}">Daxil ol</a>
+      {% endif %}
+    </div>
+  </header>
+  <main class="page" id="main">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
