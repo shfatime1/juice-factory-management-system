@@ -1,5 +1,5 @@
 tag,ad,zona_kodu,tip,funksiya,kritiklik,menbe
-tag,Platforma tərəzisi,Z01,TRZ,Gələn meyvənin çəkilməsi,B,plan
+Z01-TRZ-01,Platforma tərəzisi,Z01,TRZ,Gələn meyvənin çəkilməsi,B,plan
 Z01-BNK-01,Qəbul bunkeri,Z01,BNK,Meyvənin boşaldılması və xəttə dozalanması,A,plan
 Z01-KNV-01,Bunker çıxış konveyeri,Z01,KNV,Meyvəni bunkerdən yuma zonasına ötürür,A,fərziyyə
 Z12-SOY-01,Soyuq otaq soyuducu aqreqatı,Z12,SOY,Soyuq saxlama otağının temperaturunu saxlayır,B,fərziyyə
