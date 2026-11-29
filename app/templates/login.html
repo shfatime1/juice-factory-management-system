@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Giriş · Şirə zavodu{% endblock %}
+
+{% block content %}
+  <section class="login-panel" aria-labelledby="login-heading">
+    <h1 id="login-heading">Daxil ol</h1>
+    {% if error %}
+      <p class="form-error" role="alert">{{ error }}</p>
+    {% endif %}
+    {% if not login_action %}
+      <p id="login-status" class="form-note">Giriş hələ aktiv deyil.</p>
+    {% endif %}
+    {# D4 supplies login_action after the POST handler is ready. #}
+    <form method="post"{% if login_action %} action="{{ login_action }}"{% else %} aria-describedby="login-status"{% endif %}>
+      {% if csrf_token is defined %}
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% endif %}
+      <fieldset{% if not login_action %} disabled{% endif %}>
+        <label for="username">İstifadəçi adı</label>
+        <input id="username" name="username" value="{{ username | default('') }}" autocomplete="username" autocapitalize="none" required>
+        <label for="password">Parol</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="primary" type="submit">Daxil ol</button>
+      </fieldset>
+    </form>
+  </section>
+{% endblock %}
