@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Şirə zavodu — izahlı plan</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f7f6f2;--ink:#1f2933;--mut:#66707a;--wall:#23282d;--eq:#fdfdfb;--eqs:#3b4650;--conv:#b8bec4;--pan:#fff;--bd:#d8d5cc;
+--flow:#d1362b;--juice:#e08a1e;--util:#2f7fc9;--waste:#8a5a2b;--staff:#2e9d5b;--door:#8b6f47;
+--intake:#fbe9c4;--proc:#d4eee2;--pack:#d6e7f8;--ware:#e3dff8;--qc:#f9dce7;--util2:#e6e4dd;--wasteb:#ecdac6;--corr:#f1efe8;--cold:#d9edf8;--hyg:#e2f2d3;--pkgs:#eadfca;--bottle:#e6a23c;--pal:#cfa86a;--fin:#7a4bd1;--pkg:#12998f}
+:root[data-theme="dark"]{--bg:#16191c;--ink:#e6e8ea;--mut:#9aa3ab;--wall:#cfd4d8;--eq:#2a3036;--eqs:#aab3bb;--conv:#4d565e;--pan:#1f2327;--bd:#3a4249;
+--flow:#ff6a5c;--juice:#f0a43c;--util:#5aa6ee;--waste:#c99763;--staff:#4fc27f;--door:#c9a56f;
+--intake:#46381a;--proc:#1b4034;--pack:#1d3a58;--ware:#35305a;--qc:#4d2536;--util2:#33373a;--wasteb:#463420;--corr:#23282c;--cold:#1c3f55;--hyg:#26401f;--pkgs:#413726;--bottle:#f0b24f;--pal:#9b7a42;--fin:#a98aff;--pkg:#34cdbf}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 2px;font-weight:600}.sub{color:var(--mut);margin:0 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;font-size:13px}.bar label{cursor:pointer;display:flex;gap:6px;align-items:center}
+svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--bd);border-radius:6px}
+svg *{pointer-events:none}svg .z{pointer-events:all;cursor:pointer;stroke:none}svg .z:hover,svg .z.on{stroke:var(--ink);stroke-width:2}
+.eq{fill:var(--eq);stroke:var(--eqs);stroke-width:1}.tag{font-size:10px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.zl{font-size:11px;font-weight:600;fill:var(--ink)}.dm{font-size:10px;fill:var(--mut);text-anchor:end}
+.rk{fill:none;stroke:var(--eqs);stroke-width:1}.w{stroke:var(--wall);fill:none}
+.pj{fill:none;stroke:var(--juice);stroke-width:3}.pu{fill:none;stroke:var(--util);stroke-width:2;stroke-dasharray:6 3}
+.fl{fill:none;stroke-width:2;stroke-dasharray:7 6;opacity:.85;animation:mv 1.2s linear infinite}.paused .fl{animation-play-state:paused}
+@keyframes mv{to{stroke-dashoffset:-18}}@media(prefers-reduced-motion:reduce){.fl{animation:none}}
+.hide-flow .gf,.hide-pipe .gp,.hide-dim .gd,.hide-tag .tag{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--pan);border:1px solid var(--bd);border-radius:8px;padding:12px 14px}
+.card h2{font-size:15px;margin:0 0 6px;font-weight:600}.card ul{margin:4px 0 0;padding-left:18px}.card p{margin:4px 0}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font-size:12.5px}.lg i{display:inline-block;width:22px;height:11px;border:1px solid var(--eqs);vertical-align:-1px;margin-right:6px}
+button{font:inherit;font-size:12.5px;padding:4px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--pan);color:var(--ink);cursor:pointer}button:hover{border-color:var(--ink)}
+.bar{align-items:center}.sep{width:1px;background:var(--bd);align-self:stretch}#st{color:var(--mut);font-size:12.5px;min-width:56px}svg{cursor:grab}svg:active{cursor:grabbing}
+#wrap{background:var(--bg)}#wrap:fullscreen,#wrap.fsx{overflow:auto;padding:8px}#wrap.fsx{position:fixed;inset:0;z-index:50}#wrap:fullscreen svg,#wrap.fsx svg{height:calc(100vh - 96px)}
+.m-crate{fill:#c9a064;stroke:#6e4e1f;stroke-width:.8}.m-drop{fill:var(--juice);stroke:var(--eq);stroke-width:.6}.m-bottle{fill:var(--bottle);stroke:var(--eqs);stroke-width:.8}.m-carton{fill:#d8b684;stroke:#7a5a28;stroke-width:.8}.m-pallet{fill:var(--pal);stroke:var(--fin);stroke-width:1.4}.m-staff{fill:var(--staff);stroke:var(--eq)}.m-waste{fill:var(--waste)}
+.zc{font-size:11px;font-weight:700;fill:var(--ink);opacity:.8}.pt{font-size:8px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}.hide-post .gpost{display:none}#info .b{display:inline-block;padding:1px 8px;border-radius:10px;border:1px solid var(--bd);font-size:12px;margin-right:6px}</style></head><body><main>
+<h1>Şirə zavodu — izahlı plan</h1>
+<p class="sub">Konseptual plan, təxminən 60 × 36 m (2160 m²)*. Zonaya toxunun: kart CSV fayllarından yığılır. * işarəsi fərziyyə deməkdir.</p>
+<div id="wrap"><div class="bar">
+<button id="bStart">Başla</button><button id="bPause">Dayan</button><button id="bReset">Sıfırla</button><span id="st"></span><i class="sep"></i>
+<button id="zi">Böyüt +</button><button id="zo">Kiçilt −</button><button id="zf">Sığdır</button><button id="fs">Tam ekran</button><button id="thb">Tema: auto</button><i class="sep"></i>
+<button id="ePng">PNG yüklə</button><button id="eSvg">SVG yüklə</button></div>
+<div class="bar">
+<label><input type="checkbox" checked data-l="flow">Marşrut oxları</label>
+<label><input type="checkbox" checked data-l="pipe">Boru xətləri</label>
+<label><input type="checkbox" checked data-l="dim">Ölçülər*</label>
+<label><input type="checkbox" checked data-l="tag">Avadanlıq etiketləri</label>
+<label><input type="checkbox" checked data-l="post">Operator postları</label><span style="color:var(--mut)">Yaxınlaşdırmaq üçün Ctrl + təkər, sürüşdürmək üçün dartın</span></div>
+<svg id="s" viewBox="0 0 940 640" role="img" aria-label="Top-down architectural floor plan of a fruit juice production plant">
+<defs><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="1" opacity=".5"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+<g id="gz"></g><g id="ge"></g><g class="gp" id="gp"></g><g id="gw"></g><g class="gf" id="gf"></g><g id="gm"></g><g id="gl"></g><g class="gd" id="gd"></g>
+</svg></div>
+<div class="bar" id="ex"><span style="color:var(--mut)">Planda yeri olmayan zonalar:</span></div>
+<div class="grid">
+<div class="card" id="info"><h2>Zona seçin</h2><p>Rəngli sahəyə toxunun: kod, sinif, post və qurğular burada görünəcək.</p></div>
+<div class="card"><h2>Şərti işarələr</h2><div class="lg">
+<span><i style="background:var(--intake)"></i>Qəbul və saxlama</span><span><i style="background:var(--proc)"></i>Şirə emalı</span>
+<span><i style="background:var(--pack)"></i>Doldurma və qablaşdırma</span><span><i style="background:var(--ware)"></i>Anbar və göndəriş</span>
+<span><i style="background:var(--qc)"></i>Laboratoriya</span><span><i style="background:var(--util2)"></i>Texniki otaq və ofis</span>
+<span><i style="background:var(--wasteb)"></i>Tullantı yığma</span><span><i style="background:repeating-linear-gradient(45deg,var(--corr),var(--corr) 3px,var(--mut) 3px,var(--mut) 4px)"></i>İşçi dəhlizi</span>
+<span><i style="background:none;border:0;border-top:3px solid var(--flow);height:0;vertical-align:3px"></i>Meyvə və proses axını</span><span><i style="background:none;border:0;border-top:3px solid var(--juice);height:0;vertical-align:3px"></i>Şirə xətti</span>
+<span><i style="background:none;border:0;border-top:2px dashed var(--util);height:0;vertical-align:3px"></i>Buxar, su, CIP</span><span><i style="background:none;border:0;border-top:2px dotted var(--staff);height:0;vertical-align:3px"></i>İşçi marşrutu</span>
+<span><i style="background:var(--conv)"></i>Konveyer</span><span><i style="background:var(--eq);border-radius:8px"></i>Çən və ya maşın</span>
+<span><i style="background:var(--door)"></i>Yükləmə / rulon qapı</span><span><i style="background:none;border:0;border-top:3px solid var(--waste);height:0;vertical-align:3px"></i>Tullantı marşrutu</span>
+<span><i style="background:none;border:0;border-top:3px solid var(--fin);height:0;vertical-align:3px"></i>Hazır məhsul marşrutu</span><span><i style="background:none;border:0;border-top:3px solid var(--pkg);height:0;vertical-align:3px"></i>Qablaşdırma materialı</span>
+<span><i style="background:var(--cold)"></i>Soyuq saxlama</span><span><i style="background:var(--hyg)"></i>Geyim və gigiyena</span><span><i style="background:var(--pkgs)"></i>Qablaşdırma anbarı</span><span><i style="background:#6b4fc7;border-radius:8px"></i>Operator postu</span></div></div>
+<div class="card" style="grid-column:1/-1"><h2>Mənbə və fərziyyələr</h2><p>Kartlardakı məlumat <code>01_zonalar.csv</code> və <code>05_qurgular.csv</code> fayllarından yığılıb. Postlar <code>06_postlar.csv</code>-dəndir. Plan konseptualdır: ölçülər, sahələr və avadanlıq yerləri fərziyyədir (*). Z21–Z23 planda göstərilməyib, kartları düymələrlə açılır. Post nişanlarının yeri (Z03-ün 4 məntəqəsi daxil) təxminidir.</p></div></div>
+<script>
+const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+let tm=0;const TM=['auto','light','dark'];
+const th=()=>{R.dataset.theme=TM[tm]==='auto'?(mq.matches?'dark':'light'):TM[tm];document.getElementById('thb').textContent='Tema: '+TM[tm]};th();mq.addEventListener('change',th);
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+function E(p,t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;$(p).appendChild(e);return e}
+const Z=[
+{c:'intake',x:110,y:100,w:120,h:130,n:1,l:['Raw material','receiving'],name:'Raw material receiving area',dim:'10 × 11 m',eq:['Two truck dock doors','Pallet bay','Intake hopper with tipper','Weigh scale','Inbound conveyor'],note:'Trucks are weighed, inspected and unloaded here. Fruit goes by conveyor into storage.'},
+{c:'intake',x:230,y:100,w:120,h:130,n:2,l:['Raw material','storage'],ly:214,bx:333,by:207,name:'Raw material storage',dim:'10 × 11 m',eq:['Ambient pallet racking','Forklift aisle with conveyor','Cold storage is a separate room (see Cold storage room)'],note:'Buffer for about 1 day of ambient-stable fruit crates*.'},
+{c:'proc',x:350,y:100,w:120,h:130,n:3,l:['Washing &','sorting'],name:'Washing and sorting area',dim:'10 × 11 m',eq:['Flume soak tank','Drum washer','Sorting belt with 4 operator stations'],note:'Dirt and damaged fruit are removed before processing.'},
+{c:'proc',x:470,y:100,w:120,h:130,n:4,l:['Peeling, cutting','& crushing'],lx:492,name:'Peeling, cutting and crushing area',dim:'10 × 11 m',eq:['Peeler','Cutter and destoner','Hammer mill (crusher)','Mash tank','Peel waste chute to yard'],note:'Peel and stones leave through the waste chute in the north wall.'},
+{c:'proc',x:590,y:100,w:120,h:130,n:5,l:['Juice','extraction'],name:'Juice extraction area',dim:'10 × 11 m',eq:['Two screw presses','Juice collection tank','Pomace screw conveyor to yard'],note:'Presses separate juice from pomace. Pomace goes straight to the waste yard.'},
+{c:'proc',x:710,y:100,w:120,h:130,n:6,l:['Filtration'],name:'Filtration area',dim:'10 × 11 m',eq:['Decanter centrifuge','Three ultrafiltration units','Two buffer tanks'],note:'Clarifies the juice and removes fine solids.'},
+{c:'proc',x:710,y:230,w:120,h:150,n:7,l:['Pasteurization'],name:'Pasteurization area',dim:'10 × 12.5 m',eq:['Balance tank','Plate heat exchanger','Serpentine holding tube','Cooling section'],note:'Heat treatment, then cooling to filling temperature.'},
+{c:'pack',x:410,y:230,w:300,h:150,n:8,l:['Filling &','bottling line'],name:'Filling and bottling line',dim:'25 × 12.5 m',eq:['Surge tank','Depalletizer and rinser','Rotary filler','Capper','Inspection unit','Date coder','CIP skid'],note:'Bottles run right to left on the main conveyor at an assumed 6,000 bottles per hour*.'},
+{c:'pack',x:230,y:230,w:180,h:150,n:9,l:['Labeling &','packaging'],lx:238,name:'Labeling and packaging area',dim:'15 × 12.5 m',eq:['Labeler','Case packer','Shrink wrapper','Palletizer'],note:'Pallets leave on a short pallet conveyor that crosses the corridor into the warehouse.'},
+{c:'qc',x:110,y:230,w:120,h:90,l:['Quality control','laboratory'],name:'Quality control laboratory',dim:'10 × 7.5 m',eq:['Lab benches','HPLC and pH/Brix instruments','Fume hood','Sample fridge'],note:'Tests raw fruit, in-process juice and finished batches. Entered from the hygiene station.'},
+{c:'corr',x:110,y:380,w:720,h:24,l:[],name:'Staff corridor',dim:'60 × 2 m',eq:['Staff entry at west end','Utility pipe header overhead','Forklift crossing at the palletizer'],note:'Keeps staff and visitors out of the product path.'},
+{c:'util2',x:110,y:404,w:120,h:64,l:['Office /','control room'],lx:124,name:'Office and control room',dim:'10 × 5.3 m',eq:['SCADA operator desks','Meeting table'],note:'Overlooks the process through the corridor.'},
+{c:'util2',x:110,y:468,w:120,h:64,l:['Utility /','maintenance'],lx:124,name:'Utility and maintenance room',dim:'10 × 5.3 m',eq:['Steam boiler','Air compressor','Chiller','Workshop bench','Direct outside door'],note:'Supplies steam, chilled water and compressed air along the corridor header.'},
+{c:'ware',x:330,y:404,w:230,h:128,n:10,l:['Finished goods','warehouse'],lx:372,name:'Finished goods warehouse',dim:'19 × 10.7 m',eq:['Pallet racking, 2 double rows','Forklift aisle','Pallet entry from the packaging line'],note:'Roughly 200 pallet positions*.'},
+{c:'ware',x:560,y:404,w:270,h:128,n:11,l:['Loading /','dispatch'],lx:568,name:'Loading and dispatch area',dim:'22.5 × 10.7 m',eq:['Four dock doors with levellers','Pallet staging lanes'],note:'Outbound trucks load from the staging lanes.'},
+{c:'wasteb',x:470,y:52,w:240,h:44,l:['Waste collection yard'],lx:476,ly:66,name:'Waste collection area',dim:'20 × 4 m',eq:['Four covered skips','Peel chute inlet','Pomace conveyor inlet'],note:'Outside the building, away from the product path and dock doors.'}];
+Z.push({c:'cold',x:236,y:104,w:108,h:68,l:['Cold storage','(2–6 °C*)'],lx:240,ly:114,name:'Cold storage room',dim:'9 × 5.7 m',eq:['Insulated room with its own door','Two rows of pallet racking','Evaporator and door curtain (not drawn)'],note:'Holds fruit that must be kept cool before processing.'},
+{c:'hyg',x:110,y:320,w:60,h:60,l:['Changing','room'],name:'Staff changing room',dim:'5 × 5 m',eq:['Lockers','Bench','Door to staff corridor'],note:'Staff enter here from the corridor and change into work clothing.'},
+{c:'hyg',x:170,y:320,w:60,h:60,l:['Hygiene','station'],name:'Sanitation and hygiene station',dim:'5 × 5 m',eq:['Two hand-wash sinks','Boot wash','Air shower'],note:'Staff pass through here before the laboratory or the production floor.'},
+{c:'pkgs',x:230,y:404,w:100,h:128,l:['Packaging','material','store'],lx:268,name:'Packaging material store',dim:'8 × 10.7 m',eq:['Pallet racking for bottles, caps, labels and cartons','Own delivery door in the south wall','Route to the palletizer through the corridor'],note:'Kept apart from fruit and finished goods.'});
+const DATA={"Z": {"Z01": {"ad": "Xammalın qəbulu", "sahe": "108.3", "fn": "Yüklər boşaldılır, çəkilir və yoxlanılır", "gi": "Təzə meyvə", "go": "Qəbul edilmiş meyvə", "gs": "xam", "pv": "he"}, "Z02": {"ad": "Xammalın saxlanması", "sahe": "108.3", "fn": "Meyvənin müvəqqəti saxlanması (palet rəfləri)", "gi": "Qəbul edilmiş meyvə", "go": "Emala hazır xammal", "gs": "xam", "pv": "he"}, "Z03": {"ad": "Yuma və çeşidləmə", "sahe": "108.3", "fn": "Çirk yuyulur, yararsız meyvə ayrılır", "gi": "Saxlanmış meyvə", "go": "Təmiz seçilmiş meyvə", "gs": "xam", "pv": "he"}, "Z04": {"ad": "Doğrama və əzmə", "sahe": "108.3", "fn": "Qabıq və çəyirdək ayrılır, meyvə xırdalanır", "gi": "Təmiz meyvə", "go": "Meyvə kütləsi; qabıq tullantısı", "gs": "xam", "pv": "he"}, "Z05": {"ad": "Şirənin çıxarılması", "sahe": "108.3", "fn": "Presləmə ilə şirə bərk qalıqdan ayrılır", "gi": "Meyvə kütləsi", "go": "Xam şirə; pres qalığı", "gs": "xam", "pv": "he"}, "Z06": {"ad": "Filtrasiya", "sahe": "108.3", "fn": "Asılı bərk hissəciklər ayrılır, şirə durulaşdırılır", "gi": "Xam şirə", "go": "Filtrasiya olunmuş şirə", "gs": "xam", "pv": "he"}, "Z07": {"ad": "Pasterizasiya", "sahe": "125.0", "fn": "İdarə olunan istilik emalı və soyutma", "gi": "Filtrasiya olunmuş şirə", "go": "İstilik emalı görmüş şirə", "gs": "temiz", "pv": "he"}, "Z08": {"ad": "Doldurma və bağlama", "sahe": "312.5", "fn": "Butulkalar doldurulur, bağlanır, yoxlanılır və kodlanır", "gi": "İstilik emalı görmüş şirə; boş butulka", "go": "Bağlanmış kodlanmış butulka", "gs": "temiz", "pv": "he"}, "Z09": {"ad": "Etiket və qablaşdırma", "sahe": "187.5", "fn": "Etiket vurulur, qutulara və paletlərə yığılır", "gi": "Doldurulmuş butulka", "go": "Daşınmağa hazır palet", "gs": "temiz", "pv": "he"}, "Z10": {"ad": "Hazır məhsul anbarı", "sahe": "204.4", "fn": "Paletlər partiyalar üzrə yerləşdirilir (palet rəfləri)", "gi": "Qablaşdırılmış palet", "go": "Göndərişə hazır məhsul", "gs": "umumi", "pv": "he"}, "Z11": {"ad": "Yükləmə və göndəriş", "sahe": "240.0", "fn": "Paletlər sifarişlər üzrə yüklənir (4 yükləmə qapısı)", "gi": "Hazır məhsul", "go": "Nəqliyyata yüklənmiş məhsul", "gs": "umumi", "pv": "he"}, "Z12": {"ad": "Soyuq saxlama otağı", "sahe": "51.0", "fn": "Emaldan əvvəl soyudulmalı meyvənin saxlanması (Z02 sahəsinin içindədir)", "gi": "Qəbul edilmiş meyvə", "go": "Soyudulmuş meyvə", "gs": "xam", "pv": "yox"}, "Z13": {"ad": "Qablaşdırma materialı anbarı", "sahe": "88.9", "fn": "Boş butulka, qapaq, etiket və kartonun saxlanması", "gi": "Qablaşdırma materialı (təchizatçıdan)", "go": "Qablaşdırma materialı (qablaşdırma xəttinə)", "gs": "umumi", "pv": "yox"}, "Z14": {"ad": "Keyfiyyət laboratoriyası", "sahe": "75.0", "fn": "pH, Brix və partiya nümunələrinin yoxlanması", "gi": "Meyvə, şirə və hazır məhsul nümunələri", "go": "Analiz nəticəsi", "gs": "umumi", "pv": "he"}, "Z15": {"ad": "Geyim dəyişmə otağı", "sahe": "25.0", "fn": "İşçilər iş geyiminə keçir", "gi": "İşçi (adi geyimdə)", "go": "İşçi (iş geyimində)", "gs": "umumi", "pv": "yox"}, "Z16": {"ad": "Sanitariya və gigiyena məntəqəsi", "sahe": "25.0", "fn": "Əl yuma, ayaqqabı yuma, hava duşu", "gi": "İşçi (iş geyimində)", "go": "Gigiyenik keçidi bitirmiş işçi", "gs": "umumi", "pv": "yox"}, "Z17": {"ad": "İşçi dəhlizi", "sahe": "120.0", "fn": "İşçiləri məhsul yolundan kənarda saxlayır; üstündə texniki boru xətti keçir", "gi": "İşçilər", "go": "İşçilər", "gs": "umumi", "pv": "yox"}, "Z18": {"ad": "Ofis və idarəetmə otağı", "sahe": "53.3", "fn": "SCADA operator məntəqəsi, prosesin izlənməsi", "gi": "Proses məlumatı", "go": "yoxdur", "gs": "umumi", "pv": "he"}, "Z19": {"ad": "Texniki xidmət və təchizat otağı", "sahe": "53.3", "fn": "Buxar qazanı, kompressor, soyuducu qurğu, emalatxana", "gi": "Müəyyən edilməyib", "go": "Buxar; soyuq su; sıxılmış hava", "gs": "umumi", "pv": "yox"}, "Z20": {"ad": "Tullantı yığma sahəsi", "sahe": "73.3", "fn": "Qabıq və pres qalığının yığılması (binadan kənarda)", "gi": "Qabıq və pres qalığı", "go": "Tullantı konteynerləri ilə çıxarılır", "gs": "tullanti", "pv": "yox"}, "Z21": {"ad": "CIP stansiyası", "sahe": "", "fn": "Xətlərin və avadanlığın yuyulması (CIP) üçün məhlulların hazırlanması", "gi": "Su, kimyəvi məhlul", "go": "CIP yuyucu məhlul (Z08 xəttinə)", "gs": "umumi", "pv": "yox"}, "Z22": {"ad": "Kimyəvi maddə anbarı", "sahe": "", "fn": "CIP üçün turşu, qələvi və dezinfeksiya maddələrinin saxlanması", "gi": "Kimyəvi maddə (təchizatçıdan)", "go": "CIP üçün kimyəvi məhlul", "gs": "umumi", "pv": "yox"}, "Z23": {"ad": "Ehtiyat hissə anbarı", "sahe": "", "fn": "Avadanlıq üçün ehtiyat hissələrin saxlanması", "gi": "Ehtiyat hissə (təchizatçıdan)", "go": "Ehtiyat hissə (təmirə)", "gs": "umumi", "pv": "yox"}}, "Q": {"Z01": [["Z01-TRZ-01", "Platforma tərəzisi", "B", "plan"], ["Z01-BNK-01", "Qəbul bunkeri", "A", "plan"], ["Z01-KNV-01", "Bunker çıxış konveyeri", "A", "fərziyyə"]], "Z12": [["Z12-SOY-01", "Soyuq otaq soyuducu aqreqatı", "B", "fərziyyə"]], "Z03": [["Z03-KNV-01", "Yuyucuya qaldırıcı konveyer", "A", "fərziyyə"], ["Z03-YUY-01", "Baraban yuyucu", "A", "plan"], ["Z03-CES-01", "Çeşidləmə lenti", "A", "plan"], ["Z03-NAS-01", "Yuyucu su nasosu", "A", "fərziyyə"]], "Z04": [["Z04-KNV-01", "Qabıq soyana konveyer", "A", "fərziyyə"], ["Z04-QBS-01", "Qabıq soyan maşın", "A", "plan"], ["Z04-KES-01", "Kəsici", "A", "plan"], ["Z04-DYR-01", "Dəyirman (əzici)", "A", "plan"], ["Z04-NAS-01", "Kütlə nasosu", "A", "fərziyyə"]], "Z05": [["Z05-PRS-01", "Pres 1", "B", "plan"], ["Z05-PRS-02", "Pres 2", "B", "plan"], ["Z05-KNV-01", "Pres qalığı konveyeri", "A", "fərziyyə"], ["Z05-NAS-01", "Xam şirə nasosu", "A", "fərziyyə"]], "Z06": [["Z06-DEK-01", "Dekanter", "A", "plan"], ["Z06-UFQ-01", "Ultrafiltrasiya (UF) qurğusu", "A", "plan"], ["Z06-NAS-01", "Filtrat nasosu", "A", "fərziyyə"]], "Z07": [["Z07-IDS-01", "İstilik dəyişdiricisi (pasterizator)", "A", "plan"], ["Z07-CEN-01", "Bufer çəni", "A", "fərziyyə"], ["Z07-NAS-01", "Doldurucu qidalanma nasosu", "A", "fərziyyə"]], "Z08": [["Z08-KNV-01", "Boş butulka konveyeri", "A", "fərziyyə"], ["Z08-DOL-01", "Doldurucu", "A", "plan"], ["Z08-QAP-01", "Qapaq bağlayan", "A", "plan"], ["Z08-KOD-01", "Kodlayıcı (inkjet)", "B", "fərziyyə"], ["Z08-KNV-02", "Dolu butulka konveyeri", "A", "fərziyyə"]], "Z09": [["Z09-ETK-01", "Etiketləyici", "A", "plan"], ["Z09-QUT-01", "Qutulayan", "A", "plan"], ["Z09-PAL-01", "Paletləyici", "B", "plan"], ["Z09-STR-01", "Streç sarıyıcı", "C", "fərziyyə"], ["Z09-KNV-01", "Qutu konveyeri", "A", "fərziyyə"]], "Z19": [["Z19-BXQ-01", "Buxar qazanı", "A", "plan"], ["Z19-KMP-01", "Hava kompressoru", "A", "plan"], ["Z19-SOY-01", "Soyuducu qurğu (çiller)", "A", "plan"], ["Z19-HQR-01", "Hava quruducusu", "B", "fərziyyə"]], "Z21": [["Z21-CIP-01", "CIP stansiyası", "B", "fərziyyə"], ["Z21-NAS-01", "CIP nasosu", "B", "fərziyyə"]], "Z14": [["Z14-REF-01", "Refraktometr (Brix)", "C", "fərziyyə"], ["Z14-PHM-01", "pH-metr", "C", "fərziyyə"]]}, "P": [{"k": "P01", "ad": "Xammalın qəbulu postu", "z": ["Z01"], "n": "1", "v": "OPER"}, {"k": "P02", "ad": "Anbar və yükləmə postu (ortaq)", "z": ["Z02", "Z10", "Z11"], "n": "1", "v": "OPER"}, {"k": "P03", "ad": "Yuma və çeşidləmə postu", "z": ["Z03"], "n": "4", "v": "OPER"}, {"k": "P04", "ad": "Doğrama və əzmə postu", "z": ["Z04"], "n": "1", "v": "OPER"}, {"k": "P05", "ad": "Presləmə postu", "z": ["Z05"], "n": "1", "v": "OPER"}, {"k": "P06", "ad": "Filtrasiya postu", "z": ["Z06"], "n": "1", "v": "OPER"}, {"k": "P07", "ad": "Pasterizasiya postu", "z": ["Z07"], "n": "1", "v": "OPER"}, {"k": "P08", "ad": "Doldurma və bağlama postu", "z": ["Z08"], "n": "1", "v": "OPER"}, {"k": "P09", "ad": "Etiket və qablaşdırma postu", "z": ["Z09"], "n": "1", "v": "OPER"}, {"k": "P10", "ad": "Laboratoriya postu", "z": ["Z14"], "n": "1", "v": "LABORANT"}, {"k": "P11", "ad": "SCADA və idarəetmə postu", "z": ["Z18", "Z12", "Z19", "Z21"], "n": "1", "v": "OPER"}]};const CODE={"Raw material receiving area": "Z01", "Raw material storage": "Z02", "Washing and sorting area": "Z03", "Peeling, cutting and crushing area": "Z04", "Juice extraction area": "Z05", "Filtration area": "Z06", "Pasteurization area": "Z07", "Filling and bottling line": "Z08", "Labeling and packaging area": "Z09", "Finished goods warehouse": "Z10", "Loading and dispatch area": "Z11", "Cold storage room": "Z12", "Packaging material store": "Z13", "Quality control laboratory": "Z14", "Staff changing room": "Z15", "Sanitation and hygiene station": "Z16", "Staff corridor": "Z17", "Office and control room": "Z18", "Utility and maintenance room": "Z19", "Waste collection area": "Z20"};const LBL={"Z01": ["Xammalın", "qəbulu"], "Z02": ["Xammalın", "saxlanması"], "Z03": ["Yuma və", "çeşidləmə"], "Z04": ["Doğrama", "və əzmə"], "Z05": ["Şirənin", "çıxarılması"], "Z06": ["Filtrasiya"], "Z07": ["Pasterizasiya"], "Z08": ["Doldurma və", "bağlama xətti"], "Z09": ["Etiket və", "qablaşdırma"], "Z10": ["Hazır məhsul", "anbarı"], "Z11": ["Yükləmə və", "göndəriş"], "Z12": ["Soyuq saxlama", "(2–6 °C*)"], "Z13": ["Qablaşdırma", "materialı", "anbarı"], "Z14": ["Keyfiyyət", "laboratoriyası"], "Z15": ["Geyim", "otağı"], "Z16": ["Gigiyena"], "Z17": [], "Z18": ["Ofis /", "idarəetmə"], "Z19": ["Texniki", "otaq"], "Z20": ["Tullantı yığma sahəsi"]};
+Z.forEach(z=>{z.code=CODE[z.name];if(LBL[z.code])z.l=LBL[z.code];if(z.code==='Z02')z.ly=196});
+const h=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function card(k){const d=DATA.Z[k],q=DATA.Q[k]||[],ps=DATA.P.filter(p=>p.z.includes(k));
+ const sh=d.sahe?d.sahe+' m²*':'planda yeri yoxdur, sahə yazılmayıb';
+ const nf=p=>' · növbədə '+p.n+' nəfər ('+p.v+')';
+ const po=ps.length?(d.pv==='he'?ps.map(p=>'<b>'+p.k+'</b> · '+h(p.ad)+nf(p)+(p.z.length>1?' (zonalar: '+p.z.join(', ')+')':'')).join('<br>'):'ayrıca post yoxdur, izlənir: '+ps.map(p=>'<b>'+p.k+'</b> · '+h(p.ad)+' (təklif)').join(', ')):'operator postu yoxdur';
+ return '<h2>'+k+' · '+h(d.ad)+'</h2><p><span class="b">Sinif: '+h(d.gs)+'</span><span class="b">Sahə: '+h(sh)+'</span></p><p>'+h(d.fn)+'</p>'
+ +'<p><b>Daxil olan:</b> '+h(d.gi)+'<br><b>Çıxan:</b> '+h(d.go)+'</p><p><b>Operator postu:</b> '+po+'</p><p><b>Qurğular:</b></p>'
+ +(q.length?'<ul>'+q.map(x=>'<li>'+h(x[0])+' — '+h(x[1])+' ('+x[2]+')</li>').join('')+'</ul>':'<p style="color:var(--mut)">Bu zonada 05_qurgular.csv-də qurğu yoxdur.</p>')
+ +'<p style="color:var(--mut);font-size:12px">* Fərziyyə, təsdiqlənmiş spesifikasiya deyil.</p>'}
+const g=$('gz'),inf=$('info');let lock=null,moved=false;
+Z.forEach(z=>{const r=E('gz','rect',{x:z.x,y:z.y,w:0,class:'z',width:z.w,height:z.h,fill:'var(--'+z.c+')',tabindex:0});
+ const show=()=>{inf.innerHTML=card(z.code)};
+ r.onmouseenter=()=>{if(!lock)show()};r.onclick=e=>{e.stopPropagation();if(moved){moved=false;return}document.querySelectorAll('.z.on').forEach(q=>q.classList.remove('on'));lock=z;r.classList.add('on');show()};
+ r.onkeydown=e=>{if(e.key==='Enter')r.onclick(e)};
+ z.l.forEach((t,i)=>E('gl','text',{class:'zl',x:z.lx||z.x+8,y:(z.ly||z.y+14)+i*12},t));
+ if(z.n){const bx=z.bx||z.x+z.w-13,by=z.by||z.y+13;E('gl','circle',{cx:bx,cy:by,r:9,fill:'var(--eq)',stroke:'var(--eqs)'});E('gl','text',{class:'tag',x:bx,y:by},z.n)}
+ E('gd','text',{class:'dm',x:z.x+z.w-4,y:z.y+z.h-4},z.dim);E('gl','text',{class:'zc',x:z.x+4,y:z.y+z.h-5},z.code)});
+document.addEventListener('click',()=>{if(moved){moved=false;return}lock=null;document.querySelectorAll('.z.on').forEach(q=>q.classList.remove('on'))});
+const M=(x,y,w,h,t,o={})=>{E('ge','rect',{class:'eq',x,y,width:w,height:h,rx:o.rx??2});if(t){const a=t.split('|');a.forEach((q,i)=>E('ge','text',{class:'tag',x:x+w/2,y:y+h/2+(i-(a.length-1)/2)*11},q))}};
+const T=(cx,cy,r,t,pos)=>{E('ge','circle',{class:'eq',cx,cy,r});E('ge','rect',{class:'eq',x:cx+r-1,y:cy-2,width:5,height:4});if(pos==='in'){E('ge','text',{class:'tag',x:cx,y:cy},t);return}E('ge','circle',{class:'rk',cx,cy,r:r-2.5,opacity:.6});E('ge','line',{class:'rk',x1:cx-r*.55,y1:cy,x2:cx+r*.55,y2:cy});E('ge','line',{class:'rk',x1:cx,y1:cy-r*.55,x2:cx,y2:cy+r*.55});E('ge','circle',{class:'eq',cx,cy,r:3});if(t)E('ge','text',{class:'tag',x:cx,y:cy+r+9},t)};
+const C=(x1,y1,x2,y2,w=10)=>{[[w+1,'var(--eqs)'],[w-1,'var(--conv)']].forEach(([q,c])=>E('ge','line',{x1,y1,x2,y2,stroke:c,'stroke-width':q}));E('ge','line',{x1,y1,x2,y2,stroke:'var(--eqs)','stroke-width':w-3,'stroke-dasharray':'1 5',opacity:.4})};
+const K=(x,y,w,h,n=1,gap=13)=>{for(let i=0;i<n;i++){const yy=y+i*gap;E('ge','rect',{class:'rk',x,y:yy,width:w,height:h-1});for(let k=x+12,j=0;k<=x+w;k+=12,j++){E('ge','line',{class:'rk',x1:k,y1:yy,x2:k,y2:yy+h-1});if(j%3!==2)E('ge','rect',{x:k-10,y:yy+2,width:8,height:h-5,fill:'var(--pal)',opacity:.85})}}};
+const P=(d,c,p='gp')=>E(p,'path',{class:c,d});
+const L=(x,y,t)=>E('ge','text',{class:'tag',x,y},t);
+const ROT=(cx,cy,r,t)=>{E('ge','circle',{class:'eq',cx,cy,r});for(let a=0;a<12;a++){const q=a*Math.PI/6;E('ge','circle',{class:'eq',cx:cx+Math.cos(q)*(r-5),cy:cy+Math.sin(q)*(r-5),r:2.4,fill:'var(--bottle)'})}E('ge','circle',{class:'eq',cx,cy,r:r*.58});if(t)E('ge','text',{class:'tag',x:cx,y:cy},t)};
+const F=(x,y)=>{E('ge','rect',{class:'eq',x,y,width:14,height:9,rx:2});E('ge','line',{class:'rk',x1:x+14,y1:y+2,x2:x+23,y2:y+2});E('ge','line',{class:'rk',x1:x+14,y1:y+7,x2:x+23,y2:y+7})};
+const PR=(x,y)=>{M(x,y,46,28,'Press');[3,6,37,40].forEach(k=>E('ge','line',{class:'rk',x1:x+k,y1:y+3,x2:x+k+3,y2:y+25,opacity:.5}))};
+const CH=(x,y,d,c)=>E('gf','path',{d:'M-4-4L4 0L-4 4z',fill:c,transform:`translate(${x} ${y}) rotate(${d})`});
+const MV=(p,n,dur,t,a)=>{for(let i=0;i<n;i++){const e=E('gm',t,a),m=document.createElementNS(NS,'animateMotion');m.setAttribute('path',p);m.setAttribute('dur',dur+'s');m.setAttribute('begin','-'+(i*dur/n).toFixed(2)+'s');m.setAttribute('repeatCount','indefinite');e.appendChild(m)}};
+/* walls */
+function W(x1,y1,x2,y2,gaps,w){const h=y1===y2,a=h?x1:y1,b=h?x2:y2;let p=a,d='';[...gaps,[b,b]].forEach(([s,e])=>{if(s>p)d+=h?`M${p} ${y1}H${s}`:`M${x1} ${p}V${s}`;p=e});E('gw','path',{class:'w',d,'stroke-width':w})}
+W(110,100,830,100,[[476,490],[660,680]],7);W(110,532,830,532,[[236,262],[595,625],[660,690],[725,755],[790,820]],7);
+W(110,100,110,532,[[140,168],[196,224],[384,400],[496,522]],7);W(830,100,830,532,[],7);
+[[230,100,230,230,[[165,195]]],[350,100,350,230,[[165,195]]],[470,100,470,230,[[165,195]]],[590,100,590,230,[[165,195]]],[710,100,710,230,[[165,195]]],
+[710,230,710,380,[[288,318]]],[410,230,410,380,[[304,334]]],[230,230,230,380,[[318,334]]],[230,404,230,532,[]],[560,404,560,532,[[474,500]]],
+[110,230,830,230,[[770,810]]],[110,380,830,380,[[120,148],[236,262],[346,370],[420,446]]],[110,404,830,404,[[150,176],[236,262],[346,370],[700,726]]],[110,468,230,468,[]],[330,404,330,532,[]],[170,320,170,380,[[342,362]]],[110,320,230,320,[[186,212]]]].forEach(a=>W(...a,3));W(236,104,344,104,[],3);W(236,104,236,172,[],3);W(344,104,344,172,[],3);W(236,172,344,172,[[284,310]],3);
+/* doors */
+const D=(x,y,l,v,s)=>{if(v){E('gw','path',{class:'w','stroke-width':1,d:`M${x} ${y}h${s*l}M${x} ${y+l}A${l} ${l} 0 0 ${s>0?1:0} ${x+s*l} ${y}`})}else{E('gw','path',{class:'w','stroke-width':1,d:`M${x} ${y}v${s*l}M${x+l} ${y}A${l} ${l} 0 0 ${s>0?0:1} ${x} ${y+s*l}`})}};
+D(110,384,16,1,1);D(110,496,26,1,1);D(120,380,28,0,-1);D(150,404,26,0,1);
+[[140,168],[196,224]].forEach(([a,b])=>{E('gw','rect',{x:107,y:a,width:6,height:b-a,fill:'var(--door)'});const y=(a+b)/2;E('gw','rect',{x:36,y:y-14,width:56,height:28,rx:2,fill:'var(--conv)',stroke:'var(--eqs)'});E('gw','rect',{x:16,y:y-11,width:18,height:22,rx:3,fill:'var(--eq)',stroke:'var(--eqs)'});E('gw','rect',{x:92,y:y-8,width:18,height:16,fill:'var(--door)'})});
+[[595,625],[660,690],[725,755],[790,820]].forEach(([a,b])=>{E('gw','rect',{x:a,y:529,width:b-a,height:6,fill:'var(--door)'});E('gw','rect',{x:a+2,y:518,width:b-a-4,height:11,fill:'var(--eq)',stroke:'var(--eqs)'});const c=(a+b)/2;E('gw','rect',{x:c-14,y:538,width:28,height:56,rx:2,fill:'var(--conv)',stroke:'var(--eqs)'});E('gw','rect',{x:c-11,y:596,width:22,height:18,rx:3,fill:'var(--eq)',stroke:'var(--eqs)'})});
+E('gw','rect',{x:110,y:380,width:720,height:24,fill:'url(#ht)',opacity:.45});
+[[476,490],[660,680]].forEach(([a,b])=>E('gw','rect',{x:a,y:97,width:b-a,height:6,fill:'var(--door)'}));
+/* waste yard bins */
+[500,548,596,644].forEach(x=>{M(x,72,38,20,'',1);E('ge','line',{class:'rk',x1:x,y1:72,x2:x+38,y2:92});E('ge','line',{class:'rk',x1:x+38,y1:72,x2:x,y2:92})});
+C(158,180,628,180);C(700,320,264,320,8);C(264,320,264,340,8);C(296,362,358,362,8);C(358,362,358,426,8);
+/* receiving */
+E('ge','rect',{x:118,y:140,width:60,height:26,class:'rk','stroke-dasharray':'3 3'});L(148,153,'Pallet bay');M(124,168,34,24,'Hopper');M(176,200,44,22,'Scale');
+/* cold room, ambient racking */
+K(242,134,96,13,2,15);K(240,184,100,13,1);
+/* washing */
+M(358,138,34,26,'Flume');E('ge','ellipse',{class:'rk',cx:419,cy:180,rx:21,ry:9,opacity:.5});M(396,168,46,24,'Drum');M(366,198,94,18,'Sorting belt');[374,394].forEach(x=>E('ge','circle',{cx:x,cy:222,r:3,fill:'var(--staff)'}));
+/* peeling, cutting, crushing */
+T(514,159,16,'Peeler','in');M(480,192,40,26,'Cutter');T(562,159,16,'Mill','in');T(562,208,13,'');L(531,203,'Mash');L(531,214,'tank');
+E('ge','path',{d:'M498 156H482V100',stroke:'var(--waste)','stroke-width':4,fill:'none'});
+/* extraction */
+PR(610,138);PR(610,194);T(682,208,13,'Tank','in');E('ge','path',{d:'M656 152H668V100',stroke:'var(--waste)','stroke-width':4,fill:'none'});
+/* filtration */
+T(742,154,14,'Decanter');[770,786,802].forEach(x=>M(x,136,12,34,''));L(792,181,'UF units');T(742,210,15,'B1','in');T(792,210,15,'B2','in');
+/* pasteurization */
+T(800,276,13,'');L(755,276,'Balance');M(722,292,70,22,'');[730,738,746,754,762,770,778].forEach(x=>E('ge','line',{class:'rk',x1:x,y1:292,x2:x,y2:314}));L(757,325,'Plate HX');
+E('ge','path',{class:'rk','stroke-width':4,d:'M724 338H814V350H724V362H814'});L(768,374,'Holding tube');
+/* filling */
+T(684,270,14,'Surge','in');M(672,304,28,32,'Depal');ROT(630,320,27,'Filler');M(562,308,24,24,'Cap');M(506,306,32,28,'Insp.');M(460,309,28,22,'Code');M(500,350,56,20,'CIP skid');
+/* labeling and packaging */
+M(370,305,30,30,'Label');M(322,303,40,34,'Case|packer');M(278,304,36,32,'Wrap');M(238,338,58,38,'Palletizer');
+/* QC lab */
+M(114,264,12,48,'');M(140,268,44,22,'Island');M(140,298,44,14,'HPLC');M(196,262,26,22,'Fridge');M(190,290,34,26,'Hood');
+/* changing room and hygiene station */
+M(114,350,36,9,'');[122,130,138,146].forEach(x=>E('ge','line',{class:'rk',x1:x,y1:350,x2:x,y2:359}));M(150,364,14,6,'');
+[186,200].forEach(x=>E('ge','circle',{class:'eq',cx:x,cy:370,r:4.5}));M(208,356,16,12,'');[212,216,220].forEach(x=>E('ge','line',{class:'rk',x1:x,y1:358,x2:x,y2:366}));M(178,352,16,12,'');[182,186,190].forEach(x=>E('ge','line',{class:'rk',x1:x,y1:354,x2:x,y2:362}));
+/* office, utility, stores */
+M(134,438,40,16,'SCADA');M(182,436,40,24,'Table');T(140,514,11,'B','in');M(160,498,28,30,'Air|comp');M(194,498,30,30,'Chill');
+K(268,450,58,13,4,15);K(344,446,176,13,2,15);K(344,494,176,13,2,15);F(430,478);
+[585,650,715,780].forEach(x=>{E('ge','rect',{class:'rk','stroke-dasharray':'3 3',x,y:440,width:44,height:22});for(let k=0;k<4;k++)E('ge','rect',{x:x+3+k*10,y:444,width:8,height:14,fill:'var(--pal)',opacity:.85})});L(700,431,'Staging lanes');F(700,496);
+E('gw','rect',{x:236,y:529,width:26,height:6,fill:'var(--door)'});E('gw','rect',{x:239,y:538,width:20,height:36,rx:2,fill:'var(--conv)',stroke:'var(--eqs)'});E('gw','rect',{x:241,y:576,width:16,height:14,rx:3,fill:'var(--eq)',stroke:'var(--eqs)'});
+/* pipelines */
+P('M695 210H727','pj');P('M757 210H777','pj');P('M792 225V292','pj');P('M722 302H684V284','pj');P('M670 270H630V293','pj');
+P('M120 468V383H790','pu');P('M770 383V370','pu');P('M528 383V370','pu');
+/* routes: markers only where no equipment sits */
+[196,262,322,372,456,520,604].forEach(x=>CH(x,180,0,'var(--flow)'));CH(297,167,-90,'var(--flow)');
+[594,550,495,436,405].forEach(x=>CH(x,320,180,'var(--fin)'));CH(330,362,0,'var(--fin)');CH(358,420,90,'var(--fin)');
+E('gf','path',{class:'fl',stroke:'var(--fin)',d:'M358 430V438H540V486H805'});[[440,438,0],[540,462,90],[640,486,0],[730,486,0]].forEach(q=>CH(...q,'var(--fin)'));
+[610,675,740,805].forEach(x=>{E('gf','path',{class:'fl',stroke:'var(--fin)',d:`M${x} 490V516`});CH(x,503,90,'var(--fin)')});
+E('gf','path',{class:'fl',stroke:'var(--pkg)',d:'M249 530V382'});CH(249,505,-90,'var(--pkg)');CH(249,440,-90,'var(--pkg)');
+E('gf','path',{d:'M60 392H560',stroke:'var(--staff)','stroke-width':2,'stroke-dasharray':'2 5','stroke-linecap':'round',fill:'none'});[150,300,450].forEach(x=>CH(x,392,0,'var(--staff)'));[[134,372,-90],[166,352,0],[199,327,-90],[224,326,0]].forEach(q=>CH(...q,'var(--staff)'));
+CH(482,112,-90,'var(--waste)');CH(668,112,-90,'var(--waste)');
+const tx=(x,y,t,st)=>E('gl','text',{class:'dm',x,y,style:'text-anchor:start'+(st||'')},t);
+tx(600,401,'Staff corridor, 2 m');tx(40,378,'Staff entry');tx(28,132,'Intake docks');tx(560,626,'Dispatch docks');tx(200,597,'Packaging delivery');
+E('gl','rect',{x:20,y:560,width:176,height:68,fill:'none',stroke:'var(--eqs)'});E('gl','text',{class:'zl',x:28,y:577},'Juice plant – ground floor');tx(28,591,'Concept layout, 1 m = 12 px');tx(28,605,'Not for construction');tx(28,619,'* illustrative assumptions');
+E('gl','path',{d:'M905 22L898 44L905 39L912 44z',fill:'var(--ink)'});E('gl','text',{class:'tag',x:905,y:55},'N');
+E('gl','rect',{x:850,y:592,width:30,height:6,fill:'var(--ink)'});E('gl','rect',{x:880,y:592,width:30,height:6,fill:'none',stroke:'var(--ink)'});E('gl','text',{class:'tag',x:850,y:608},'0');E('gl','text',{class:'tag',x:910,y:608},'5 m');
+/* moving items */
+MV('M150 180H626',8,24,'rect',{class:'m-crate',x:-4.5,y:-3,width:9,height:6,rx:1});
+MV('M695 210H792V302H684V284',7,12,'circle',{class:'m-drop',r:2.6});MV('M670 270H630V293',3,4,'circle',{class:'m-drop',r:2.6});
+MV('M700 320H364',9,14,'circle',{class:'m-bottle',r:3.2});MV('M344 320H264V340',3,6,'rect',{class:'m-carton',x:-4,y:-4,width:8,height:8});
+MV('M296 362H358V438H540V486H805',5,26,'rect',{class:'m-pallet',x:-7,y:-5,width:14,height:10,rx:1});
+MV('M249 528V382',3,9,'rect',{class:'m-carton',x:-4,y:-4,width:8,height:8});MV('M60 392H134V354H170',2,10,'circle',{class:'m-staff',r:3});
+MV('M498 156H482V100',3,5,'rect',{class:'m-waste',x:-2.5,y:-2.5,width:5,height:5});MV('M656 152H668V100',3,5,'rect',{class:'m-waste',x:-2.5,y:-2.5,width:5,height:5});
+/* DIMENSIONS */
+const dl=(x1,y1,x2,y2,t,tx,ty,rot)=>{E('gd','path',{d:`M${x1} ${y1}L${x2} ${y2}M${x1-(y1==y2?0:4)} ${y1-(y1==y2?4:0)}h${y1==y2?0:8}v${y1==y2?8:0}M${x2-(y1==y2?0:4)} ${y2-(y1==y2?4:0)}h${y1==y2?0:8}v${y1==y2?8:0}`,stroke:'var(--mut)','stroke-width':1,fill:'none'});E('gd','text',{class:'dm',x:tx,y:ty,style:'text-anchor:middle;font-size:11px',transform:rot?`rotate(90 ${tx} ${ty})`:''},t)};
+dl(110,30,830,30,'',470,22);E('gd','text',{class:'dm',x:470,y:24,style:'text-anchor:middle;font-size:11px'},'60 m');
+E('gd','path',{d:'M880 100V532M876 100h8M876 532h8',stroke:'var(--mut)','stroke-width':1,fill:'none'});E('gd','text',{class:'dm',x:894,y:316,style:'text-anchor:middle;font-size:11px',transform:'rotate(90 894 316)'},'36 m');
+document.querySelectorAll('.bar input').forEach(i=>i.onchange=()=>$('s').classList.toggle('hide-'+i.dataset.l,!i.checked));
+const svg=$('s'),wrap=$('wrap');let vb={x:0,y:0,w:940,h:640},drag=null,DL=null;
+(window.claude&&claude.use?claude.use('downloads'):Promise.resolve(null)).then(d=>DL=d,()=>{});
+const ap=()=>{svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);svg.style.touchAction=vb.w<939?'none':'pan-y'};
+const cl=()=>{vb.x=Math.min(940-vb.w,Math.max(0,vb.x));vb.y=Math.min(640-vb.h,Math.max(0,vb.y))};
+function zoom(f,rx=.5,ry=.5){const nw=Math.min(940,Math.max(190,vb.w/f)),nh=nw*640/940;vb.x+=(vb.w-nw)*rx;vb.y+=(vb.h-nh)*ry;vb.w=nw;vb.h=nh;cl();ap()}
+$('zi').onclick=()=>zoom(1.3);$('zo').onclick=()=>zoom(1/1.3);$('zf').onclick=()=>{vb={x:0,y:0,w:940,h:640};ap()};
+svg.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey||vb.w<939||document.fullscreenElement||wrap.classList.contains('fsx')))return;e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY<0?1.2:1/1.2,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)},{passive:false});
+svg.addEventListener('pointerdown',e=>{if(e.button===0)drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y}});
+addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect(),dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;if(vb.w<939){vb.x=drag.vx-dx*vb.w/r.width;vb.y=drag.vy-dy*vb.h/r.height;cl();ap()}});
+addEventListener('pointerup',()=>{drag=null;setTimeout(()=>moved=false,0)});
+const play=on=>{on?svg.unpauseAnimations():svg.pauseAnimations();svg.classList.toggle('paused',!on);$('st').textContent=on?'İşləyir':'Dayandı'};
+$('bStart').onclick=()=>play(true);$('bPause').onclick=()=>play(false);
+$('bReset').onclick=()=>{svg.setCurrentTime(0);svg.querySelectorAll('.fl').forEach(p=>{p.style.animation='none';p.getBoundingClientRect();p.style.animation=''});play(false);$('st').textContent='Reset'};
+play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await wrap.requestFullscreen()}catch(e){wrap.classList.toggle('fsx')}};
+$('thb').onclick=()=>{tm=(tm+1)%3;th()};
+function expo(kind){if(!DL){$('st').textContent='Export unavailable here';return}
+const c=svg.cloneNode(true);c.removeAttribute('style');c.removeAttribute('class');c.setAttribute('viewBox','0 0 940 640');c.setAttribute('width',1880);c.setAttribute('height',1280);c.setAttribute('xmlns',NS);c.querySelectorAll('[tabindex]').forEach(z=>z.removeAttribute('tabindex'));
+const css=[...document.styleSheets[0].cssRules].filter(r=>/^\.(eq|tag|zl|dm|rk|w|pj|pu|fl|m-\w+)(?![\w-])/.test(r.selectorText||'')).map(r=>r.cssText).join('');
+const bg=document.createElementNS(NS,'rect');bg.setAttribute('width',940);bg.setAttribute('height',640);bg.setAttribute('fill','var(--bg)');c.insertBefore(bg,c.firstChild);
+const cs=getComputedStyle(R);let x='<?xml version="1.0" encoding="UTF-8"?>'+new XMLSerializer().serializeToString(c).replace('</defs>','</defs><style>'+css+'</style>');
+x=x.replace(/var\(--([\w-]+)\)/g,(m,n)=>cs.getPropertyValue('--'+n).trim()||m);
+const ok=()=>{$('st').textContent='Saved'},no=()=>{$('st').textContent='Not saved'};
+if(kind==='svg')DL.save({filename:'juice-plant-floor-plan.svg',data:x}).then(ok,no);
+else{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=1880;cv.height=1280;cv.getContext('2d').drawImage(im,0,0,1880,1280);cv.toBlob(b=>DL.save({filename:'juice-plant-floor-plan.png',data:b}).then(ok,no),'image/png')};im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x)}}
+$('ePng').onclick=()=>expo('png');$('eSvg').onclick=()=>expo('svg');
+
+const gq=document.createElementNS(NS,'g');gq.setAttribute('id','gpost');gq.setAttribute('class','gpost');$('s').appendChild(gq);
+const ZB={};Z.forEach(z=>ZB[z.code]=z);
+const PP={P02:[[560,470]],P10:[[190,296]],P11:[[214,424]],P04:[[556,135]],P03:[[370,226],[394,226],[418,226],[442,226]]};
+DATA.P.forEach(p=>{const z=ZB[p.z[0]],pts=PP[p.k]||[[z.x+z.w/2,z.y+z.h-34]];
+ pts.forEach(q=>{E('gpost','circle',{cx:q[0],cy:q[1],r:p.k==='P03'?5:10,fill:'#6b4fc7',stroke:'#fff','stroke-width':1.5});
+  if(p.k!=='P03')E('gpost','text',{class:'pt',x:q[0],y:q[1]},p.k)});
+});
+['Z21','Z22','Z23'].forEach(k=>{const b=document.createElement('button');b.textContent=k+' '+DATA.Z[k].ad;
+ b.onclick=e=>{e.stopPropagation();lock=null;document.querySelectorAll('.z.on').forEach(q=>q.classList.remove('on'));inf.innerHTML=card(k)};$('ex').appendChild(b)});
+</script></main></body></html>
