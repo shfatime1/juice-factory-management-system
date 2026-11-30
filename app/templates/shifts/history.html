@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Növbə tarixçəsi · Şirə zavodu{% endblock %}
+
+{% block content %}
+  <section class="shift-section">
+    <h1>Növbə tarixçəsi</h1>
+    <div class="shift-table">
+      <table>
+        <thead><tr><th scope="col">Briqada</th><th scope="col">Başlama</th><th scope="col">Bitmə</th><th scope="col">Status</th><th scope="col">Təhvil</th></tr></thead>
+        <tbody>
+          {% for shift in shifts %}
+            <tr>
+              <td>{{ shift.team }}</td><td>{{ shift.starts_at }}</td><td>{{ shift.ends_at or '—' }}</td><td>{{ shift.status }}</td>
+              <td>{% if shift.url %}<a href="{{ shift.url }}">Təhvilə bax</a>{% else %}—{% endif %}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5">Növbə tarixçəsi boşdur.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

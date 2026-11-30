@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Növbə paneli · Şirə zavodu{% endblock %}
+
+{% block content %}
+  <section class="shift-section">
+    <h1>Növbə paneli</h1>
+    {% if shift %}
+      <p>{{ shift.team }} · {{ shift.starts_at }} · {{ shift.status }}</p>
+      <div class="shift-table">
+        <table>
+          <thead><tr><th scope="col">Post</th><th scope="col">İşçi</th><th scope="col">Çeklist</th></tr></thead>
+          <tbody>
+            {% for row in assignments %}
+              <tr><td>{{ row.post }}</td><td>{{ row.worker }}</td><td>{{ row.checklist_status }}</td></tr>
+            {% else %}
+              <tr><td colspan="3">Post təyinatı yoxdur.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p>Açıq növbə yoxdur.</p>
+    {% endif %}
+    <div class="shift-actions">
+      {% for action in actions %}
+        <a class="shift-action" href="{{ action.url }}">{{ action.label }}</a>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Növbə qəbulu · Şirə zavodu{% endblock %}
+
+{% block content %}
+  <section class="shift-section">
+    <h1>Növbə qəbulu</h1>
+    <p>{{ shift.team }} · {{ shift.starts_at }}</p>
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    <form class="shift-form" method="get" action="{{ checklist_url }}">
+      <label for="post_kodu">Operator postu</label>
+      <select id="post_kodu" name="post_kodu" required>
+        <option value="">Post seç</option>
+        {% for post in posts %}
+          <option value="{{ post.kod }}"{% if post.kod == selected_post %} selected{% endif %}>{{ post.kod }} · {{ post.ad }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Çeklisti göstər</button>
+    </form>
+    {% if selected_post and items %}
+      <form class="shift-form" method="post" action="{{ submit_url }}" id="shift-checklist">
+        {% if csrf_token is defined %}
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% endif %}
+        <input type="hidden" name="post_kodu" value="{{ selected_post }}">
+        {% for item in items %}
+          <fieldset class="checklist-item">
+            <legend>{{ item.sira }}. {{ item.bend }}</legend>
+            {% if item.cavab_tipi == 'he_yox' %}
+              <div class="shift-actions">
+                <label><input type="radio" name="cavab_{{ item.sira }}" value="he"{% if item.answer == 'he' %} checked{% endif %} required> Hə</label>
+                <label><input type="radio" name="cavab_{{ item.sira }}" value="yox"{% if item.answer == 'yox' %} checked{% endif %} required> Yox</label>
+              </div>
+              <label for="qeyd-{{ item.sira }}">Qeyd (“Yox” cavabında məcburidir)</label>
+              <textarea id="qeyd-{{ item.sira }}" name="qeyd_{{ item.sira }}" rows="2"{% if item.answer == 'yox' %} required{% endif %}>{{ item.note | default('') }}</textarea>
+            {% elif item.cavab_tipi == 'reqem' %}
+              <label for="cavab-{{ item.sira }}">Cavab{% if item.vahid %} ({{ item.vahid }}){% endif %}</label>
+              <input id="cavab-{{ item.sira }}" name="cavab_{{ item.sira }}" type="number" step="any" value="{{ item.answer | default('') }}" required>
+            {% endif %}
+          </fieldset>
+        {% endfor %}
+        <button class="primary" type="submit">Növbəni qəbul et</button>
+      </form>
+      <script src="{{ url_for('static', filename='shift-checklist.js') }}" defer></script>
+    {% elif selected_post %}
+      <p>Bu post üçün çeklist bəndi yoxdur.</p>
+    {% endif %}
+  </section>
+{% endblock %}

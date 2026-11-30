@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Növbə təhvili · Şirə zavodu{% endblock %}
+
+{% block content %}
+  <section class="shift-section">
+    <h1>Növbə təhvili</h1>
+    <p>{{ handoff.from_team }} → {{ handoff.to_team }}</p>
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    <h2>Açıq nasazlıqlar</h2>
+    <ul>
+      {% for fault in open_faults %}
+        <li>{% if fault.url %}<a href="{{ fault.url }}">{{ fault.label }}</a>{% else %}{{ fault.label }}{% endif %}</li>
+      {% else %}
+        <li>Açıq nasazlıq yoxdur.</li>
+      {% endfor %}
+    </ul>
+    {% if submit_url %}
+      <form class="shift-form" method="post" action="{{ submit_url }}">
+        {% if csrf_token is defined %}
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% endif %}
+        <label for="istehsal-miqdari">İstehsal miqdarı{% if handoff.unit %} ({{ handoff.unit }}){% endif %}</label>
+        <input id="istehsal-miqdari" name="istehsal_miqdari" type="number" min="0" step="any" value="{{ handoff.output | default('') }}" required>
+        <label for="dayanma-deqiqesi">Dayanmalar (dəqiqə)</label>
+        <input id="dayanma-deqiqesi" name="dayanma_deqiqesi" type="number" min="0" step="1" value="{{ handoff.downtime | default('') }}" required>
+        <label for="yarimciq-isler">Yarımçıq işlər</label>
+        <textarea id="yarimciq-isler" name="yarimciq_isler" rows="3">{{ handoff.unfinished | default('') }}</textarea>
+        <label for="novbeti-novbeye-qeyd">Növbəti növbəyə qeyd</label>
+        <textarea id="novbeti-novbeye-qeyd" name="novbeti_novbeye_qeyd" rows="3">{{ handoff.note | default('') }}</textarea>
+        <button class="primary" type="submit">Təhvil ver</button>
+      </form>
+    {% else %}
+      <dl>
+        <dt>İstehsal miqdarı</dt><dd>{{ handoff.output }} {{ handoff.unit }}</dd>
+        <dt>Dayanmalar</dt><dd>{{ handoff.downtime }} dəq</dd>
+        <dt>Yarımçıq işlər</dt><dd>{{ handoff.unfinished or '—' }}</dd>
+        <dt>Növbəti növbəyə qeyd</dt><dd>{{ handoff.note or '—' }}</dd>
+      </dl>
+      {% if accept_url %}
+        <form method="post" action="{{ accept_url }}">
+          {% if csrf_token is defined %}
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% endif %}
+          <button class="primary" type="submit">Təhvili qəbul et</button>
+        </form>
+      {% endif %}
+    {% endif %}
+  </section>
+{% endblock %}

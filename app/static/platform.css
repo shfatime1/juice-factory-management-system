@@ -82,3 +82,27 @@ button { cursor: pointer; }
 .primary { background: var(--action); border-color: var(--action); color: #fff; font-weight: 650; }
 :disabled { cursor: default; opacity: .65; }
 :focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+
+.shift-section { max-width: 52rem; }
+.shift-form { display: grid; gap: .5rem; max-width: 38rem; margin-block: 1rem; }
+.shift-form :is(input, select, textarea, button) { margin: 0; }
+.shift-form :is(select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: .625rem .875rem;
+  border: 1px solid var(--border);
+  border-radius: .375rem;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+
+.shift-form > button { justify-self: start; }
+.checklist-item { padding: .75rem; border: 1px solid var(--border); border-radius: .375rem; }
+.checklist-item legend { font-weight: 600; }
+.shift-actions { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.shift-actions label, .shift-action { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; }
+.shift-actions input { width: auto; min-height: 0; }
+.shift-table { overflow-x: auto; }
+.shift-table table { width: 100%; border-collapse: collapse; background: var(--panel); }
+.shift-table :is(th, td) { padding: .625rem; border-bottom: 1px solid var(--border); text-align: start; }

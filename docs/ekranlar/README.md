@@ -167,3 +167,16 @@ Zonalar üzrə dayanma | Anbar və qayda xəbərdarlıqları
 - Hər rolun əsas əməlini öz ana panelindən edə bildiyini və hansı modulları oxuya, yaza, yaxud təsdiqləyə bildiyini C2 ilə tutuşdurmaq.
 - Növbə təhvili formasının məcburi sahələrini və istehsal miqdarının vahidini dəqiqləşdirmək.
 - Nasazlıqdan götürülən ehtiyat hissənin məxaricində mexanik və anbardarın icazələrini dəqiqləşdirmək.
+
+## Növbə ekranlarının E1 ilə birləşdirilməsi
+
+E2 şablonları [C2 iş axınının qaralamasına](../10_is_axinlari.md) əsaslanır. Aşağıdakı sahə adları E1 üçün təklifdir.
+
+| Şablon | E1-dən gözlənilən məlumat |
+| --- | --- |
+| `shifts/panel.html` | `shift` (briqada, başlama vaxtı, status), `assignments` (post, işçi, çeklist vəziyyəti), rola uyğun `actions` (etiket və URL) |
+| `shifts/checklist.html` | Səlahiyyətli `posts`, `selected_post`, `items` (`07_ceklist.csv` sahələri və varsa `answer`, `note`), `checklist_url` və `submit_url` |
+| `shifts/handoff.html` | `handoff` (cari və növbəti briqada, istehsal miqdarı və vahidi, dayanma, yarımçıq iş və qeyd), sistemdən gələn `open_faults`, mərhələ və rola uyğun `submit_url` və ya `accept_url` |
+| `shifts/history.html` | İstifadəçinin görə bildiyi `shifts` (briqada, başlama, bitmə, status və varsa təhvil URL-i) |
+
+Çeklist forması `post_kodu` və hər bənd üçün `cavab_<sira>`, “Hə/Yox” bəndlərində isə `qeyd_<sira>` göndərir. Təhvil forması `istehsal_miqdari`, `dayanma_deqiqesi`, `yarimciq_isler` və `novbeti_novbeye_qeyd` göndərir. Vahid E1-dən göstərilir. E1 postu, səlahiyyətləri, məcburi sahələri və növbənin vəziyyətini serverdə yoxlayır. Forma xətası olduqda şablona `error` və daxil edilmiş dəyərlər qaytarılır.
