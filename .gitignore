@@ -6,6 +6,9 @@ venv/
 __pycache__/
 *.py[cod]
 
+# Locally generated database
+data/factory.db
+
 # Environment variables
 .env
 
