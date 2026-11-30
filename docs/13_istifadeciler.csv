@@ -1,0 +1,20 @@
+login,ad_soyad,rol_kodu,briqada
+admin,Əli Hüseynov,ADMIN,
+bas_muhendis,Rauf Məmmədov,BAS_MUH,
+anbardar,Səbinə Quliyeva,ANBARDAR,
+laborant,Nigar Əliyeva,LABORANT,
+novbe_reisi_a,Elçin Əsgərov,NOV_REIS,A
+novbe_reisi_b,Samir Cəfərov,NOV_REIS,B
+novbe_reisi_c,Tural Nəbiyev,NOV_REIS,C
+operator_a,Kamran Rzayev,OPER,A
+operator_b,Vüqar Əhmədov,OPER,B
+operator_c,Orxan Qasımov,OPER,C
+elektrik_a,Fərid Babayev,ELEKTRIK,A
+elektrik_b,Nicat Hacıyev,ELEKTRIK,B
+elektrik_c,Ramin Səfərov,ELEKTRIK,C
+avtomatika_a,Elnur Mustafayev,AVTOMAT,A
+avtomatika_b,Anar Sultanov,AVTOMAT,B
+avtomatika_c,Cavid İsmayılov,AVTOMAT,C
+mexanik_a,Rövşən Abbasov,MEXANIK,A
+mexanik_b,İlkin Vəliyev,MEXANIK,B
+mexanik_c,Murad Həsənov,MEXANIK,C
