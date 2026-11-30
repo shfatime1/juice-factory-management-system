@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="az"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Şirə zavodu — izahlı plan</title>
 <style>
@@ -35,6 +35,7 @@ button{font:inherit;font-size:12.5px;padding:4px 10px;border:1px solid var(--bd)
 .zc{font-size:11px;font-weight:700;fill:var(--ink);opacity:.8}.pt{font-size:8px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}.hide-post .gpost{display:none}#info .b{display:inline-block;padding:1px 8px;border-radius:10px;border:1px solid var(--bd);font-size:12px;margin-right:6px}</style></head><body><main>
 <h1>Şirə zavodu — izahlı plan</h1>
 <p class="sub">Konseptual plan, təxminən 60 × 36 m (2160 m²)*. Zonaya toxunun: kart CSV fayllarından yığılır. * işarəsi fərziyyə deməkdir.</p>
+<p class="sub">P02* işarəsi ortaq anbar postunun təklif olunan yerini göstərir.</p>
 <div id="wrap"><div class="bar">
 <button id="bStart">Başla</button><button id="bPause">Dayan</button><button id="bReset">Sıfırla</button><span id="st"></span><i class="sep"></i>
 <button id="zi">Böyüt +</button><button id="zo">Kiçilt −</button><button id="zf">Sığdır</button><button id="fs">Tam ekran</button><button id="thb">Tema: auto</button><i class="sep"></i>
@@ -230,7 +231,7 @@ const ZB={};Z.forEach(z=>ZB[z.code]=z);
 const PP={P02:[[560,470]],P10:[[190,296]],P11:[[214,424]],P04:[[556,135]],P03:[[370,226],[394,226],[418,226],[442,226]]};
 DATA.P.forEach(p=>{const z=ZB[p.z[0]],pts=PP[p.k]||[[z.x+z.w/2,z.y+z.h-34]];
  pts.forEach(q=>{E('gpost','circle',{cx:q[0],cy:q[1],r:p.k==='P03'?5:10,fill:'#6b4fc7',stroke:'#fff','stroke-width':1.5});
-  if(p.k!=='P03')E('gpost','text',{class:'pt',x:q[0],y:q[1]},p.k)});
+  if(p.k!=='P03')E('gpost','text',{class:'pt',x:q[0],y:q[1]},p.k==='P02'?'P02*':p.k)});
 });
 ['Z21','Z22','Z23'].forEach(k=>{const b=document.createElement('button');b.textContent=k+' '+DATA.Z[k].ad;
  b.onclick=e=>{e.stopPropagation();lock=null;document.querySelectorAll('.z.on').forEach(q=>q.classList.remove('on'));inf.innerHTML=card(k)};$('ex').appendChild(b)});
