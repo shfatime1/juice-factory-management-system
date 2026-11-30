@@ -15,7 +15,11 @@
         <nav aria-label="Əsas menyu">
           <a href="{{ url_for('home') }}">Ana panel</a>
           {% for item in navigation | default([]) %}
+            {% if item.url %}
             <a href="{{ item.url }}">{{ item.label }}</a>
+            {% else %}
+            <span title="Bu bölmə hələ hazırlanmayıb">{{ item.label }} (tezliklə)</span>
+            {% endif %}
           {% endfor %}
         </nav>
         <div class="account">

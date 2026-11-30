@@ -1,54 +1,77 @@
-# Juice Factory Management System
+# Şirə Zavodu İdarəetmə Sistemi
 
-A starting point for a Flask-based juice factory management platform.
+Flask əsasında hazırlanan şirə zavodu idarəetmə platformasının başlanğıc versiyası.
 
-## Requirements
+## Tələblər
 
-- Python 3.9 or newer
+- Python 3.9 və ya daha yeni versiya
 - pip
 
-## Installation
+## Quraşdırma
 
-From the project directory, create and activate a virtual environment:
+Layihə qovluğunda virtual mühit yaradın və aktivləşdirin:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-On macOS or Linux, use `source .venv/bin/activate` instead. Then install the dependencies:
+macOS və ya Linux istifadə edirsinizsə, aktivləşdirmək üçün `source .venv/bin/activate` əmrini işlədin. Sonra asılılıqları quraşdırın:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Run the application
+## Tətbiqin işə salınması
 
-From the project directory, with the virtual environment activated, run:
+Virtual mühit aktiv olduqda layihə qovluğunda bu əmri işlədin:
 
 ```bash
 flask run
 ```
 
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000).
+Brauzerdə [http://127.0.0.1:5000](http://127.0.0.1:5000) ünvanını açın.
 
-## Create the development database
+## İşlənmə üçün bazanın yaradılması
 
-With the dependencies installed, run `python seed.py` from the project root.
-This creates `data/factory.db` from the CSV files in `docs/`. The script also
-imports the positions, schedule and permissions CSVs into separate tables.
-Missing `14_nasazliqlar.csv` and `15_qaliqlar.csv` use the three-row examples
-in `data/samples/`; files with those names in `docs/` take precedence. The
-expected columns are shown in the example files. These are sample fault types
-and opening balances, not verified factory data.
+Asılılıqları quraşdırdıqdan sonra layihənin əsas qovluğunda `python seed.py`
+əmrini işlədin. Skript `docs/` qovluğundakı CSV fayllarından istifadə edərək
+`data/factory.db` bazasını yaradır. Vəzifə, növbə qrafiki və səlahiyyət CSV-ləri
+də ayrıca cədvəllərə yüklənir.
 
-To replace an existing database, run `python seed.py --force`. This deletes
-all information stored in that database by replacing it with a fresh import.
-An import error leaves the previous database intact. Use `python seed.py
---database PATH` to select a different database file. Generated user passwords
-are random and discarded; account activation and login are a later task.
-Relationships are not enforced until the source data is reviewed in D5.
+`14_nasazliqlar.csv` və `15_qaliqlar.csv` hələ hazır olmadıqda `data/samples/`
+qovluğundakı üç sətirlik test faylları istifadə edilir. Eyni adlı fayllar
+`docs/` qovluğunda olduqda onlara üstünlük verilir. Tələb olunan sütunlar test
+fayllarında göstərilib. Bu nasazlıq növləri və ilkin qalıqlar yoxlanılmış zavod
+məlumatları deyil, test məlumatlarıdır.
 
-## Project materials
+Mövcud bazanı yenidən qurmaq üçün `python seed.py --force` əmrini işlədin.
+Bu əmrlə baza yenisi ilə əvəz olunur və içindəki bütün məlumatlar silinir.
+İdxal zamanı xəta baş verərsə, əvvəlki baza qorunur. Başqa baza faylı seçmək
+üçün `python seed.py --database PATH` əmrindən istifadə edin.
 
-The existing presentation, `Meyve_siresi_istehsal_prosesi.pptx`, describes the factory and its production process. The interactive factory layout is in `juice-plant-floor-plan.html`. Both remain in the project root in their original form; the layout can be integrated into the Flask app later. The `docs/` and `data/` directories are reserved for future project documentation and data.
+Baza yaradılarkən istifadəçilər üçün təsadüfi parollar yaradılır, lakin onlar
+saxlanılmır. Giriş üçün aşağıda göstərildiyi kimi ayrıca parol təyin edin.
+Mənbə məlumatları D5-də yoxlanılanadək cədvəllər arasındakı əlaqələr məcburi
+şəkildə yoxlanılmır.
+
+## Giriş və test istifadəçiləri
+
+İlk dəfə `python seed.py` işlədikdən sonra istifadəçi üçün lokal parol təyin edin:
+
+```bash
+flask set-password operator_a
+flask run
+```
+
+Əmr parolu iki dəfə soruşur; yazılan parol ekranda görünmür və yalnız hash-i
+lokal bazada saxlanılır. İstifadəçi adları `docs/13_istifadeciler.csv`
+faylındadır. Digər test hesabları üçün əmri onların istifadəçi adı ilə
+təkrarlayın. `python seed.py --force` bazanı yenidən qurduğu üçün təyin edilmiş
+parolları da silir. `data/.session_key` lokal sessiya açarıdır və Git-ə daxil edilmir.
+
+Girişdən sonra menyu C2 səlahiyyət matrisinə əsaslanır. Hələ hazırlanmadığı
+üçün keçidi olmayan bölmələr “tezliklə” kimi göstərilir. Növbə, nasazlıq və
+digər modullar qurulanda onların marşrutlarında `permission_required`
+dekoratoru tətbiq edilməli və C2-dəki istifadəçiyə aid məlumat məhdudiyyətləri
+ayrıca yoxlanmalıdır.

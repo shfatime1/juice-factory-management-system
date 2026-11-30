@@ -1,8 +1,127 @@
+from functools import wraps
+from contextlib import closing
 from pathlib import Path
+import secrets
+import sqlite3
 
-from flask import Flask, render_template, send_from_directory
+import click
+from flask import Flask, abort, current_app, redirect, render_template, request, send_from_directory, session, url_for
+from flask_login import LoginManager, UserMixin, current_user, login_required, login_user, logout_user
+from werkzeug.security import check_password_hash, generate_password_hash
 
+
+ROOT = Path(__file__).resolve().parent.parent
 app = Flask(__name__)
+app.config.update(DATABASE=ROOT / "data" / "factory.db", SESSION_COOKIE_HTTPONLY=True,
+                  SESSION_COOKIE_SAMESITE="Lax")
+
+
+def session_key():
+    path = ROOT / "data" / ".session_key"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with path.open("x", encoding="ascii") as file:
+            file.write(secrets.token_hex(32))
+    except FileExistsError:
+        pass
+    return path.read_text(encoding="ascii").strip()
+
+
+app.secret_key = session_key()
+login_manager = LoginManager(app)
+login_manager.login_view = "login"
+login_manager.login_message = None
+
+MODULES = {
+    "novbe": "Növbə", "nasazliq": "Nasazlıqlar", "is_jurnali": "İş jurnalı",
+    "anbar": "Anbar", "struktur": "Struktur", "istifadeciler": "İstifadəçilər",
+}
+LEVELS = {"read": {"O", "Y", "T"}, "write": {"Y", "T"}, "approve": {"T"}}
+
+
+def connect_db():
+    uri = Path(current_app.config["DATABASE"]).resolve().as_uri() + "?mode=rw"
+    connection = sqlite3.connect(uri, uri=True)
+    connection.row_factory = sqlite3.Row
+    return connection
+
+
+class User(UserMixin):
+    def __init__(self, row):
+        self.id = str(row["id"])
+        self.name = row["ad"]
+        self.role = row["platforma_rolu"]
+        self.password_hash = row["parol_hash"]
+
+
+def find_user(column, value):
+    if column not in {"id", "login"}:
+        raise ValueError("Invalid user lookup")
+    with closing(connect_db()) as connection:
+        row = connection.execute(
+            f"SELECT users.*, positions.platforma_rolu FROM users "
+            f"JOIN positions ON users.vezife_kodu = positions.kod WHERE users.{column} = ?",
+            (value,),
+        ).fetchone()
+    return User(row) if row else None
+
+
+@login_manager.user_loader
+def load_user(user_id):
+    try:
+        return find_user("id", user_id)
+    except sqlite3.Error:
+        return None
+
+
+def can_access(user, module, action="read"):
+    if not user.is_authenticated or module not in MODULES or action not in LEVELS:
+        return False
+    with closing(connect_db()) as connection:
+        row = connection.execute(f'SELECT "{module}" FROM permissions WHERE rol = ?', (user.role,)).fetchone()
+    return bool(row and row[0] in LEVELS[action])
+
+
+def permission_required(module, action="read"):
+    if module not in MODULES or action not in LEVELS:
+        raise ValueError("Unknown permission")
+
+    def decorator(view):
+        @wraps(view)
+        @login_required
+        def wrapped(*args, **kwargs):
+            if not can_access(current_user, module, action):
+                abort(403)
+            return view(*args, **kwargs)
+        return wrapped
+    return decorator
+
+
+def csrf_token():
+    if "csrf_token" not in session:
+        session["csrf_token"] = secrets.token_urlsafe(32)
+    return session["csrf_token"]
+
+
+def check_csrf():
+    token = session.get("csrf_token", "")
+    supplied = request.form.get("csrf_token", "")
+    if not token or not supplied.isascii() or not secrets.compare_digest(token, supplied):
+        abort(400)
+
+
+@app.context_processor
+def layout_context():
+    navigation = []
+    if current_user.is_authenticated:
+        navigation.append({"label": "Zavod planı", "url": url_for("plan")})
+        for module, label in MODULES.items():
+            if can_access(current_user, module):
+                navigation.append({"label": label, "url": None})
+        if current_user.role == "baş_muhendis":
+            navigation.append({"label": "İdarə paneli", "url": None})
+    return {"account": current_user if current_user.is_authenticated else None,
+            "navigation": navigation, "logout_url": url_for("logout"), "csrf_token": csrf_token}
 
 
 @app.route("/")
@@ -10,11 +129,56 @@ def home():
     return render_template("home.html")
 
 
-@app.get("/login")
+@app.route("/login", methods=["GET", "POST"])
 def login():
-    return render_template("login.html")
+    if current_user.is_authenticated:
+        return redirect(url_for("home"))
+    error = None
+    username = ""
+    if request.method == "POST":
+        check_csrf()
+        username = request.form.get("username", "").strip()
+        try:
+            user = find_user("login", username)
+        except sqlite3.Error:
+            return render_template("login.html", login_action=url_for("login"),
+                                   error="Baza mövcud deyil. Əvvəlcə python seed.py işlədin."), 503
+        if user and user.password_hash and check_password_hash(user.password_hash, request.form.get("password", "")):
+            session.clear()
+            login_user(user)
+            return redirect(url_for("home"))
+        error = "İstifadəçi adı və ya parol yanlışdır."
+    return render_template("login.html", login_action=url_for("login"), error=error, username=username)
+
+
+@app.post("/logout")
+@login_required
+def logout():
+    check_csrf()
+    logout_user()
+    session.clear()
+    return redirect(url_for("home"))
 
 
 @app.get("/plan")
+@login_required
 def plan():
-    return send_from_directory(Path(app.root_path).parent / "docs", "plan.html")
+    return send_from_directory(ROOT / "docs", "plan.html")
+
+
+@app.cli.command("set-password")
+@click.argument("username")
+@click.password_option(prompt="Yeni parol", confirmation_prompt="Parolu təkrar daxil edin")
+def set_password(username, password):
+    if not password.strip():
+        raise click.ClickException("Parol boş ola bilməz.")
+    try:
+        with closing(connect_db()) as connection:
+            with connection:
+                cursor = connection.execute("UPDATE users SET parol_hash = ? WHERE login = ?",
+                                            (generate_password_hash(password), username))
+                if cursor.rowcount != 1:
+                    raise click.ClickException("İstifadəçi tapılmadı.")
+    except sqlite3.Error as error:
+        raise click.ClickException(f"Baza xətası: {error}") from error
+    click.echo("Parol yeniləndi.")
