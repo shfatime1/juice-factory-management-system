@@ -12,7 +12,7 @@ def create_tables(connection: sqlite3.Connection) -> None:
     """
     connection.executescript("""
     CREATE TABLE users (id INTEGER PRIMARY KEY, login TEXT UNIQUE, ad TEXT,
-        parol_hash TEXT, vezife_kodu TEXT, briqada TEXT, ad_soyad TEXT, rol_kodu TEXT);
+        parol_hash TEXT, vezife_kodu TEXT, briqada TEXT);
     CREATE TABLE zones (kod TEXT PRIMARY KEY, ad TEXT, sahe_m2 REAL, funksiya TEXT,
         gigiyena_sinfi TEXT, daxil_olan TEXT, cixan TEXT, post_var TEXT);
     CREATE TABLE posts (kod TEXT PRIMARY KEY, ad TEXT, zonalar TEXT, novbede_nefer INTEGER,
@@ -33,7 +33,8 @@ def create_tables(connection: sqlite3.Connection) -> None:
         post_kodu TEXT, bend_id INTEGER, cavab TEXT, qeyd TEXT, vaxt TEXT);
     CREATE TABLE handovers (id INTEGER PRIMARY KEY, shift_id INTEGER, veren_id INTEGER,
         qebul_eden_id INTEGER, istehsal REAL, dayanmalar TEXT, qeyd TEXT, vaxt TEXT);
-    CREATE TABLE fault_types (kod TEXT PRIMARY KEY, kateqoriya TEXT, ad TEXT, kime_oturulur TEXT);
+    CREATE TABLE fault_types (kod TEXT PRIMARY KEY, kateqoriya TEXT, ad TEXT,
+        elamet TEXT, kime_oturulur TEXT, menbe TEXT);
     CREATE TABLE faults (id INTEGER PRIMARY KEY, komponent_tag TEXT, qurgu_tag TEXT,
         nov_kodu TEXT, tesvir TEXT, acan_id INTEGER, texnik_id INTEGER, status TEXT,
         dayanma TEXT, dayanma_deq REAL, sebeb TEXT, gorulen_is TEXT, acilma TEXT, baglanma TEXT);
@@ -43,5 +44,5 @@ def create_tables(connection: sqlite3.Connection) -> None:
         vezifeler TEXT, platforma_rolu TEXT);
     CREATE TABLE shift_schedule (gun INTEGER PRIMARY KEY, I_novbe TEXT, II_novbe TEXT, istirahet TEXT);
     CREATE TABLE permissions (rol TEXT PRIMARY KEY, novbe TEXT, nasazliq TEXT,
-        is_jurnali TEXT, anbar TEXT, struktur TEXT, istifadeciler TEXT);
+        anbar TEXT, struktur TEXT, istifadeciler TEXT);
     """)

@@ -42,11 +42,11 @@ REQUIRED_COLUMNS = {
     "posts": "kod ad zonalar qurgular yer novbede_nefer vezife_kodu sebeb",
     "checklist": "post_kodu sira bend cavab_tipi vahid",
     "shift_schedule": "gun I_novbe II_novbe istirahet",
-    "permissions": "rol novbe nasazliq is_jurnali anbar struktur istifadeciler",
+    "permissions": "rol novbe nasazliq anbar struktur istifadeciler",
     "components": "tag qurgu_tag kateqoriya ad atributlar ehtiyat_hisse_kodu menbe",
     "spare_parts": "kod ad kateqoriya atributlar vahid min_qaliq max_qaliq ref sebeb",
-    "users": "login ad_soyad rol_kodu briqada",
-    "fault_types": "kod kateqoriya ad kime_oturulur",
+    "users": "login ad vezife_kodu briqada",
+    "fault_types": "kod kateqoriya ad elamet kime_oturulur menbe",
     "stock_moves": "ehtiyat_hisse_kodu miqdar",
 }
 
@@ -71,15 +71,10 @@ def import_csv(connection: sqlite3.Connection, filename: str, table: str) -> int
             raise ValueError(f"{source.name}: çatışmayan sütunlar: {sorted(required - set(fields))}")
         count = 0
         for row in reader:
-            if (filename == "03_vezifeler.csv" and row.get(fields[0]) == filename
-                    and all(row[field] is None for field in fields[1:])):
-                print(f"Warning: skipped filename-only line {reader.line_num} in {filename}")
-                continue
             if None in row or any(value is None for value in row.values()):
                 raise ValueError(f"{source.name}: {reader.line_num}-ci sətirdə sütun sayı yanlışdır")
             if table == "users":
-                row.update(ad=row["ad_soyad"], vezife_kodu=row["rol_kodu"],
-                           parol_hash=generate_password_hash(secrets.token_urlsafe(32)))
+                row["parol_hash"] = generate_password_hash(secrets.token_urlsafe(32))
             if table == "stock_moves":
                 row["nov"] = "ilkin_qaliq"
             columns = list(row)

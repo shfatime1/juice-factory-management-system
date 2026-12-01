@@ -33,7 +33,7 @@ login_manager.login_view = "login"
 login_manager.login_message = None
 
 MODULES = {
-    "novbe": "Növbə", "nasazliq": "Nasazlıqlar", "is_jurnali": "İş jurnalı",
+    "novbe": "Növbə", "nasazliq": "Nasazlıqlar",
     "anbar": "Anbar", "struktur": "Struktur", "istifadeciler": "İstifadəçilər",
 }
 LEVELS = {"read": {"O", "Y", "T"}, "write": {"Y", "T"}, "approve": {"T"}}
