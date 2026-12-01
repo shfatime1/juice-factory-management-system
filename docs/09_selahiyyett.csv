@@ -1,0 +1,10 @@
+rol,novbe,nasazliq,anbar,struktur,istifadeciler
+baş_muhendis,O,O,O,O,-
+novbe_reisi,T,O,-,O,-
+operator,Y,Y,-,O,-
+elektrik,O,Y,Y,O,-
+avtomatika,O,Y,Y,O,-
+mexanik,O,Y,Y,O,-
+anbardar,-,O,T,O,-
+laborant,O,-,-,-,-
+admin,-,-,-,-,T

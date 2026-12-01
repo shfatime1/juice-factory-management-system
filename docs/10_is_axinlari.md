@@ -11,7 +11,7 @@ Rol adları `03_vezifeler.csv`-dəki `platforma_rolu` ilə eynidir.
 - **`is_jurnali` modulu ləğv edilib:** B5 eskizlərində ekranı yoxdur, tapşırıq xəritəsində onu quran iş yoxdur və növbə təhvili (axın 1) eyni məlumatı saxlayır. Ona görə matrisdən sütun çıxarılıb. Qrup sonra əlavə etsə, sütun və hüquqlar yenidən yazılır.
 - **Matrisdə sütunu olmayan ekranlar:** *Zavod planı* (ekran 10) bütün daxil olmuş istifadəçilərə açıqdır. *İdarə paneli* (ekran 11) yalnız baş mühəndisə açıqdır.
 - **Struktur:** UI-da redaktə yoxdur (hamı `O`). Struktur CSV fayllarından yüklənir və v1.0-dan sonra yalnız qrupun razılığı ilə dəyişir.
-- **Baş mühəndis:** `T` yoxdur, çünki rolu zavodu izləməkdir (növbə, nasazlıq, anbar, struktur `O`). Təsdiq addımları növbə rəisinə (növbə təhvili, nasazlığın bağlanması) və anbardara (anbar) verilib. İdarə panelini görən yeganə roldur.
+- **Baş mühəndis:** `T` yoxdur, çünki rolu zavodu izləməkdir (növbə, nasazlıq, anbar, struktur `O`). Təsdiq addımları növbə rəisinə (növbə təhvili) və anbardara (anbar) verilib. İdarə panelini görən yeganə roldur.
 - **Admin:** struktur səhifələrini görmür (`-`), çünki rolu yalnız hesabları idarə etməkdir. Zavod planını (ekran 10) hər daxil olmuş istifadəçi kimi görür.
 - **Admin (əsas):** eskizdə yalnız hesabların və rolların idarə edilməsi var, ona görə yalnız `istifadeciler` modulunda `T`.
 
@@ -32,7 +32,7 @@ Rol adları `03_vezifeler.csv`-dəki `platforma_rolu` ilə eynidir.
 3. Təyin edilmiş texnik **Qəbul et** düyməsini basır. Status: **qəbul edildi**.
 4. **İcraya başla**. Status: **icrada**. Lazım olsa, 3-cü axınla ehtiyat hissə götürür.
 5. **Bağla**: səbəb, görülən iş, dayanma dəqiqəsi. Status: **bağlandı**.
-6. Növbə rəisi bağlanmış nasazlığı yoxlayıb **Təsdiqlə** düyməsini basır (`T`). Təsdiq ayrıca status deyil, qeyd sahəsidir (kim və nə vaxt təsdiqləyib). Baş mühəndis izləyir (`O`).
+6. Növbə rəisi və baş mühəndis izləyir (`O`). Təsdiq addımı yoxdur: demo üçün sadəlik, bağlanmış nasazlıqları növbə rəisi növbə təhvilində (axın 1) də görür.
 
 ## 3. Ehtiyat hissənin götürülməsi (məxaric)
 
