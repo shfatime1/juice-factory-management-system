@@ -1,0 +1,30 @@
+kod,kateqoriya,ad,elamet,kime_oturulur,menbe
+N-MOT-01,motor,Sarğının qızması / izolyasiyanın deşilməsi,"Gövdə həddindən artıq isti, yanıq qoxusu, qoruyucu avtomat açılır",elektrik,"WEG: Elektrik mühərriklərinin quraşdırma, istismar və texniki xidmət təlimatı"
+N-MOT-02,motor,Faza itkisi,"Mühərrik uğuldayır, işə düşmür və ya dövr düşür, cərəyan artır",elektrik,"WEG: Elektrik mühərriklərinin quraşdırma, istismar və texniki xidmət təlimatı"
+N-MOT-03,motor,Mühərrik rulmanının yeyilməsi,"Artmış titrəyiş və səs, val oxu boyunca boşluq",mexanik,SKF: Bearing damage and failure analysis (PUB BU/I3 14219/2 EN)
+N-RED-01,reduktor,Yağ sızması,"Kipləyici ətrafında yağ ləkəsi, yağ səviyyəsi aşağıdır",mexanik,"SEW-EURODRIVE: Reduktorların istismar təlimatı, 'Nasazlıqlar' bölməsi"
+N-RED-02,reduktor,Dişli çarxların yeyilməsi,"Döyüntü səsi, titrəyiş, çıxış valında boşluq",mexanik,"SEW-EURODRIVE: Reduktorların istismar təlimatı, 'Nasazlıqlar' bölməsi"
+N-RED-03,reduktor,Həddindən artıq qızma,"Gövdə temperaturu yüksək, yağın rəngi tündləşib",mexanik,"SEW-EURODRIVE: Reduktorların istismar təlimatı, 'Nasazlıqlar' bölməsi"
+N-KMR-01,kemer,Kəmərin sürüşməsi (gərginliyin azalması),"Cırıltı səsi, aparılan valın dövrü düşür",mexanik,Gates: Belt Drive Preventive Maintenance & Safety Manual
+N-KMR-02,kemer,Kəmərin yeyilməsi / qırılması,"Kənarlarda çatlar, parçalanma; ötürmə dayanır",mexanik,Gates: Belt Drive Preventive Maintenance & Safety Manual
+N-KMR-03,kemer,Konveyer lentinin yana qaçması,"Lent bir tərəfə çəkilir, kənarı çərçivəyə sürtülür",mexanik,Gates: Belt Drive Preventive Maintenance & Safety Manual
+N-RUL-01,rulman,Yağlama çatışmazlığı,"Rulman yuvası qızır, yüksək tonlu səs",mexanik,SKF: Bearing damage and failure analysis (PUB BU/I3 14219/2 EN)
+N-RUL-02,rulman,Yorulma qopması (pitting),"Artan titrəyiş, xırıltılı səs",mexanik,SKF: Bearing damage and failure analysis (PUB BU/I3 14219/2 EN)
+N-RUL-03,rulman,Çirk / su daxil olması,"Korroziya izləri, səs-küy, yağda çirk",mexanik,SKF: Bearing damage and failure analysis (PUB BU/I3 14219/2 EN)
+N-ZNC-01,zencir,Zəncirin uzanması,"Zəncir sallanır, ulduzcuqdan atlayır",mexanik,Renold: Zəncir ötürmələrinin quraşdırma və texniki xidmət təlimatı
+N-ZNC-02,zencir,Zəncir halqasının qırılması,"Konveyer qəfil dayanır, məhsul tıxanır",mexanik,Renold: Zəncir ötürmələrinin quraşdırma və texniki xidmət təlimatı
+N-NAS-01,nasos,Mexaniki kipləyicidən sızma,Val ətrafında maye damcılayır,mexanik,"Grundfos: Pump Handbook, 'Nasazlıqların aradan qaldırılması' bölməsi"
+N-NAS-02,nasos,Kavitasiya,"Nasos daxilində 'çınqıl' səsi, basqı və məhsuldarlıq düşür",mexanik,"Grundfos: Pump Handbook, 'Nasazlıqların aradan qaldırılması' bölməsi"
+N-NAS-03,nasos,Çarxın tıxanması,"Məhsuldarlıq düşür, mühərrik cərəyanı dəyişir",mexanik,"Grundfos: Pump Handbook, 'Nasazlıqların aradan qaldırılması' bölməsi"
+N-KLP-01,klapan,Klapanın tam bağlanmaması (sızma),Bağlı vəziyyətdə axın davam edir,mexanik,Emerson: Control Valve Handbook
+N-KLP-02,klapan,Klapanın ilişməsi,"Komanda verilir, klapan hərəkət etmir və ya gec açılır",avtomatika,Emerson: Control Valve Handbook
+N-KLP-03,klapan,Conta / membranın zədələnməsi,Gövdədən və ya flanşdan sızma,mexanik,Emerson: Control Valve Handbook
+N-AKT-01,aktuator,Hava təzyiqinin çatışmaması,Aktuator yavaş və ya natamam hərəkət edir,avtomatika,Festo Didactic: Pnevmatika dərsliyi (əsas səviyyə)
+N-AKT-02,aktuator,Silindr kipləyicisindən hava sızması,"Fısıltı səsi, vəziyyəti saxlamır",avtomatika,Festo Didactic: Pnevmatika dərsliyi (əsas səviyyə)
+N-AKT-03,aktuator,Vəziyyət sensorunun siqnal verməməsi,PLC-də 'son vəziyyət yoxdur' xətası,avtomatika,Festo Didactic: Pnevmatika dərsliyi (əsas səviyyə)
+N-SEN-01,sensor,Kalibrləmənin sürüşməsi,Göstəriş nəzarət cihazından fərqlənir,avtomatika,NAMUR NE 43 (4–20 mA xəta siqnalı) + istehsalçının diaqnostika təlimatı
+N-SEN-02,sensor,Siqnal itkisi / kabel qırılması,"Siqnal 3.6 mA-dan aşağı və ya 21 mA-dan yuxarı, HMI-də xəta",avtomatika,NAMUR NE 43 (4–20 mA xəta siqnalı) + istehsalçının diaqnostika təlimatı
+N-SEN-03,sensor,Sensorun çirklənməsi,Göstəriş donur və ya qeyri-stabil olur,avtomatika,NAMUR NE 43 (4–20 mA xəta siqnalı) + istehsalçının diaqnostika təlimatı
+N-TCV-01,tezlik_ceviricisi,Həddindən artıq cərəyan qəzası,"Çevirici dayanır, ekranda cərəyan qəzası kodu",elektrik,"Danfoss: VLT FC 302 istismar təlimatı, 'Xəbərdarlıq və qəzalar' bölməsi"
+N-TCV-02,tezlik_ceviricisi,Çeviricinin qızması,"Temperatur xəbərdarlığı, ventilyator işləmir",elektrik,"Danfoss: VLT FC 302 istismar təlimatı, 'Xəbərdarlıq və qəzalar' bölməsi"
+N-TCV-03,tezlik_ceviricisi,Rabitə itkisi (Profinet/Modbus),"PLC çeviricini görmür, idarə yalnız yerli rejimdə",avtomatika,"Danfoss: VLT FC 302 istismar təlimatı, 'Xəbərdarlıq və qəzalar' bölməsi"
