@@ -1,6 +1,6 @@
-# İş axınları (C2, T2) — QARALAMA
+# İş axınları (C2, T2)
 
-Status: B5 ekran eskizlərinə (`docs/ekranlar/README.md`) görə yenilənib. Qrup hələ təsdiqləməyib.
+Status: B5 ekran eskizlərinə (`docs/ekranlar/README.md`) uyğun hazırlanıb. Aşağıdakı "Qalan açıq suallar" qrupla razılaşdırılır.
 
 Səlahiyyət kodları (`09_selahiyyet.csv`): `-` görmür, `O` oxuyur, `Y` yazır, `T` təsdiqləyir.
 Rol adları `03_vezifeler.csv`-dəki `platforma_rolu` ilə eynidir.
@@ -8,10 +8,12 @@ Rol adları `03_vezifeler.csv`-dəki `platforma_rolu` ilə eynidir.
 ## Matrisin qeydləri
 
 - **Əhatə:** operator nasazlıqda yalnız öz açdığı qeydləri, texnik ona yönləndirilən işləri görür. Operator strukturda yalnız öz postunun məlumatını görür. Matris bu "yalnız öz" məhdudiyyətini göstərə bilmir, kodda (D4) tətbiq olunmalıdır.
-- **`is_jurnali`:** B5 eskizlərində bu modulun ekranı yoxdur və tapşırıq xəritəsində onu quran iş yoxdur. Sütun format pozulmasın deyə saxlanılıb, hamı üçün `-` yazılıb. Qrup bu həftə quracaqsa, matrisi doldururuq.
+- **`is_jurnali` modulu ləğv edilib:** B5 eskizlərində ekranı yoxdur, tapşırıq xəritəsində onu quran iş yoxdur və növbə təhvili (axın 1) eyni məlumatı saxlayır. Ona görə matrisdən sütun çıxarılıb. Qrup sonra əlavə etsə, sütun və hüquqlar yenidən yazılır.
 - **Matrisdə sütunu olmayan ekranlar:** *Zavod planı* (ekran 10) bütün daxil olmuş istifadəçilərə açıqdır. *İdarə paneli* (ekran 11) yalnız baş mühəndisə açıqdır.
 - **Struktur:** UI-da redaktə yoxdur (hamı `O`). Struktur CSV fayllarından yüklənir və v1.0-dan sonra yalnız qrupun razılığı ilə dəyişir.
-- **Admin:** eskizdə yalnız hesabların və rolların idarə edilməsi var, ona görə yalnız `istifadeciler` modulunda `T`.
+- **Baş mühəndis:** `T` yoxdur, çünki rolu zavodu izləməkdir (növbə, nasazlıq, anbar, struktur `O`). Təsdiq addımları növbə rəisinə (növbə təhvili, nasazlığın bağlanması) və anbardara (anbar) verilib. İdarə panelini görən yeganə roldur.
+- **Admin:** struktur səhifələrini görmür (`-`), çünki rolu yalnız hesabları idarə etməkdir. Zavod planını (ekran 10) hər daxil olmuş istifadəçi kimi görür.
+- **Admin (əsas):** eskizdə yalnız hesabların və rolların idarə edilməsi var, ona görə yalnız `istifadeciler` modulunda `T`.
 
 ## 1. Növbə qəbulu və təhvili
 
@@ -30,7 +32,7 @@ Rol adları `03_vezifeler.csv`-dəki `platforma_rolu` ilə eynidir.
 3. Təyin edilmiş texnik **Qəbul et** düyməsini basır. Status: **qəbul edildi**.
 4. **İcraya başla**. Status: **icrada**. Lazım olsa, 3-cü axınla ehtiyat hissə götürür.
 5. **Bağla**: səbəb, görülən iş, dayanma dəqiqəsi. Status: **bağlandı**.
-6. Növbə rəisi və baş mühəndis izləyir (`O`), təsdiq addımı yoxdur.
+6. Növbə rəisi bağlanmış nasazlığı yoxlayıb **Təsdiqlə** düyməsini basır (`T`). Təsdiq ayrıca status deyil, qeyd sahəsidir (kim və nə vaxt təsdiqləyib). Baş mühəndis izləyir (`O`).
 
 ## 3. Ehtiyat hissənin götürülməsi (məxaric)
 
