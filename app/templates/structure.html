@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .st-top{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin:1rem 0}
+  .st-top input[type=search]{min-width:16rem}
+  .st-crumbs a{display:inline-block;padding:.25rem 0}
+  .st-page h2{margin:1.5rem 0 .5rem}
+  .st-page .shift-table a{display:inline-block;padding:.25rem 0;font-weight:600}
+  .st-badge{display:inline-block;padding:.1rem .6rem;border-radius:1rem;border:1px solid var(--border);background:var(--panel);font-size:.85rem}
+  .st-low{color:#b42318;font-weight:700}
+  .st-note{color:var(--muted)}
+</style>
+<div class="st-page">
+<div class="st-top">
+  <div class="st-crumbs">
+    <a href="{{ url_for('structure.index') }}">Struktur</a>
+    {% if zone %} › <a href="{{ url_for('structure.zone', kod=zone['kod']) }}">{{ zone['kod'] }}</a>{% endif %}
+    {% if equipment %} › <a href="{{ url_for('structure.equipment', tag=equipment['tag']) }}">{{ equipment['tag'] }}</a>{% endif %}
+    {% if component %} › {{ component['tag'] }}{% endif %}
+  </div>
+  <form method="get" action="{{ url_for('structure.search') }}">
+    <input type="search" name="q" value="{{ q or '' }}" placeholder="Tag kodu və ya ad (məs. Z05-PRS-01, Pres)" aria-label="Axtarış">
+    <button type="submit">Axtar</button>
+  </form>
+</div>
+
+{% if view == 'index' %}
+  <h1>Zonalar</h1>
+  <div class="shift-table"><table>
+    <tr><th>Zona</th><th>Ad</th><th>Sinif</th><th>Sahə (m²)</th><th>Qurğu sayı</th></tr>
+    {% for z in zones %}
+    <tr>
+      <td><a href="{{ url_for('structure.zone', kod=z['kod']) }}">{{ z['kod'] }}</a></td>
+      <td>{{ z['ad'] }}</td><td>{{ z['gigiyena_sinfi'] }}</td>
+      <td>{{ z['sahe_m2'] if z['sahe_m2'] not in (None, '') else '—' }}</td><td>{{ z['n'] }}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+
+{% elif view == 'zone' %}
+  <h1>{{ zone['kod'] }} · {{ zone['ad'] }}</h1>
+  <p><span class="st-badge">Sinif: {{ zone['gigiyena_sinfi'] }}</span>
+     <span class="st-badge">Sahə: {{ zone['sahe_m2'] if zone['sahe_m2'] not in (None, '') else '—' }} m²</span></p>
+  <p>{{ zone['funksiya'] }}</p>
+  <h2>Qurğular</h2>
+  {% if items %}
+  <div class="shift-table"><table>
+    <tr><th>Tag</th><th>Ad</th><th>Tip</th><th>Kritiklik</th><th>Komponent sayı</th></tr>
+    {% for e in items %}
+    <tr><td><a href="{{ url_for('structure.equipment', tag=e['tag']) }}">{{ e['tag'] }}</a></td>
+        <td>{{ e['ad'] }}</td><td>{{ e['tip'] }}</td><td>{{ e['kritiklik'] }}</td><td>{{ e['n'] }}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="st-note">Bu zonada qurğu siyahıda yoxdur.</p>{% endif %}
+
+{% elif view == 'equipment' %}
+  <h1>{{ equipment['tag'] }} · {{ equipment['ad'] }}</h1>
+  <p><span class="st-badge">Zona: {{ equipment['zona_kodu'] }}</span>
+     <span class="st-badge">Tip: {{ equipment['tip'] }}</span>
+     <span class="st-badge">Kritiklik: {{ equipment['kritiklik'] }}</span></p>
+  {% if equipment['funksiya'] %}<p>{{ equipment['funksiya'] }}</p>{% endif %}
+  <h2>Komponentlər</h2>
+  {% if parts %}
+  <div class="shift-table"><table>
+    <tr><th>Tag</th><th>Kateqoriya</th><th>Ad</th><th>Ehtiyat hissə</th></tr>
+    {% for p in parts %}
+    <tr><td><a href="{{ url_for('structure.component', tag=p['tag']) }}">{{ p['tag'] }}</a></td>
+        <td>{{ p['kateqoriya'] }}</td><td>{{ p['ad'] }}</td><td>{{ p['spare'] }}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="st-note">Bu qurğu üçün komponent hələ yazılmayıb.</p>{% endif %}
+
+{% elif view == 'component' %}
+  <h1>{{ component['tag'] }} · {{ component['ad'] }}</h1>
+  <p><span class="st-badge">Kateqoriya: {{ component['kateqoriya'] }}</span>
+     {% if equipment %}<span class="st-badge">Qurğu: {{ equipment['tag'] }} ({{ equipment['ad'] }})</span>{% endif %}
+     {% if zone %}<span class="st-badge">Zona: {{ zone['kod'] }} {{ zone['ad'] }}</span>{% endif %}</p>
+  <h2>Atributlar</h2>
+  {% if attrs %}<div class="shift-table"><table>{% for k, v in attrs %}<tr><th>{{ k or '—' }}</th><td>{{ v }}</td></tr>{% endfor %}</table></div>
+  {% else %}<p class="st-note">Atribut yazılmayıb.</p>{% endif %}
+  <h2>Ehtiyat hissə</h2>
+  {% if spare %}
+    <p><b>{{ spare['kod'] }}</b> · {{ spare['ad'] }} ({{ spare['vahid'] }}), rəf: {{ spare['ref'] or '—' }}</p>
+    <p>Qalıq:
+      {% if balance is none %}<span class="st-note">qalıq qeydi yoxdur</span>
+      {% else %}<span class="{{ 'st-low' if low else '' }}">{{ balance }}</span>{% endif %}
+      · min: {{ spare['min_qaliq'] }} · max: {{ spare['max_qaliq'] }}
+      {% if low %}<span class="st-low"> — minimumdan aşağıdır</span>{% endif %}</p>
+    {% if spare_attrs %}<div class="shift-table"><table>{% for k, v in spare_attrs %}<tr><th>{{ k or '—' }}</th><td>{{ v }}</td></tr>{% endfor %}</table></div>{% endif %}
+    {% if spare['sebeb'] %}<p class="st-note">Səbəb: {{ spare['sebeb'] }}</p>{% endif %}
+  {% elif skipped %}
+    <p><b>Saxlanmır.</b> <span class="st-note">{{ skipped_reason }}</span></p>
+  {% elif spare_code %}
+    <p class="st-note">Ehtiyat hissə kodu {{ spare_code }} ehtiyat hissə kataloqunda tapılmadı.</p>
+  {% else %}
+    <p class="st-note">Ehtiyat hissə kodu və ya “saxlanmır” qeydi yoxdur.</p>
+  {% endif %}
+  {% if component['menbe'] %}<p class="st-note">Atributların mənbəyi: {{ component['menbe'] }}</p>{% endif %}
+
+{% elif view == 'search' %}
+  <h1>Axtarış: {{ q }}</h1>
+  {% if hits %}
+  <div class="shift-table"><table>
+    <tr><th>Növ</th><th>Tag</th><th>Ad</th></tr>
+    {% for kind, tag, name, link in hits %}
+    <tr><td>{{ kind }}</td><td><a href="{{ link }}">{{ tag }}</a></td><td>{{ name }}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="st-note">{{ 'Heç nə tapılmadı.' if q else 'Axtarış üçün tag kodu və ya ad yazın.' }}</p>{% endif %}
+{% endif %}
+</div>
+{% endblock %}
