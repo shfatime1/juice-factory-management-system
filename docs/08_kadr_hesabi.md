@@ -29,7 +29,7 @@ P10 (laboratoriya, laborant) gündüz postudur, növbəli sayılmır.
 
 ## Addım 3. Briqada sayı
 
-Fərziyyə: növbə 8 saat, həftəlik norma 40 saat (Əmək Məcəlləsi üzrə yoxlanmalıdır).
+Fərziyyə: növbə 8 saat, həftəlik norma 40 saat. Mənbə: Azərbaycan Respublikası Əmək Məcəlləsi, maddə 89 (normal iş vaxtı gündə 8 saatdan, həftədə 40 saatdan çox olmamalıdır); məlumat: https://azertag.az/xeber/1954718
 
 - Həftədə örtülməli saat: 2 növbə × 8 saat × 7 gün = 112 saat
 - 112 ÷ 40 = 2,8, yuxarı yuvarlaqlaşdırırıq: **3 briqada**
@@ -67,4 +67,4 @@ Ehtiyat 10% (fərziyyə: məzuniyyət, xəstəlik, işdən çıxma üçün). 51 
 
 ## Növbə qrafiki
 
-`08_novbe_qrafiki.csv`: 30 gün, 6 günlük dövr. Hər briqada 2 gün işləyir, bir dövrdə 4 növbə, 2 gün istirahət. 30 gündə hər briqada 20 növbə işləyir (orta həftədə ~37 saat). Eyni briqada axşam növbəsindən dərhal səhər növbəsinə düşmür (yoxlanıb).
+`08_novbe_qrafiki.csv`: 30 gün, 6 günlük dövr. Hər briqada 6 gündən 4-ündə işləyir (2 gün I növbə, 2 gün II növbə), 2 gün istirahət edir. 30 gündə hər briqada 20 növbə işləyir (orta həftədə ~37 saat). Eyni briqada axşam növbəsindən dərhal səhər növbəsinə düşmür (yoxlanıb).
