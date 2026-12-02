@@ -1,6 +1,6 @@
 # B5 — Ekran siyahısı və eskizlər
 
-`[Düymə]` istifadəçi əməlini, `▾` seçim siyahısını göstərir. `Z05`, `P05` və `Z05-PRS-01` repodakı zona, post və qurğu kodlarıdır. Göstərilən ekran icazələri təklifdir və T2 ilə C2 səlahiyyət matrisində təsdiqlənəcək.
+`[Düymə]` istifadəçi əməlini, `▾` seçim siyahısını göstərir. `Z05`, `P05` və `Z05-PRS-01` repodakı zona, post və qurğu kodlarıdır. Ekranların rol bölgüsü [C2 səlahiyyət matrisinə](../09_selahiyyet.csv) və [iş axınlarına](../10_is_axinlari.md) əsaslanır.
 
 ## 01. Giriş
 
@@ -31,7 +31,7 @@ Cari növbə və ya rola aid açıq işlər
 | Növbə rəisi | Cari növbəyə bax, növbəni təhvil ver və ya qəbul et |
 | Mexanik, elektrik, avtomatika mühəndisi | Mənim nasazlıqlarım, qurğu axtar |
 | Anbardar | Qalıqlara bax, mədaxil et, hərəkət tarixçəsinə bax |
-| Laborant | Laboratoriya zonasına və postuna bax |
+| Laborant | Növbə məlumatına və zavod planında laboratoriya zonasına bax |
 | Baş mühəndis | İdarə panelinə, aktiv nasazlıqlara və anbar xəbərdarlıqlarına bax |
 | Sistem administratoru | Hesabların və rolların idarə edilməsi. Bu modul ayrıca dəqiqləşdirilir. |
 
@@ -63,7 +63,7 @@ Növbəti növbəyə qeyd [______________________________]
 [Təhvil ver] / [Təhvili qəbul et]              [Tarixçə]
 ```
 
-Əsas düymə təhvilin vəziyyətinə və istifadəçinin növbəsinə görə dəyişir. Təhvil qəbul edilənədək yeni növbə açılmır. Məcburi sahələr C2-də razılaşdırılır.
+Əsas düymə təhvilin vəziyyətinə və istifadəçinin növbəsinə görə dəyişir. Təhvil qəbul edilənədək yeni növbə açılmır. İstehsal miqdarı və dayanma dəqiqəsi məcburidir. Açıq nasazlıqları sistem əlavə edir. Yarımçıq işlər və növbəti növbəyə qeyd ixtiyaridir.
 
 ## 05. Nasazlıqlar
 
@@ -111,7 +111,7 @@ Minimumdan aşağı qalıq qırmızı rənglə və “Minimumdan aşağı” mə
 
 ## 08. Anbar hərəkəti
 
-**Kim görür** — Anbardar mədaxili və tarixçəni görür. Demo ssenarisində mexanik nasazlıq kartından məxaric edir. Digər rolların yazma və təsdiq icazələri C2-də müəyyənləşir.
+**Kim görür** — Anbardar mədaxil və inventar düzəlişi edir, tarixçəni görür. Təyin edilmiş mexanik, elektrik və ya avtomatika mühəndisi nasazlıq kartından məxaric edir. Baş mühəndis hərəkətlərə baxa bilir.
 
 ```text
 Anbar hərəkəti
@@ -162,15 +162,14 @@ Zonalar üzrə dayanma | Anbar və qayda xəbərdarlıqları
 [Növbəyə bax] [Nasazlıqlara bax] [Anbara bax] [Planı aç]
 ```
 
-## T2 ilə razılaşdırılacaq məqamlar
+## Qalan açıq məqamlar
 
-- Hər rolun əsas əməlini öz ana panelindən edə bildiyini və hansı modulları oxuya, yaza, yaxud təsdiqləyə bildiyini C2 ilə tutuşdurmaq.
-- Növbə təhvili formasının məcburi sahələrini və istehsal miqdarının vahidini dəqiqləşdirmək.
-- Nasazlıqdan götürülən ehtiyat hissənin məxaricində mexanik və anbardarın icazələrini dəqiqləşdirmək.
+- Təhvil formasında istehsal miqdarının vahidini seçmək. C2-də butulka sayı təklif olunur.
+- Laboratoriya postunun çeklistini kimin doldurduğunu və növbə rəisinin nasazlıq aça bilib-bilmədiyini C2 üzrə dəqiqləşdirmək.
 
 ## Növbə ekranlarının E1 ilə birləşdirilməsi
 
-E2 şablonları [C2 iş axınının qaralamasına](../10_is_axinlari.md) əsaslanır. Aşağıdakı sahə adları E1 üçün təklifdir.
+E2 şablonları C2 iş axınına əsaslanır. D5 təsdiqindən sonra aşağıdakı sahə adları E1-i hazırlayanlarla dəqiqləşdirilir.
 
 | Şablon | E1-dən gözlənilən məlumat |
 | --- | --- |
