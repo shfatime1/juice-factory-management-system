@@ -1,6 +1,6 @@
 # Kadr hesabı və növbə qrafiki (C3)
 
-Hazırlayan: T2. Hesab `03_novbe_rejimi.md` təklifinə əsaslanır: gündə 2 növbə, həftədə 7 gün, 3 briqada (A, B, C).
+Hazırlayan: T2. Hesab `03_novbe_rejimi.md`-dəki təsdiqlənmiş rejimə əsaslanır: gündə 2 növbə, həftədə 7 gün, 3 briqada (A, B, C).
 
 ## Addım 1. Hər növbədə postlarda operatorlar (`06_postlar.csv`)
 
@@ -62,7 +62,7 @@ Ehtiyat 10% (məzuniyyət, xəstəlik, işdən çıxma üçün). 51 × 0,10 = 5,
 
 ## Laboratoriya postu (P10)
 
-Zavod həftədə 7 gün işləyir, laborant isə 1 nəfərdir və gündüz işləyir. Qərar (fərziyyə, mentor təsdiqləyəndə yekunlaşır):
+Zavod həftədə 7 gün işləyir, laborant isə 1 nəfərdir və gündüz işləyir. Qərar:
 
 - P10 yalnız iş günləri (bazar ertəsi–cümə) I növbədə, 08:00–16:00 işləyir. Həftədə 5 × 8 = 40 saat, yəni 1 laborant kifayətdir.
 - Şənbə, bazar və II növbədə laborant olmur. Bu vaxtlarda lab nəzarətini növbə rəisi sadə qeyd şəklində aparır (bax: `10_is_axinlari.md`).
