@@ -20,8 +20,8 @@
         {% if csrf_token is defined %}
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         {% endif %}
-        <label for="istehsal-miqdari">İstehsal miqdarı{% if handoff.unit %} ({{ handoff.unit }}){% endif %}</label>
-        <input id="istehsal-miqdari" name="istehsal_miqdari" type="number" min="0" step="any" value="{{ handoff.output | default('') }}" required>
+        <label for="istehsal-miqdari">İstehsal miqdarı (butulka sayı)</label>
+        <input id="istehsal-miqdari" name="istehsal_miqdari" type="number" min="0" step="1" value="{{ handoff.output | default('') }}" required>
         <label for="dayanma-deqiqesi">Dayanmalar (dəqiqə)</label>
         <input id="dayanma-deqiqesi" name="dayanma_deqiqesi" type="number" min="0" step="1" value="{{ handoff.downtime | default('') }}" required>
         <label for="yarimciq-isler">Yarımçıq işlər</label>
@@ -32,7 +32,7 @@
       </form>
     {% else %}
       <dl>
-        <dt>İstehsal miqdarı</dt><dd>{{ handoff.output }} {{ handoff.unit }}</dd>
+        <dt>İstehsal miqdarı</dt><dd>{{ handoff.output }} butulka</dd>
         <dt>Dayanmalar</dt><dd>{{ handoff.downtime }} dəq</dd>
         <dt>Yarımçıq işlər</dt><dd>{{ handoff.unfinished or '—' }}</dd>
         <dt>Növbəti növbəyə qeyd</dt><dd>{{ handoff.note or '—' }}</dd>

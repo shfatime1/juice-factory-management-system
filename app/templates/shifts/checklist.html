@@ -8,7 +8,7 @@
     <p>{{ shift.team }} · {{ shift.starts_at }}</p>
     {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
     <form class="shift-form" method="get" action="{{ checklist_url }}">
-      <label for="post_kodu">Operator postu</label>
+      <label for="post_kodu">İş postu</label>
       <select id="post_kodu" name="post_kodu" required>
         <option value="">Post seç</option>
         {% for post in posts %}

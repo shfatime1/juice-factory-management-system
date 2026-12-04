@@ -28,16 +28,16 @@ Cari növbə və ya rola aid açıq işlər
 | Rol | Ana paneldə qısa yollar |
 | --- | --- |
 | Proses operatoru | Növbəni qəbul et, nasazlıq aç, öz postuna bax |
-| Növbə rəisi | Cari növbəyə bax, növbəni təhvil ver və ya qəbul et |
+| Növbə rəisi | Cari növbəyə bax, növbəni təhvil ver və ya qəbul et, nasazlıq aç |
 | Mexanik, elektrik, avtomatika mühəndisi | Mənim nasazlıqlarım, qurğu axtar |
 | Anbardar | Qalıqlara bax, mədaxil et, hərəkət tarixçəsinə bax |
-| Laborant | Növbə məlumatına və zavod planında laboratoriya zonasına bax |
+| Laborant | P10 laboratoriya çeklistini doldur, növbəyə və zavod planında laboratoriya zonasına bax |
 | Baş mühəndis | İdarə panelinə, aktiv nasazlıqlara və anbar xəbərdarlıqlarına bax |
 | Sistem administratoru | Hesabların və rolların idarə edilməsi. Bu modul ayrıca dəqiqləşdirilir. |
 
 ## 03. Növbə qəbulu və çeklist
 
-**Kim görür** — Proses operatoru öz postunun çeklistini doldurur. Növbə rəisi cari növbədə kimlərin hansı postda olduğunu və çeklist vəziyyətini görür.
+**Kim görür** — Proses operatoru öz postunun, laborant isə P10 laboratoriya postunun çeklistini doldurur. Növbə rəisi cari növbədə kimlərin hansı postda olduğunu və çeklist vəziyyətini görür.
 
 ```text
 Növbə qəbulu | Briqada · Tarix · Başlama saatı
@@ -56,7 +56,7 @@ Z20-yə çıxarılan konteyner sayı      [____] ədəd
 
 ```text
 Növbə təhvili | Cari briqada → Növbəti briqada
-İstehsal miqdarı [____] [vahid]  Dayanmalar [____] dəq
+İstehsal miqdarı [____] butulka  Dayanmalar [____] dəq
 Açıq nasazlıqlar (sistem əlavə edir)        [Karta bax]
 Yarımçıq işlər [___________________________________]
 Növbəti növbəyə qeyd [______________________________]
@@ -75,11 +75,11 @@ Nasazlıqlar                                 [Nasazlıq aç]
 Kod | Qurğu | Status | Məsul | Açılma vaxtı | [Karta bax]
 ```
 
-“Nasazlıq aç” düyməsi açma səlahiyyəti olan rolda görünür.
+“Nasazlıq aç” düyməsini proses operatoru və növbə rəisi görür. Operator öz postu üzrə, növbə rəisi isə ayrıca postu olmayan zonalarda da nasazlıq aça bilir.
 
 ## 06. Nasazlıq kartı
 
-**Kim görür** — Operator nasazlığı açır. Təyin edilmiş mexanik, elektrik və ya avtomatika mühəndisi işi qəbul edir və bağlayır. Növbə rəisi və baş mühəndis izləyir. Anbardar bağlı anbar hərəkətini görə bilir.
+**Kim görür** — Proses operatoru və növbə rəisi nasazlıq aça bilir. Təyin edilmiş mexanik, elektrik və ya avtomatika mühəndisi işi qəbul edir və bağlayır. Növbə rəisi və baş mühəndis gedişatı izləyir. Anbardar bağlı anbar hərəkətini görə bilir.
 
 ```text
 Nasazlıq kartı | Kod · Status · Məsul · Açılma vaxtı
@@ -162,20 +162,15 @@ Zonalar üzrə dayanma | Anbar və qayda xəbərdarlıqları
 [Növbəyə bax] [Nasazlıqlara bax] [Anbara bax] [Planı aç]
 ```
 
-## Qalan açıq məqamlar
-
-- Təhvil formasında istehsal miqdarının vahidini seçmək. C2-də butulka sayı təklif olunur.
-- Laboratoriya postunun çeklistini kimin doldurduğunu və növbə rəisinin nasazlıq aça bilib-bilmədiyini C2 üzrə dəqiqləşdirmək.
-
 ## Növbə ekranlarının E1 ilə birləşdirilməsi
 
-E2 şablonları C2 iş axınına əsaslanır. D5 təsdiqindən sonra aşağıdakı sahə adları E1-i hazırlayanlarla dəqiqləşdirilir.
+E2 şablonları C2 iş axınına və D5 rəyində təsdiqlənən qərarlara əsaslanır. Aşağıdakı sahə adları E1-i hazırlayanlarla dəqiqləşdirilir.
 
 | Şablon | E1-dən gözlənilən məlumat |
 | --- | --- |
 | `shifts/panel.html` | `shift` (briqada, başlama vaxtı, status), `assignments` (post, işçi, çeklist vəziyyəti), rola uyğun `actions` (etiket və URL) |
-| `shifts/checklist.html` | Səlahiyyətli `posts`, `selected_post`, `items` (`07_ceklist.csv` sahələri və varsa `answer`, `note`), `checklist_url` və `submit_url` |
-| `shifts/handoff.html` | `handoff` (cari və növbəti briqada, istehsal miqdarı və vahidi, dayanma, yarımçıq iş və qeyd), sistemdən gələn `open_faults`, mərhələ və rola uyğun `submit_url` və ya `accept_url` |
+| `shifts/checklist.html` | Rola uyğun `posts` (laborant üçün P10), `selected_post`, `items` (`07_ceklist.csv` sahələri və varsa `answer`, `note`), `checklist_url` və `submit_url` |
+| `shifts/handoff.html` | `handoff` (cari və növbəti briqada, butulka sayı, dayanma, yarımçıq iş və qeyd), sistemdən gələn `open_faults`, mərhələ və rola uyğun `submit_url` və ya `accept_url` |
 | `shifts/history.html` | İstifadəçinin görə bildiyi `shifts` (briqada, başlama, bitmə, status və varsa təhvil URL-i) |
 
-Çeklist forması `post_kodu` və hər bənd üçün `cavab_<sira>`, “Hə/Yox” bəndlərində isə `qeyd_<sira>` göndərir. Təhvil forması `istehsal_miqdari`, `dayanma_deqiqesi`, `yarimciq_isler` və `novbeti_novbeye_qeyd` göndərir. Vahid E1-dən göstərilir. E1 postu, səlahiyyətləri, məcburi sahələri və növbənin vəziyyətini serverdə yoxlayır. Forma xətası olduqda şablona `error` və daxil edilmiş dəyərlər qaytarılır.
+Çeklist forması `post_kodu` və hər bənd üçün `cavab_<sira>`, “Hə/Yox” bəndlərində isə `qeyd_<sira>` göndərir. Təhvil forması `istehsal_miqdari` (mənfi olmayan tam butulka sayı), `dayanma_deqiqesi`, `yarimciq_isler` və `novbeti_novbeye_qeyd` göndərir. E1 postu, səlahiyyətləri, məcburi sahələri və növbənin vəziyyətini serverdə yoxlayır. Forma xətası olduqda şablona `error` və daxil edilmiş dəyərlər qaytarılır.
