@@ -174,3 +174,4 @@ E2 şablonları C2 iş axınına və D5 rəyində təsdiqlənən qərarlara əsa
 | `shifts/history.html` | İstifadəçinin görə bildiyi `shifts` (briqada, başlama, bitmə, status və varsa təhvil URL-i) |
 
 Çeklist forması `post_kodu` və hər bənd üçün `cavab_<sira>`, “Hə/Yox” bəndlərində isə `qeyd_<sira>` göndərir. Təhvil forması `istehsal_miqdari` (mənfi olmayan tam butulka sayı), `dayanma_deqiqesi`, `yarimciq_isler` və `novbeti_novbeye_qeyd` göndərir. E1 postu, səlahiyyətləri, məcburi sahələri və növbənin vəziyyətini serverdə yoxlayır. Forma xətası olduqda şablona `error` və daxil edilmiş dəyərlər qaytarılır.
+ test istifadəçilərinin adları (13_istifadeciler.csv) uydurmadır, real şəxslərə aid deyil.
