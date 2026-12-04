@@ -1,6 +1,6 @@
-# Növbə rejimi seçimi (B2, T2) — QARALAMA
+# Növbə rejimi seçimi (B2, T2)
 
-Status: qrup və müəllim təsdiqləməyib. Seçim təsdiqlənənə qədər bu qaralamadır.
+Status: D5-də təsdiqlənib.
 
 ## Variantlar (hesab: səhifədəki metod, həftəlik norma 40 saat)
 
@@ -10,18 +10,15 @@ Status: qrup və müəllim təsdiqləməyib. Seçim təsdiqlənənə qədər bu 
 | Gündə 2 növbə, həftədə 7 gün | 7 × 16 = 112 | 112 ÷ 40 = 2,8 → yuxarı | **3** |
 | Gündə 2 növbə, həftədə 5 gün | 5 × 16 = 80 | 80 ÷ 40 = 2 | **2** |
 
-Əmək Məcəlləsində həftəlik norma (40 saat) C3-də mənbədən yoxlanılmalıdır; burada fərziyyə kimi götürülüb.
+Həftəlik norma 40 saatdır (Əmək Məcəlləsi, maddə 89).
 
-## Təklif: gündə 2 növbə (həftədə 7 gün, 3 briqada)
+## Qərar: gündə 2 növbə (həftədə 7 gün, 3 briqada)
 
-Səbəblər (qrup razılaşdıqdan sonra son variantı yazın):
+Səbəblər:
 - Briqada sayı az olur, qrafik və hesab sadədir.
 - Gecə növbəsi yoxdur.
 - Platformada növbə qəbulu və təhvili hər iki rejimdə eyni işləyir; yalnız briqada və növbə sayı dəyişir.
 
-Qeyd: növbə saatları (məs. 08:00–16:00 və 16:00–24:00) qrupun qərarıdır, hələ seçilməyib.
+Növbə saatları: I növbə 08:00–16:00, II növbə 16:00–24:00.
 
-## Açıq suallar (qrupla / müəllimlə)
-1. Rejim: 24/7 yoxsa gündə 2 növbə?
-2. Elektrik, avtomatika və mexanik növbəlidirmi? CSV-də hələlik `növbəli` yazılıb, çünki demo ssenarisində mexanik nasazlığı növbə vaxtı qəbul edir. Qrup dəyişə bilər.
-3. Laborant və adminin kimə tabe olduğu (hələlik baş mühəndis, fərziyyə).
+Elektrik, avtomatika və mexanik növbəlidir. Laborant və admin baş mühəndisə tabedir.
