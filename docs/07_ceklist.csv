@@ -3,46 +3,52 @@ P01,1,Platforma tərəzisi işləyir və sıfırlanıb (Z01-TRZ-01),he_yox,
 P01,2,Qəbul edilən yükün çəkisi (Z01-TRZ-01),reqem,kq
 P01,3,Qəbul bunkeri təmizdir və işləyir (Z01-BNK-01),he_yox,
 P01,4,Bunker çıxış konveyeri işləyir (Z01-KNV-01),he_yox,
-P01,5,Gələn meyvədə çürük və ya yararsız meyvə görünür,he_yox,
+P01,5,Gələn meyvədə çürük və ya yararsız meyvə yoxdur,he_yox,
 P02,1,Rəflərdə zədəli və ya yıxılma riski olan palet yoxdur,he_yox,
-P02,2,Forklift növbə başında yoxlanıb və işləkdir,he_yox,
+P02,2,Forklift növbə başında yoxlanıb və işləkdir (Z10-FRK-01),he_yox,
 P02,3,Hazır məhsul partiyalar üzrə yerləşdirilib,he_yox,
 P02,4,Növbədə yüklənən palet sayı,reqem,ədəd
 P02,5,Növbə sonunda yükləmə qapıları bağlıdır,he_yox,
-P03,1,Baraban yuyucu işləyir (Z03-YUY-01),he_yox,
-P03,2,Yuyucu su nasosu işləyir və yuyucuya su verilir (Z03-NAS-01),he_yox,
-P03,3,Yuyucuya qaldırıcı konveyer işləyir (Z03-KNV-01),he_yox,
-P03,4,Çeşidləmə lenti təmizdir və işləyir (Z03-CES-01),he_yox,
-P03,5,Aktiv operator məntəqəsi sayı (Z03-CES-01),reqem,ədəd
-P03,6,Ayrılmış yararsız meyvənin çəkisi (Z03-CES-01),reqem,kq
+P03,1,İslatma çəni su ilə doludur və meyvə axını var (Z03-CEN-01),he_yox,
+P03,2,Baraban yuyucu işləyir (Z03-YUY-01),he_yox,
+P03,3,Yuyucu su nasosu işləyir və yuyucuya su verilir (Z03-NAS-01),he_yox,
+P03,4,Yuyucuya qaldırıcı konveyer işləyir (Z03-KNV-01),he_yox,
+P03,5,Çeşidləmə lenti təmizdir və işləyir (Z03-CES-01),he_yox,
+P03,6,Aktiv operator məntəqəsi sayı (Z03-CES-01),reqem,ədəd
+P03,7,Ayrılmış yararsız meyvənin çəkisi (Z03-CES-01),reqem,kq
 P04,1,Qabıq soyana konveyer işləyir (Z04-KNV-01),he_yox,
 P04,2,Qabıq soyan maşın təmiz və işləkdir (Z04-QBS-01),he_yox,
 P04,3,Kəsici təmiz və işləkdir (Z04-KES-01),he_yox,
 P04,4,Dəyirmanda qeyri-adi səs və ya titrəyiş yoxdur (Z04-DYR-01),he_yox,
-P04,5,Kütlə nasosu işləyir (Z04-NAS-01),he_yox,
-P04,6,"Qabıq və çəyirdək yığılma qabı doludur, boşaldılmalıdır",he_yox,
+P04,5,Kütlə çəni səviyyəsi normaldır (Z04-CEN-01),he_yox,
+P04,6,Kütlə nasosu işləyir (Z04-NAS-01),he_yox,
+P04,7,Qabıq və çəyirdək yığılma qabı boşdur (vaxtında boşaldılıb),he_yox,
 P05,1,Pres 1 işləyir (Z05-PRS-01),he_yox,
 P05,2,Pres 2 işləyir (Z05-PRS-02),he_yox,
 P05,3,Pres qalığı konveyeri işləyir (Z05-KNV-01),he_yox,
-P05,4,Xam şirə nasosu işləyir (Z05-NAS-01),he_yox,
-P05,5,Z20-yə çıxarılan pres qalığı konteynerlərinin sayı,reqem,ədəd
+P05,4,"Şirə yığma çəni səviyyəsi normaldır, daşma yoxdur (Z05-CEN-01)",he_yox,
+P05,5,Xam şirə nasosu işləyir (Z05-NAS-01),he_yox,
+P05,6,Z20-yə çıxarılan pres qalığı konteynerlərinin sayı,reqem,ədəd
 P06,1,"Dekanter işləyir, titrəyiş yoxdur (Z06-DEK-01)",he_yox,
-P06,2,UF qurğusu işləyir (Z06-UFQ-01),he_yox,
-P06,3,UF qurğusunda təzyiq (Z06-UFQ-01),reqem,bar
-P06,4,Filtrat nasosu işləyir (Z06-NAS-01),he_yox,
-P06,5,Filtrasiya olunmuş şirə bulanıqdır,he_yox,
+P06,2,"Bufer çəni 1 səviyyəsi normaldır, UF qurğularını qidalandırır (Z06-CEN-01)",he_yox,
+P06,3,"UF qurğuları 1, 2 və 3 işləyir (Z06-UFQ-01) (Z06-UFQ-02) (Z06-UFQ-03)",he_yox,
+P06,4,UF qurğusu 1-də təzyiq (Z06-UFQ-01),reqem,bar
+P06,5,Bufer çəni 2 səviyyəsi normaldır (Z06-CEN-02),he_yox,
+P06,6,Filtrat nasosu işləyir (Z06-NAS-01),he_yox,
+P06,7,Filtrasiya olunmuş şirə durudur,he_yox,
 P07,1,"Pasterizator işləyir, buxar və soyuq su verilir (Z07-IDS-01)",he_yox,
 P07,2,Pasterizasiya çıxış temperaturu (Z07-IDS-01),reqem,°C
 P07,3,Temperatur texnoloji hədd daxilindədir (Z07-IDS-01),he_yox,
 P07,4,Bufer çəni təmizdir (Z07-CEN-01),he_yox,
 P07,5,Doldurucu qidalanma nasosu işləyir (Z07-NAS-01),he_yox,
-P08,1,Boş butulka konveyeri işləyir (Z08-KNV-01),he_yox,
-P08,2,Doldurucu işləyir (Z08-DOL-01),he_yox,
-P08,3,Qapaq bağlayan işləyir (Z08-QAP-01),he_yox,
-P08,4,Kodlayıcıda partiya və tarix kodu düzgün çap olunur (Z08-KOD-01),he_yox,
-P08,5,Dolu butulka konveyeri işləyir (Z08-KNV-02),he_yox,
-P08,6,Doldurma xəttində CIP yuyulması növbə başında aparılıb (Z21-CIP-01),he_yox,
-P08,7,Bağlanmamış və ya zədəli butulka sayı (Z08-QAP-01),reqem,ədəd
+P08,1,"Depaletləyici və yaxalayıcı, boş butulka konveyeri işləyir (Z08-DPL-01) (Z08-KNV-01)",he_yox,
+P08,2,Bufer çəni səviyyəsi normaldır (Z08-CEN-01),he_yox,
+P08,3,Doldurucu işləyir (Z08-DOL-01),he_yox,
+P08,4,Qapaq bağlayan işləyir (Z08-QAP-01),he_yox,
+P08,5,Kodlayıcıda partiya və tarix kodu düzgün çap olunur (Z08-KOD-01),he_yox,
+P08,6,"Yoxlama qurğusu qüsurlu butulkanı çıxarır, dolu butulka konveyeri işləyir (Z08-YXL-01) (Z08-KNV-02)",he_yox,
+P08,7,Doldurma xəttində CIP yuyulması növbə başında aparılıb,he_yox,
+P08,8,Bağlanmamış və ya zədəli butulka sayı (Z08-QAP-01),reqem,ədəd
 P09,1,"Etiketləyici işləyir, etiket düzgün yapışır (Z09-ETK-01)",he_yox,
 P09,2,Qutulayan işləyir (Z09-QUT-01),he_yox,
 P09,3,Qutu konveyeri işləyir (Z09-KNV-01),he_yox,
@@ -51,15 +57,16 @@ P09,5,Streç plyonka kifayət edir (Z09-STR-01),he_yox,
 P09,6,Növbədə hazırlanan palet sayı (Z09-PAL-01),reqem,ədəd
 P10,1,Refraktometr kalibrlənib və işləkdir (Z14-REF-01),he_yox,
 P10,2,pH-metr kalibrlənib və işləkdir (Z14-PHM-01),he_yox,
-P10,3,Nümunənin Brix dəyəri (Z14-REF-01),reqem,°Bx
-P10,4,Nümunənin pH dəyəri (Z14-PHM-01),reqem,pH
-P10,5,Nəticələr normaya uyğundur,he_yox,
-P10,6,Nəticələr növbə rəisinə bildirilib,he_yox,
+P10,3,HPLC xromatoqrafı işləyir və kalibrlənib (Z14-HPL-01),he_yox,
+P10,4,Nümunənin Brix dəyəri (Z14-REF-01),reqem,°Bx
+P10,5,Nümunənin pH dəyəri (Z14-PHM-01),reqem,pH
+P10,6,Nəticələr normaya uyğundur,he_yox,
+P10,7,Nəticələr növbə rəisinə bildirilib,he_yox,
 P11,1,"SCADA və HMI ekranı bütün zonaları göstərir, rabitə var",he_yox,
 P11,2,Soyuq otaq temperaturu (Z12-SOY-01),reqem,°C
 P11,3,Buxar qazanı işləyir (Z19-BXQ-01),he_yox,
 P11,4,Buxar təzyiqi (Z19-BXQ-01),reqem,bar
-P11,5,Kompressor işləyir və sıxılmış hava təzyiqi normaldır (Z19-KMP-01),he_yox,
+P11,5,"Kompressor işləyir və sıxılmış hava təzyiqi normaldır (Z19-KMP-01), hava quruducusu işləyir (Z19-HQR-01)",he_yox,
 P11,6,Çiller işləyir (Z19-SOY-01),he_yox,
-P11,7,CIP stansiyası hazır vəziyyətdədir (Z21-CIP-01),he_yox,
-P11,8,Açıq alarm var,he_yox,
+P11,7,"CIP stansiyası hazır vəziyyətdədir (Z21-CIP-01), CIP nasosu işləyir (Z21-NAS-01)",he_yox,
+P11,8,Açıq alarm yoxdur,he_yox,
