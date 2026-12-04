@@ -23,13 +23,13 @@ P10 (laboratoriya, laborant) gündüz postudur, növbəli sayılmır.
 ## Addım 2. Hər növbədə heyət
 
 - Operatorlar: 13
-- Növbə rəisi: 1 (fərziyyə: hər növbədə 1)
-- Növbə texniklər: 3 (elektrik 1, avtomatika 1, mexanik 1; fərziyyə, texniki otaq Z19 post deyil, onları texniklər əhatə edir)
+- Növbə rəisi: 1 (hər növbədə 1)
+- Növbə texniklər: 3 (elektrik 1, avtomatika 1, mexanik 1; texniki otaq Z19 post deyil, onları texniklər əhatə edir)
 - **Bir növbədə: 17 nəfər**
 
 ## Addım 3. Briqada sayı
 
-Fərziyyə: növbə 8 saat, həftəlik norma 40 saat. Mənbə: Azərbaycan Respublikası Əmək Məcəlləsi, maddə 89 (normal iş vaxtı gündə 8 saatdan, həftədə 40 saatdan çox olmamalıdır); məlumat: https://azertag.az/xeber/1954718
+Növbə 8 saat (I: 08:00–16:00, II: 16:00–24:00), həftəlik norma 40 saat. Mənbə: Azərbaycan Respublikası Əmək Məcəlləsi, maddə 89 (normal iş vaxtı gündə 8 saatdan, həftədə 40 saatdan çox olmamalıdır); məlumat: https://azertag.az/xeber/1954718
 
 - Həftədə örtülməli saat: 2 növbə × 8 saat × 7 gün = 112 saat
 - 112 ÷ 40 = 2,8, yuxarı yuvarlaqlaşdırırıq: **3 briqada**
@@ -40,7 +40,7 @@ Fərziyyə: növbə 8 saat, həftəlik norma 40 saat. Mənbə: Azərbaycan Respu
 
 ## Addım 5. Ehtiyat
 
-Ehtiyat 10% (fərziyyə: məzuniyyət, xəstəlik, işdən çıxma üçün). 51 × 0,10 = 5,1, yuxarı yuvarlaqlaşdırırıq: **6 nəfər** (hər briqadaya 2).
+Ehtiyat 10% (məzuniyyət, xəstəlik, işdən çıxma üçün). 51 × 0,10 = 5,1, yuxarı yuvarlaqlaşdırırıq: **6 nəfər** (hər briqadaya 2).
 
 ## Addım 6. Gündüz heyəti və yekun
 
@@ -60,10 +60,14 @@ Ehtiyat 10% (fərziyyə: məzuniyyət, xəstəlik, işdən çıxma üçün). 51 
 - 17 × 2 = 34, ehtiyat 10% = 4, gündüz 4, cəmi **42 nəfər**
 - Üstünlük: az kadr. Çatışmazlıq: şənbə və bazar istehsal yoxdur.
 
-## Diqqət
+## Laboratoriya postu (P10)
 
-- Laboratoriya postu gündüzdür, 2-ci növbədə laborant yoxdur. D5 yoxlamasında ("hər postun hər növbədə operatoru var?") P10 istisna kimi qeyd olunmalıdır.
-- Fərziyyələr qrupla təsdiqlənməlidir: 2 növbə, hər növbədə hər sahədən 1 texnik, ehtiyat 10%, gündüz heyəti 4 nəfər.
+Zavod həftədə 7 gün işləyir, laborant isə 1 nəfərdir və gündüz işləyir. Qərar (fərziyyə, mentor təsdiqləyəndə yekunlaşır):
+
+- P10 yalnız iş günləri (bazar ertəsi–cümə) I növbədə, 08:00–16:00 işləyir. Həftədə 5 × 8 = 40 saat, yəni 1 laborant kifayətdir.
+- Şənbə, bazar və II növbədə laborant olmur. Bu vaxtlarda lab nəzarətini növbə rəisi sadə qeyd şəklində aparır (bax: `10_is_axinlari.md`).
+- Kadr dəyişmir: gündüz heyəti 4 nəfər, yekun 61 nəfər.
+- Alternativ: P10 həftədə 7 gün I növbədə işləsə, 56 saat ÷ 40 = 1,4, yəni 2 laborant lazımdır (gündüz heyəti 5, cəmi 62).
 
 ## Növbə qrafiki
 

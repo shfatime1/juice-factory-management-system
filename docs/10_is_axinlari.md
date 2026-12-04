@@ -1,6 +1,6 @@
 # İş axınları (C2, T2)
 
-Status: B5 ekran eskizlərinə (`docs/ekranlar/README.md`) uyğun hazırlanıb. Aşağıdakı "Qalan açıq suallar" qrupla razılaşdırılır.
+Status: B5 ekran eskizlərinə (`docs/ekranlar/README.md`) və D5 mentor qərarlarına uyğundur.
 
 Səlahiyyət kodları (`09_selahiyyet.csv`): `-` görmür, `O` oxuyur, `Y` yazır, `T` təsdiqləyir.
 Rol adları `03_vezifeler.csv`-dəki `platforma_rolu` ilə eynidir.
@@ -18,7 +18,7 @@ Rol adları `03_vezifeler.csv`-dəki `platforma_rolu` ilə eynidir.
 ## 1. Növbə qəbulu və təhvili
 
 1. Növbə rəisi növbəni açır (briqada, tarix, başlama vaxtı). Bir xəttdə eyni anda bir açıq növbə ola bilər.
-2. Operator öz postunu seçir və qəbul çeklistini doldurur (`07_ceklist.csv`). "Yox" cavabında qeyd məcburidir. Rəqəm tələb edən bənddə vahid göstərilir.
+2. Operator öz postunu seçir və qəbul çeklistini doldurur (`07_ceklist.csv`). P10 (laboratoriya) çeklistini laborant doldurur. "Yox" cavabında qeyd məcburidir. Rəqəm tələb edən bənddə vahid göstərilir.
 3. Növbə rəisi hansı postda kimin olduğunu və çeklist vəziyyətini görür.
 4. Növbə bitəndə cari növbə rəisi təhvili göndərir:
    - **Məcburi:** istehsal miqdarı, dayanmalar (dəq), açıq nasazlıqlar (sistem avtomatik əlavə edir).
@@ -27,7 +27,7 @@ Rol adları `03_vezifeler.csv`-dəki `platforma_rolu` ilə eynidir.
 
 ## 2. Nasazlıq
 
-1. Operator nasazlıq açır: zona → qurğu → komponent, kataloqdan növ, təsvir, dayanma var/yox. Status: **açıq**.
+1. Operator nasazlıq açır (növbə rəisi də aça bilər; postu olmayan zonalarda nasazlığı o açır): zona → qurğu → komponent, kataloqdan növ, təsvir, dayanma var/yox. Status: **açıq**.
 2. Növə görə elektrik, avtomatika və ya mexanikə avtomatik ötürülür. Sistem oxşar keçmiş nasazlıqları göstərir (F1).
 3. Təyin edilmiş texnik **Qəbul et** düyməsini basır. Status: **qəbul edildi**.
 4. **İcraya başla**. Status: **icrada**. Lazım olsa, 3-cü axınla ehtiyat hissə götürür.
@@ -46,13 +46,21 @@ Rol adları `03_vezifeler.csv`-dəki `platforma_rolu` ilə eynidir.
 2. Qalıq hərəkətlərin cəmindən hesablanır, ayrıca saxlanmır.
 3. Hərəkət tarixçəyə yazılır. Minimumdan aşağı xəbərdarlıq yenilənir.
 
+## 5. Laboratoriya postu (P10) və laborant olmayan vaxtlar
+
+1. P10 bazar ertəsi–cümə, I növbədə (08:00–16:00) işləyir. Laborant həmin vaxt P10 çeklistini doldurur.
+2. Şənbə, bazar və II növbədə laborant olmur. Növbə qəbulunda P10 çeklisti "bu növbədə işləmir" kimi qeyd olunur və təhvili bloklamır.
+3. Həmin növbədə hazır məhsulun keyfiyyət nəzarətini növbə rəisi sadə qeyd kimi yazır. Nəticəni növbəti iş günü laborant yoxlayır.
+
 ## B5-in "T2 ilə razılaşdırılacaq məqamlar"ına cavablar
 
 1. **Rolların oxuma/yazma/təsdiq hüquqları:** `09_selahiyyet.csv`-dədir və ana paneldəki əsas əməllərə uyğun qurulub.
-2. **Təhvilin məcburi sahələri:** istehsal miqdarı, dayanmalar, açıq nasazlıqlar. İxtiyari: yarımçıq işlər, növbəti növbəyə qeyd. **İstehsal miqdarının vahidi açıqdır.** Təklif: **butulka (ədəd)**, çünki Z08 çıxışı kodlanmış butulkadır. Alternativlər: litr, palet. Qrup seçsin və səbəbini yazsın.
+2. **Təhvilin məcburi sahələri:** istehsal miqdarı, dayanmalar, açıq nasazlıqlar. İxtiyari: yarımçıq işlər, növbəti növbəyə qeyd. **İstehsal miqdarının vahidi:** **butulka (ədəd)**, çünki Z08 çıxışı kodlanmış butulkadır. D5-də təsdiqlənib: **butulka (ədəd)**.
 3. **Məxaricdə mexanik və anbardarın icazələri:** mexanik (və elektrik, avtomatika) məxarici nasazlıq kartından `Y` ilə yazır. Anbardar məxarici görür (`O`), mədaxil və inventar düzəlişini yazır və təsdiqləyir (`T`).
 
-## Qalan açıq suallar
+## D5-də qərarlaşdırılanlar
 
-1. Laborant: eskizdə yalnız "laboratoriya zonasına və postuna bax" var. Lab postunun çeklistini kim doldurur? Laborant doldurursa, `novbe` sütununda `Y` olmalıdır (Aysu ilə).
-2. Nasazlıq açma səlahiyyəti: eskizə görə yalnız operator açır. Növbə rəisi də açsın?
+- Laborant P10 çeklistini doldurur (`novbe` hüququ `Y`).
+- Növbə rəisi də nasazlıq aça bilir (`nasazliq` hüququ `Y`).
+- Təhvildə istehsal miqdarının vahidi butulkadır (ədəd).
+- `is_jurnali` modulu çıxarılıb.
