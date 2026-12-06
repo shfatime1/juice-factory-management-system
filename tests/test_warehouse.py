@@ -195,7 +195,9 @@ class WarehouseMovementTests(unittest.TestCase):
         for login in ("anbardar", "bas_muhendis"):
             client = self.client(login)
             self.assertIn("Anbar (1 xəbərdarlıq)", client.get("/").get_data(as_text=True))
-            self.assertIn(DEMO_PART, client.get("/anbar/").get_data(as_text=True).split("Xəbərdarlıq")[1])
+            page = client.get("/anbar/").get_data(as_text=True)
+            alert = page.split('<div class="form-error" role="alert">', 1)[1].split("</div>", 1)[0]
+            self.assertIn(DEMO_PART, alert)
         self.assertNotIn("xəbərdarlıq", mechanic.get("/").get_data(as_text=True))
         # Anbardar hərəkət tarixçəsində nasazlığa keçid görür və nasazlıq kartını açır.
         warehouse = self.client("anbardar")

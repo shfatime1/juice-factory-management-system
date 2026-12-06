@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Xəbərdarlıqlar · Şirə zavodu{% endblock %}
+{% block content %}
+  <section class="shift-section">
+    <h1>Xəbərdarlıqlar</h1>
+    {% if items %}
+      <ul>
+        {% for item in items %}
+          <li>
+            {% if item.nov == 'tekrar_nasazliq' %}
+              <strong>Təkrar nasazlıq:</strong> {{ item.qurgu_tag }} qurğusunda son 7 gündə {{ item.say }} nasazlıq.
+              <a href="{{ url_for('fault_pages.index', q=item.qurgu_tag) }}">Nasazlıqlara bax</a>
+            {% elif item.nov == 'asagi_qaliq' %}
+              <strong>Az qalıq:</strong> {{ item.kod }} · {{ item.ad }} — {{ item.qaliq }} {{ item.vahid }}, minimum {{ item.minimum }}.
+              <a href="{{ url_for('warehouse.index', q=item.kod) }}">Anbara bax</a>
+            {% elif item.nov == 'geciken_tehvil' %}
+              <strong>Gecikən təhvil:</strong> {{ item.briqada }} briqadası üçün təhvil {{ item.deqiqe }} dəqiqə gecikir.
+              <a href="{{ url_for('shifts.panel') }}">Növbəyə bax</a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Hazırda göstəriləcək xəbərdarlıq yoxdur.</p>
+    {% endif %}
+  </section>
+{% endblock %}

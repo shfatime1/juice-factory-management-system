@@ -142,6 +142,8 @@ def layout_context():
                 navigation.append({"label": label, "url": url_for(LIVE_MODULES[module]) if module in LIVE_MODULES else None})
         if current_user.role == "baş_muhendis":
             navigation.append({"label": "İdarə paneli", "url": None})
+        if current_user.role in {"baş_muhendis", "novbe_reisi", "anbardar"}:
+            navigation.append({"label": "Xəbərdarlıqlar", "url": url_for("alerts.index")})
     return {"account": current_user if current_user.is_authenticated else None,
             "navigation": navigation, "logout_url": url_for("logout"), "csrf_token": csrf_token}
 
@@ -239,3 +241,5 @@ from app.plan_live import plan_live  # E8: planın canlı vəziyyəti
 app.register_blueprint(plan_live)
 from app.warehouse import warehouse as warehouse_blueprint
 app.register_blueprint(warehouse_blueprint)
+from app.alerts import alerts_bp
+app.register_blueprint(alerts_bp)
