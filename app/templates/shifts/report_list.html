@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Növbə hesabatları · Şirə zavodu{% endblock %}
+
+{% block content %}
+  <section class="shift-section">
+    <h1>Növbə hesabatları</h1>
+    <div class="shift-table">
+      <table>
+        <thead><tr><th scope="col">Briqada</th><th scope="col">Başlama</th><th scope="col">Bitmə</th><th scope="col">Status</th><th scope="col">Hesabat</th></tr></thead>
+        <tbody>
+          {% for s in shifts %}
+            <tr><td>{{ s.briqada }}</td><td>{{ s.baslama }}</td><td>{{ s.bitme or '—' }}</td><td>{{ s.status_ad }}</td>
+              <td><a href="{{ s.url }}">Hesabata bax</a></td></tr>
+          {% else %}
+            <tr><td colspan="5">Hələ növbə yoxdur.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}
