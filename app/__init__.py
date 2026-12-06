@@ -218,3 +218,5 @@ from app.faults import faults as faults_blueprint
 app.register_blueprint(faults_blueprint)
 from app.fault_pages import fault_pages
 app.register_blueprint(fault_pages)
+from app.plan_live import plan_live  # E8: planın canlı vəziyyəti
+app.register_blueprint(plan_live)
