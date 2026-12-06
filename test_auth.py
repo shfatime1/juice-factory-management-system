@@ -8,7 +8,7 @@ import unittest
 from werkzeug.security import check_password_hash, generate_password_hash
 
 import seed
-from app import MODULES, app, permission_required
+from app import LIVE_MODULES, MODULES, app, permission_required
 
 
 @app.get("/_test_permission/<module>/<action>")
@@ -77,7 +77,7 @@ class AuthTests(unittest.TestCase):
                 page = self.client.get("/").get_data(as_text=True)
                 for module, label in MODULES.items():
                     allowed = matrix[role][module] != "-"
-                    rendered = (f'>{label}</a>' in page) if module == 'novbe' else (label + " (tezliklə)" in page)
+                    rendered = (f'>{label}</a>' in page) if module in LIVE_MODULES else (label + " (tezliklə)" in page)
                     self.assertEqual(rendered, allowed, (role, module))
                     for action, levels in {"read": "OYT", "write": "YT", "approve": "T"}.items():
                         response = self.client.get(f"/_test_permission/{module}/{action}")
