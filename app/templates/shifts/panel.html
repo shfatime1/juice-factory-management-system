@@ -21,6 +21,28 @@
       </div>
     {% else %}
       <p>Açıq növbə yoxdur.</p>
+      {% if can_open %}
+        <form method="post" action="{{ url_for('shifts.open_shift') }}" class="shift-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label for="briqada">Briqada</label>
+          <select id="briqada" name="briqada" required>
+            <option value="{{ user_team }}">{{ user_team }}</option>
+          </select>
+          <button class="primary" type="submit">Növbəni aç</button>
+        </form>
+      {% endif %}
+    {% endif %}
+    {% if shift and quality_notes %}
+      <h2>Laboratoriya qeydləri</h2>
+      <ul>{% for note in quality_notes %}<li>{{ note.vaxt }} · {{ note.details }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if can_note %}
+      <form method="post" action="{{ url_for('shifts.quality_note') }}" class="shift-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="lab-qeyd">Laborant olmayan vaxt üçün keyfiyyət qeydi</label>
+        <textarea id="lab-qeyd" name="qeyd" required></textarea>
+        <button type="submit">Qeydi saxla</button>
+      </form>
     {% endif %}
     <div class="shift-actions">
       {% for action in actions %}

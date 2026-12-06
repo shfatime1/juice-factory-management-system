@@ -75,3 +75,23 @@ Girişdən sonra menyu C2 səlahiyyət matrisinə əsaslanır. Hələ hazırlanm
 digər modullar qurulanda onların marşrutlarında `permission_required`
 dekoratoru tətbiq edilməli və C2-dəki istifadəçiyə aid məlumat məhdudiyyətləri
 ayrıca yoxlanmalıdır.
+
+## Növbə modulu
+
+Mövcud lokal baza köhnə səlahiyyət matrisi ilə yaradılıbsa, şifrələri və
+növbələri silmədən yeniləmək üçün `flask sync-permissions` işlədin. Sonra
+`flask run` ilə tətbiqi açın. Hər istifadəçiyə əvvəlki bölmədə göstərildiyi
+kimi lokal parol təyin olunur.
+
+Növbə rəisi öz briqadasının növbəsini açır, operatorlar (P10 üçün laborant)
+postlarını qəbul edir. Növbə rəisi təhvil formasında növbəti briqadanı seçir;
+seçilmiş briqadanın növbə rəisi öz hesabı ilə daxil olub təhvili qəbul edir.
+Bundan sonra həmin briqada yeni növbə aça bilər. Briqada seçimi hazırda
+qrafikdən avtomatik müəyyən edilmir; seçimi növbə rəisi edir.
+
+P10 yalnız iş günləri saat 08:00–16:00 başlayan növbədə aktivdir. Digər
+növbələrdə növbə rəisi paneldə laboratoriya qeydi yaza bilər; qeyd tarixçədə
+təhvilə baxarkən də görünür. Təhvil verilən anda bazadakı açıq nasazlıqların
+siyahısı saxlanılır; nasazlıq modulu E4 ayrıca hazırlanır.
+
+Yoxlamalar: `python -m unittest -v test_shifts test_seed test_auth test_plan`.

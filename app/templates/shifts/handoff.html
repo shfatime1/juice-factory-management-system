@@ -12,14 +12,23 @@
       {% for fault in open_faults %}
         <li>{% if fault.url %}<a href="{{ fault.url }}">{{ fault.label }}</a>{% else %}{{ fault.label }}{% endif %}</li>
       {% else %}
-        <li>Açıq nasazlıq yoxdur.</li>
+        <li>Göstəriləcək açıq nasazlıq yoxdur.</li>
       {% endfor %}
     </ul>
+    {% if quality_notes %}
+      <h2>Laboratoriya qeydləri</h2>
+      <ul>{% for note in quality_notes %}<li>{{ note.vaxt }} · {{ note.details }}</li>{% endfor %}</ul>
+    {% endif %}
     {% if submit_url %}
       <form class="shift-form" method="post" action="{{ submit_url }}">
         {% if csrf_token is defined %}
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         {% endif %}
+        <label for="novbeti-briqada">Növbəti briqada</label>
+        <select id="novbeti-briqada" name="novbeti_briqada" required>
+          <option value="">Briqada seçin</option>
+          {% for team in teams %}{% if team != current_team %}<option value="{{ team }}">{{ team }}</option>{% endif %}{% endfor %}
+        </select>
         <label for="istehsal-miqdari">İstehsal miqdarı (butulka sayı)</label>
         <input id="istehsal-miqdari" name="istehsal_miqdari" type="number" min="0" step="1" value="{{ handoff.output | default('') }}" required>
         <label for="dayanma-deqiqesi">Dayanmalar (dəqiqə)</label>

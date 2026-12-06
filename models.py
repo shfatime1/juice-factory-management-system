@@ -32,7 +32,10 @@ def create_tables(connection: sqlite3.Connection) -> None:
     CREATE TABLE shift_checks (id INTEGER PRIMARY KEY, shift_id INTEGER, user_id INTEGER,
         post_kodu TEXT, bend_id INTEGER, cavab TEXT, qeyd TEXT, vaxt TEXT);
     CREATE TABLE handovers (id INTEGER PRIMARY KEY, shift_id INTEGER, veren_id INTEGER,
-        qebul_eden_id INTEGER, istehsal REAL, dayanmalar TEXT, qeyd TEXT, vaxt TEXT);
+        qebul_eden_id INTEGER, istehsal REAL, dayanmalar TEXT, qeyd TEXT, vaxt TEXT,
+        novbeti_briqada TEXT, yarimciq_isler TEXT, tesdiq_vaxti TEXT, nasazliqlar_json TEXT);
+    CREATE TABLE shift_events (id INTEGER PRIMARY KEY, shift_id INTEGER NOT NULL,
+        user_id INTEGER NOT NULL, action TEXT NOT NULL, vaxt TEXT NOT NULL, details TEXT);
     CREATE TABLE fault_types (kod TEXT PRIMARY KEY, kateqoriya TEXT, ad TEXT,
         elamet TEXT, kime_oturulur TEXT, menbe TEXT);
     CREATE TABLE faults (id INTEGER PRIMARY KEY, komponent_tag TEXT, qurgu_tag TEXT,

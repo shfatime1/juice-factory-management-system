@@ -39,6 +39,7 @@
     </div>
   </header>
   <main class="page" id="main">
+    {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
     {% block content %}{% endblock %}
   </main>
 </body>
