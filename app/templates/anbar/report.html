@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Anbar hesabatı · Şirə zavodu{% endblock %}
+{% block content %}
+  <style>
+    @media print {
+      .site-header, .no-print { display: none !important; }
+      .page { width: 100%; padding: 0; }
+    }
+  </style>
+  <a class="shift-action no-print" href="{{ url_for('warehouse.index') }}">Qalıqlara qayıt</a>
+  <h1>Anbar hesabatı</h1>
+  <p class="form-note">
+    Dövr: {% if start or end %}{{ start or '…' }} — {{ end or '…' }}{% else %}bütün dövr{% endif %}.
+    Sifariş siyahısı cari qalığa görədir.
+  </p>
+  <form class="shift-form no-print" method="get">
+    <label for="baslama">Başlama tarixi</label>
+    <input type="date" id="baslama" name="baslama" value="{{ start or '' }}">
+    <label for="bitme">Bitmə tarixi</label>
+    <input type="date" id="bitme" name="bitme" value="{{ end or '' }}">
+    <div class="shift-actions">
+      <button type="submit">Göstər</button>
+      <a class="shift-action" href="{{ url_for('warehouse.report') }}">Filtrləri təmizlə</a>
+      <button type="button" onclick="window.print()">Çap et</button>
+    </div>
+  </form>
+
+  <h2>Sifariş siyahısı</h2>
+  <p class="form-note">Minimumdan aşağı olan hissələr. Sifariş miqdarı = max − qalıq.</p>
+  {% if orders %}
+    <div class="shift-table"><table class="stock-table">
+      <thead><tr><th scope="col">Material</th><th scope="col">Ad</th><th scope="col">Qalıq</th><th scope="col">Min</th><th scope="col">Max</th><th scope="col">Sifariş</th><th scope="col">Vahid</th><th scope="col">Rəf</th></tr></thead>
+      <tbody>
+        {% for item in orders %}
+          <tr class="stock-low">
+            <td>{{ item.kod }}</td>
+            <td>{{ item.ad }}</td>
+            <td>{{ item.qaliq }}</td>
+            <td>{{ item.min_qaliq | int if item.min_qaliq == (item.min_qaliq | int) else item.min_qaliq }}</td>
+            <td>{{ item.max_qaliq | int if item.max_qaliq == (item.max_qaliq | int) else item.max_qaliq }}</td>
+            <td><strong>{{ item.sifaris }}</strong></td>
+            <td>{{ item.vahid }}</td>
+            <td>{{ item.ref or '—' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  {% else %}
+    <p>Sifariş lazım deyil: heç bir hissənin qalığı minimumdan aşağı deyil.</p>
+  {% endif %}
+
+  <h2>Sərfiyyat</h2>
+  <p class="form-note">Nasazlıqlar üçün anbardan götürülən hissələr (məxaric): hansı hissə, nə qədər, hansı qurğuya.</p>
+  {% if used %}
+    <div class="shift-table"><table class="stock-table">
+      <thead><tr><th scope="col">Material</th><th scope="col">Ad</th><th scope="col">Qurğu</th><th scope="col">Miqdar</th><th scope="col">Vahid</th><th scope="col">Nasazlıq sayı</th></tr></thead>
+      <tbody>
+        {% for row in used %}
+          <tr>
+            <td><a href="{{ url_for('warehouse.history', kod=row.kod, nov='mexaric') }}">{{ row.kod }}</a></td>
+            <td>{{ row.ad or '—' }}</td>
+            <td>{% if row.qurgu_tag %}{{ row.qurgu_tag }} · {{ row.qurgu_adi or '—' }}{% else %}—{% endif %}</td>
+            <td>{{ row.miqdar }}</td>
+            <td>{{ row.vahid or '' }}</td>
+            <td>{{ row.nasazliq_sayi }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    <h3>Hissə üzrə cəm</h3>
+    <div class="shift-table"><table class="stock-table">
+      <thead><tr><th scope="col">Material</th><th scope="col">Ad</th><th scope="col">Cəmi götürülüb</th><th scope="col">Vahid</th></tr></thead>
+      <tbody>
+        {% for key, total in totals.items() %}
+          <tr><td>{{ key[0] }}</td><td>{{ key[1] or '—' }}</td><td>{{ total }}</td><td>{{ key[2] or '' }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  {% else %}
+    <p>Bu dövrdə anbardan hissə götürülməyib.</p>
+  {% endif %}
+{% endblock %}
