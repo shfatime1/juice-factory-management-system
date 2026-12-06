@@ -32,7 +32,7 @@ button{font:inherit;font-size:12.5px;padding:4px 10px;border:1px solid var(--bd)
 .bar{align-items:center}.sep{width:1px;background:var(--bd);align-self:stretch}#st{color:var(--mut);font-size:12.5px;min-width:56px}svg{cursor:grab}svg:active{cursor:grabbing}
 #wrap{background:var(--bg)}#wrap:fullscreen,#wrap.fsx{overflow:auto;padding:8px}#wrap.fsx{position:fixed;inset:0;z-index:50}#wrap:fullscreen svg,#wrap.fsx svg{height:calc(100vh - 96px)}
 .m-crate{fill:#c9a064;stroke:#6e4e1f;stroke-width:.8}.m-drop{fill:var(--juice);stroke:var(--eq);stroke-width:.6}.m-bottle{fill:var(--bottle);stroke:var(--eqs);stroke-width:.8}.m-carton{fill:#d8b684;stroke:#7a5a28;stroke-width:.8}.m-pallet{fill:var(--pal);stroke:var(--fin);stroke-width:1.4}.m-staff{fill:var(--staff);stroke:var(--eq)}.m-waste{fill:var(--waste)}
-.zc{font-size:11px;font-weight:700;fill:var(--ink);opacity:.8}.pt{font-size:8px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}.hide-post .gpost{display:none}#info .b{display:inline-block;padding:1px 8px;border-radius:10px;border:1px solid var(--bd);font-size:12px;margin-right:6px}</style></head><body><main>
+.zc{font-size:11px;font-weight:700;fill:var(--ink);opacity:.8}.pt{font-size:8px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}.hide-post .gpost{display:none}#info .b{display:inline-block;padding:1px 8px;border-radius:10px;border:1px solid var(--bd);font-size:12px;margin-right:6px}:root{--st-ok:#2e9d5b;--st-fault:#e0a21b;--st-stop:#d1362b;--st-fault-bg:rgba(224,162,27,.35);--st-stop-bg:rgba(209,54,43,.45)}:root[data-theme="dark"]{--st-ok:#4fc27f;--st-fault:#f0b43c;--st-stop:#ff6a5c;--st-fault-bg:rgba(240,180,60,.35);--st-stop-bg:rgba(255,106,92,.45)}.lv{align-items:center}.lv .sw{display:inline-block;width:22px;height:11px;box-sizing:border-box;vertical-align:-1px;margin-right:6px}.lv .s-ok{border:2px solid var(--st-ok)}.lv .s-f{border:2px dashed var(--st-fault);background:var(--st-fault-bg)}.lv .s-s{border:3px solid var(--st-stop);background:var(--st-stop-bg)}#info a{color:inherit}#info .lf{margin:4px 0 0;padding-left:18px}#info .lf li{margin:0 0 6px}</style></head><body><main>
 <h1>Şirə zavodu — izahlı plan</h1>
 <p class="sub">Konseptual plan, təxminən 60 × 36 m (2160 m²)*. Zonaya toxunun: kart CSV fayllarından yığılır. * işarəsi fərziyyə deməkdir.</p>
 <div id="wrap"><div class="bar">
@@ -45,6 +45,7 @@ button{font:inherit;font-size:12.5px;padding:4px 10px;border:1px solid var(--bd)
 <label><input type="checkbox" checked data-l="dim">Ölçülər*</label>
 <label><input type="checkbox" checked data-l="tag">Avadanlıq etiketləri</label>
 <label><input type="checkbox" checked data-l="post">Operator postları</label><span style="color:var(--mut)">Yaxınlaşdırmaq üçün Ctrl + təkər, sürüşdürmək üçün dartın</span></div>
+<div class="bar lv" id="live"><b>Vəziyyət:</b><span><i class="sw s-ok"></i>Nasazlıq yoxdur</span><span><i class="sw s-f"></i>Açıq nasazlıq</span><span><i class="sw s-s"></i>Dayanma</span><span id="lv" style="color:var(--mut)">Yüklənir…</span></div>
 <svg id="s" viewBox="0 0 940 640" role="img" aria-label="Top-down architectural floor plan of a fruit juice production plant">
 <defs><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mut)" stroke-width="1" opacity=".5"/></pattern>
 <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
@@ -95,16 +96,16 @@ Z.push({c:'cold',x:236,y:104,w:108,h:68,l:['Cold storage','(2–6 °C*)'],lx:240
 const DATA={"Z": {"Z01": {"ad": "Xammalın qəbulu", "sahe": "108.3", "fn": "Yüklər boşaldılır, çəkilir və yoxlanılır", "gi": "Təzə meyvə", "go": "Qəbul edilmiş meyvə", "gs": "xam", "pv": "he"}, "Z02": {"ad": "Xammalın saxlanması", "sahe": "108.3", "fn": "Meyvənin müvəqqəti saxlanması (palet rəfləri)", "gi": "Qəbul edilmiş meyvə", "go": "Emala hazır xammal", "gs": "xam", "pv": "he"}, "Z03": {"ad": "Yuma və çeşidləmə", "sahe": "108.3", "fn": "Çirk yuyulur, yararsız meyvə ayrılır", "gi": "Saxlanmış meyvə", "go": "Təmiz seçilmiş meyvə", "gs": "xam", "pv": "he"}, "Z04": {"ad": "Doğrama və əzmə", "sahe": "108.3", "fn": "Qabıq və çəyirdək ayrılır, meyvə xırdalanır", "gi": "Təmiz meyvə", "go": "Meyvə kütləsi; qabıq tullantısı", "gs": "xam", "pv": "he"}, "Z05": {"ad": "Şirənin çıxarılması", "sahe": "108.3", "fn": "Presləmə ilə şirə bərk qalıqdan ayrılır", "gi": "Meyvə kütləsi", "go": "Xam şirə; pres qalığı", "gs": "xam", "pv": "he"}, "Z06": {"ad": "Filtrasiya", "sahe": "108.3", "fn": "Asılı bərk hissəciklər ayrılır, şirə durulaşdırılır", "gi": "Xam şirə", "go": "Filtrasiya olunmuş şirə", "gs": "xam", "pv": "he"}, "Z07": {"ad": "Pasterizasiya", "sahe": "125.0", "fn": "İdarə olunan istilik emalı və soyutma", "gi": "Filtrasiya olunmuş şirə", "go": "İstilik emalı görmüş şirə", "gs": "temiz", "pv": "he"}, "Z08": {"ad": "Doldurma və bağlama", "sahe": "312.5", "fn": "Butulkalar doldurulur, bağlanır, yoxlanılır və kodlanır", "gi": "İstilik emalı görmüş şirə; boş butulka", "go": "Bağlanmış kodlanmış butulka", "gs": "temiz", "pv": "he"}, "Z09": {"ad": "Etiket və qablaşdırma", "sahe": "187.5", "fn": "Etiket vurulur, qutulara və paletlərə yığılır", "gi": "Doldurulmuş butulka", "go": "Daşınmağa hazır palet", "gs": "temiz", "pv": "he"}, "Z10": {"ad": "Hazır məhsul anbarı", "sahe": "204.4", "fn": "Paletlər partiyalar üzrə yerləşdirilir (palet rəfləri)", "gi": "Qablaşdırılmış palet", "go": "Göndərişə hazır məhsul", "gs": "umumi", "pv": "he"}, "Z11": {"ad": "Yükləmə və göndəriş", "sahe": "240.0", "fn": "Paletlər sifarişlər üzrə yüklənir (4 yükləmə qapısı)", "gi": "Hazır məhsul", "go": "Nəqliyyata yüklənmiş məhsul", "gs": "umumi", "pv": "he"}, "Z12": {"ad": "Soyuq saxlama otağı", "sahe": "51.0", "fn": "Emaldan əvvəl soyudulmalı meyvənin saxlanması (Z02 sahəsinin içindədir)", "gi": "Qəbul edilmiş meyvə", "go": "Soyudulmuş meyvə", "gs": "xam", "pv": "yox"}, "Z13": {"ad": "Qablaşdırma materialı anbarı", "sahe": "88.9", "fn": "Boş butulka, qapaq, etiket və kartonun saxlanması", "gi": "Qablaşdırma materialı (təchizatçıdan)", "go": "Qablaşdırma materialı (qablaşdırma xəttinə)", "gs": "umumi", "pv": "yox"}, "Z14": {"ad": "Keyfiyyət laboratoriyası", "sahe": "75.0", "fn": "pH, Brix və partiya nümunələrinin yoxlanması", "gi": "Meyvə, şirə və hazır məhsul nümunələri", "go": "Analiz nəticəsi", "gs": "umumi", "pv": "he"}, "Z15": {"ad": "Geyim dəyişmə otağı", "sahe": "25.0", "fn": "İşçilər iş geyiminə keçir", "gi": "İşçi (adi geyimdə)", "go": "İşçi (iş geyimində)", "gs": "umumi", "pv": "yox"}, "Z16": {"ad": "Sanitariya və gigiyena məntəqəsi", "sahe": "25.0", "fn": "Əl yuma, ayaqqabı yuma, hava duşu", "gi": "İşçi (iş geyimində)", "go": "Gigiyenik keçidi bitirmiş işçi", "gs": "umumi", "pv": "yox"}, "Z17": {"ad": "İşçi dəhlizi", "sahe": "120.0", "fn": "İşçiləri məhsul yolundan kənarda saxlayır; üstündə texniki boru xətti keçir", "gi": "İşçilər", "go": "İşçilər", "gs": "umumi", "pv": "yox"}, "Z18": {"ad": "Ofis və idarəetmə otağı", "sahe": "53.3", "fn": "SCADA operator məntəqəsi, prosesin izlənməsi", "gi": "Proses məlumatı", "go": "yoxdur", "gs": "umumi", "pv": "he"}, "Z19": {"ad": "Texniki xidmət və təchizat otağı", "sahe": "53.3", "fn": "Buxar qazanı, kompressor, soyuducu qurğu, emalatxana", "gi": "Elektrik; su; yanacaq (fərziyyə: planda göstərilməyib)", "go": "Buxar; soyuq su; sıxılmış hava", "gs": "umumi", "pv": "yox"}, "Z20": {"ad": "Tullantı yığma sahəsi", "sahe": "73.3", "fn": "Qabıq və pres qalığının yığılması (binadan kənarda)", "gi": "Qabıq və pres qalığı", "go": "Tullantı konteynerləri ilə çıxarılır", "gs": "tullanti", "pv": "yox"}, "Z21": {"ad": "CIP stansiyası", "sahe": "", "fn": "Xətlərin və avadanlığın yuyulması (CIP) üçün məhlulların hazırlanması", "gi": "Su, kimyəvi məhlul", "go": "CIP yuyucu məhlul (Z08 xəttinə)", "gs": "umumi", "pv": "yox"}, "Z22": {"ad": "Kimyəvi maddə anbarı", "sahe": "", "fn": "CIP üçün turşu, qələvi və dezinfeksiya maddələrinin saxlanması", "gi": "Kimyəvi maddə (təchizatçıdan)", "go": "CIP üçün kimyəvi məhlul", "gs": "umumi", "pv": "yox"}, "Z23": {"ad": "Ehtiyat hissə anbarı", "sahe": "", "fn": "Avadanlıq üçün ehtiyat hissələrin saxlanması", "gi": "Ehtiyat hissə (təchizatçıdan)", "go": "Ehtiyat hissə (təmirə)", "gs": "umumi", "pv": "yox"}}, "Q": {"Z01": [["Z01-TRZ-01", "Platforma tərəzisi", "B", "plan"], ["Z01-BNK-01", "Qəbul bunkeri", "A", "plan"], ["Z01-KNV-01", "Bunker çıxış konveyeri", "A", "fərziyyə"]], "Z12": [["Z12-SOY-01", "Soyuq otaq soyuducu aqreqatı", "B", "fərziyyə"]], "Z03": [["Z03-KNV-01", "Yuyucuya qaldırıcı konveyer", "A", "fərziyyə"], ["Z03-YUY-01", "Baraban yuyucu", "A", "plan"], ["Z03-CES-01", "Çeşidləmə lenti", "A", "plan"], ["Z03-NAS-01", "Yuyucu su nasosu", "A", "fərziyyə"], ["Z03-CEN-01", "İslatma çəni (flume)", "A", "plan"]], "Z04": [["Z04-KNV-01", "Qabıq soyana konveyer", "A", "fərziyyə"], ["Z04-QBS-01", "Qabıq soyan maşın", "A", "plan"], ["Z04-KES-01", "Kəsici", "A", "plan"], ["Z04-DYR-01", "Dəyirman (əzici)", "A", "plan"], ["Z04-NAS-01", "Kütlə nasosu", "A", "fərziyyə"], ["Z04-CEN-01", "Kütlə çəni", "A", "plan"]], "Z05": [["Z05-PRS-01", "Pres 1", "B", "plan"], ["Z05-PRS-02", "Pres 2", "B", "plan"], ["Z05-KNV-01", "Pres qalığı konveyeri", "A", "fərziyyə"], ["Z05-NAS-01", "Xam şirə nasosu", "A", "fərziyyə"], ["Z05-CEN-01", "Şirə yığma çəni", "A", "plan"]], "Z06": [["Z06-DEK-01", "Dekanter", "A", "plan"], ["Z06-UFQ-01", "Ultrafiltrasiya (UF) qurğusu", "A", "plan"], ["Z06-NAS-01", "Filtrat nasosu", "A", "fərziyyə"], ["Z06-UFQ-02", "Ultrafiltrasiya (UF) qurğusu 2", "A", "plan"], ["Z06-UFQ-03", "Ultrafiltrasiya (UF) qurğusu 3", "A", "plan"], ["Z06-CEN-01", "Bufer çəni 1 (planda B1)", "A", "plan"], ["Z06-CEN-02", "Bufer çəni 2 (planda B2)", "A", "plan"]], "Z07": [["Z07-IDS-01", "İstilik dəyişdiricisi (pasterizator)", "A", "plan"], ["Z07-CEN-01", "Bufer çəni", "A", "fərziyyə"], ["Z07-NAS-01", "Doldurucu qidalanma nasosu", "A", "fərziyyə"]], "Z08": [["Z08-KNV-01", "Boş butulka konveyeri", "A", "fərziyyə"], ["Z08-DOL-01", "Doldurucu", "A", "plan"], ["Z08-QAP-01", "Qapaq bağlayan", "A", "plan"], ["Z08-KOD-01", "Kodlayıcı (inkjet)", "B", "fərziyyə"], ["Z08-KNV-02", "Dolu butulka konveyeri", "A", "fərziyyə"], ["Z08-CEN-01", "Bufer çəni (surge tank)", "A", "plan"], ["Z08-DPL-01", "Depaletləyici və yaxalayıcı", "A", "plan"], ["Z08-YXL-01", "Yoxlama qurğusu", "A", "plan"]], "Z09": [["Z09-ETK-01", "Etiketləyici", "A", "plan"], ["Z09-QUT-01", "Qutulayan", "A", "plan"], ["Z09-PAL-01", "Paletləyici", "B", "plan"], ["Z09-STR-01", "Streç sarıyıcı", "C", "fərziyyə"], ["Z09-KNV-01", "Qutu konveyeri", "A", "fərziyyə"]], "Z10": [["Z10-FRK-01", "Elektrik forklift", "B", "plan (Z02, Z10, Z11: forklift keçidi)"]], "Z19": [["Z19-BXQ-01", "Buxar qazanı", "A", "plan"], ["Z19-KMP-01", "Hava kompressoru", "A", "plan"], ["Z19-SOY-01", "Soyuducu qurğu (çiller)", "A", "plan"], ["Z19-HQR-01", "Hava quruducusu", "B", "fərziyyə"]], "Z21": [["Z21-CIP-01", "CIP stansiyası", "B", "fərziyyə"], ["Z21-NAS-01", "CIP nasosu", "B", "fərziyyə"]], "Z14": [["Z14-REF-01", "Refraktometr (Brix)", "C", "fərziyyə"], ["Z14-PHM-01", "pH-metr", "C", "fərziyyə"], ["Z14-HPL-01", "HPLC xromatoqrafı", "C", "plan"]]}, "P": [{"k": "P01", "ad": "Xammalın qəbulu postu", "z": ["Z01"], "n": "1", "v": "OPER"}, {"k": "P02", "ad": "Anbar və yükləmə postu (ortaq)", "z": ["Z02", "Z10", "Z11"], "n": "1", "v": "OPER"}, {"k": "P03", "ad": "Yuma və çeşidləmə postu", "z": ["Z03"], "n": "4", "v": "OPER"}, {"k": "P04", "ad": "Doğrama və əzmə postu", "z": ["Z04"], "n": "1", "v": "OPER"}, {"k": "P05", "ad": "Presləmə postu", "z": ["Z05"], "n": "1", "v": "OPER"}, {"k": "P06", "ad": "Filtrasiya postu", "z": ["Z06"], "n": "1", "v": "OPER"}, {"k": "P07", "ad": "Pasterizasiya postu", "z": ["Z07"], "n": "1", "v": "OPER"}, {"k": "P08", "ad": "Doldurma və bağlama postu", "z": ["Z08"], "n": "1", "v": "OPER"}, {"k": "P09", "ad": "Etiket və qablaşdırma postu", "z": ["Z09"], "n": "1", "v": "OPER"}, {"k": "P10", "ad": "Laboratoriya postu", "z": ["Z14"], "n": "1", "v": "LABORANT"}, {"k": "P11", "ad": "SCADA və idarəetmə postu", "z": ["Z18", "Z12", "Z19", "Z21"], "n": "1", "v": "OPER"}]};const CODE={"Raw material receiving area": "Z01", "Raw material storage": "Z02", "Washing and sorting area": "Z03", "Peeling, cutting and crushing area": "Z04", "Juice extraction area": "Z05", "Filtration area": "Z06", "Pasteurization area": "Z07", "Filling and bottling line": "Z08", "Labeling and packaging area": "Z09", "Finished goods warehouse": "Z10", "Loading and dispatch area": "Z11", "Cold storage room": "Z12", "Packaging material store": "Z13", "Quality control laboratory": "Z14", "Staff changing room": "Z15", "Sanitation and hygiene station": "Z16", "Staff corridor": "Z17", "Office and control room": "Z18", "Utility and maintenance room": "Z19", "Waste collection area": "Z20"};const LBL={"Z01": ["Xammalın", "qəbulu"], "Z02": ["Xammalın", "saxlanması"], "Z03": ["Yuma və", "çeşidləmə"], "Z04": ["Doğrama", "və əzmə"], "Z05": ["Şirənin", "çıxarılması"], "Z06": ["Filtrasiya"], "Z07": ["Pasterizasiya"], "Z08": ["Doldurma və", "bağlama xətti"], "Z09": ["Etiket və", "qablaşdırma"], "Z10": ["Hazır məhsul", "anbarı"], "Z11": ["Yükləmə və", "göndəriş"], "Z12": ["Soyuq saxlama", "(2–6 °C*)"], "Z13": ["Qablaşdırma", "materialı", "anbarı"], "Z14": ["Keyfiyyət", "laboratoriyası"], "Z15": ["Geyim", "otağı"], "Z16": ["Gigiyena"], "Z17": [], "Z18": ["Ofis /", "idarəetmə"], "Z19": ["Texniki", "otaq"], "Z20": ["Tullantı yığma sahəsi"]};
 Z.forEach(z=>{z.code=CODE[z.name];if(LBL[z.code])z.l=LBL[z.code];if(z.code==='Z02')z.ly=196});
 const h=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-function card(k){const d=DATA.Z[k],q=DATA.Q[k]||[],ps=DATA.P.filter(p=>p.z.includes(k));
+function card(k){curZone=k;const d=DATA.Z[k],q=DATA.Q[k]||[],ps=DATA.P.filter(p=>p.z.includes(k));
  const sh=d.sahe?d.sahe+' m²*':'planda yeri yoxdur, sahə yazılmayıb';
  const nf=p=>' · növbədə '+p.n+' nəfər ('+p.v+')';
  const po=ps.length?(d.pv==='he'?ps.map(p=>'<b>'+p.k+'</b> · '+h(p.ad)+nf(p)+(p.z.length>1?' (zonalar: '+p.z.join(', ')+')':'')).join('<br>'):'ayrıca post yoxdur, izlənir: '+ps.map(p=>'<b>'+p.k+'</b> · '+h(p.ad)+' (təklif)').join(', ')):'operator postu yoxdur';
  return '<h2>'+k+' · '+h(d.ad)+'</h2><p><span class="b">Sinif: '+h(d.gs)+'</span><span class="b">Sahə: '+h(sh)+'</span></p><p>'+h(d.fn)+'</p>'
  +'<p><b>Daxil olan:</b> '+h(d.gi)+'<br><b>Çıxan:</b> '+h(d.go)+'</p><p><b>Operator postu:</b> '+po+'</p><p><b>Qurğular:</b></p>'
  +(q.length?'<ul>'+q.map(x=>'<li>'+h(x[0])+' — '+h(x[1])+' ('+x[2]+')</li>').join('')+'</ul>':'<p style="color:var(--mut)">Bu zonada 05_qurgular.csv-də qurğu yoxdur.</p>')
- +'<p style="color:var(--mut);font-size:12px">* Fərziyyə, təsdiqlənmiş spesifikasiya deyil.</p>'}
+ +'<p style="color:var(--mut);font-size:12px">* Fərziyyə, təsdiqlənmiş spesifikasiya deyil.</p>'+live(k)}
 const g=$('gz'),inf=$('info');let lock=null,moved=false;
-Z.forEach(z=>{const r=E('gz','rect',{x:z.x,y:z.y,w:0,class:'z',width:z.w,height:z.h,fill:'var(--'+z.c+')',tabindex:0});
+Z.forEach(z=>{const r=E('gz','rect',{x:z.x,y:z.y,w:0,class:'z',width:z.w,height:z.h,fill:'var(--'+z.c+')',tabindex:0});z.ov=E('gz','rect',{x:z.x+2,y:z.y+2,width:z.w-4,height:z.h-4,fill:'none',display:'none'});
  const show=()=>{inf.innerHTML=card(z.code)};
  r.onmouseenter=()=>{if(!lock)show()};r.onclick=e=>{e.stopPropagation();if(moved){moved=false;return}document.querySelectorAll('.z.on').forEach(q=>q.classList.remove('on'));lock=z;r.classList.add('on');show()};
  r.onkeydown=e=>{if(e.key==='Enter')r.onclick(e)};
@@ -232,6 +233,66 @@ DATA.P.forEach(p=>{const z=ZB[p.z[0]],pts=PP[p.k]||[[z.x+z.w/2,z.y+z.h-34]];
  pts.forEach(q=>{E('gpost','circle',{cx:q[0],cy:q[1],r:p.k==='P03'?5:10,fill:'#6b4fc7',stroke:'#fff','stroke-width':1.5});
   if(p.k!=='P03')E('gpost','text',{class:'pt',x:q[0],y:q[1]},p.k)});
 });
-['Z21','Z22','Z23'].forEach(k=>{const b=document.createElement('button');b.textContent=k+' '+DATA.Z[k].ad;
- b.onclick=e=>{e.stopPropagation();lock=null;document.querySelectorAll('.z.on').forEach(q=>q.classList.remove('on'));inf.innerHTML=card(k)};$('ex').appendChild(b)});
+const BTN={};['Z21','Z22','Z23'].forEach(k=>{const b=document.createElement('button');b.textContent=k+' '+DATA.Z[k].ad;
+ b.onclick=e=>{e.stopPropagation();lock=null;document.querySelectorAll('.z.on').forEach(q=>q.classList.remove('on'));inf.innerHTML=card(k)};$('ex').appendChild(b);BTN[k]=b});
+
+/* E8: canlı vəziyyət. Mənbə: /api/plan/veziyyet (nasazlıqlar və növbə bazadan). */
+let curZone=null,LIVE=null,liveErr='',liveKey='';
+const ha=t=>h(t).replace(/"/g,'&quot;');
+const SV={normal:'Nasazlıq yoxdur',nasazliq:'Açıq nasazlıq',dayanma:'Dayanma'};
+const SA={
+ normal:{stroke:'var(--st-ok)','stroke-width':2,'stroke-opacity':.6,'stroke-dasharray':'',fill:'none','fill-opacity':1},
+ nasazliq:{stroke:'var(--st-fault)','stroke-width':3,'stroke-opacity':1,'stroke-dasharray':'8 4',fill:'var(--st-fault)','fill-opacity':.35},
+ dayanma:{stroke:'var(--st-stop)','stroke-width':4,'stroke-opacity':1,'stroke-dasharray':'',fill:'var(--st-stop)','fill-opacity':.45}};
+const zst=k=>LIVE&&LIVE.zonalar[k]?LIVE.zonalar[k].veziyyet:null;
+function paint(){
+ const put=(e,a)=>{for(const n in a){if(a[n]==='')e.removeAttribute(n);else e.setAttribute(n,a[n])}};
+ Z.forEach(z=>{const s=zst(z.code);if(s&&SA[s]){put(z.ov,SA[s]);z.ov.removeAttribute('display')}else z.ov.setAttribute('display','none')});
+ for(const k in BTN){const b=BTN[k],s=zst(k);
+  b.textContent=k+' '+DATA.Z[k].ad+(s&&s!=='normal'?' · '+SV[s]:'');
+  b.style.borderColor=s&&SA[s]?SA[s].stroke:'';b.style.borderWidth=s&&SA[s]?SA[s]['stroke-width']+'px':'';
+  b.style.borderStyle=s==='nasazliq'?'dashed':''}
+}
+function live(k){
+ const rule='<hr style="border:0;border-top:1px solid var(--bd);margin:8px 0">';
+ const note=t=>rule+'<p style="color:var(--mut);font-size:12px"><b>Canlı vəziyyət:</b> '+h(t)+'</p>';
+ if(!LIVE)return note(liveErr||'yüklənir…');
+ const d=LIVE.zonalar[k];if(!d)return note('bu zona üçün məlumat yoxdur.');
+ let o=rule+'<p><b>Canlı vəziyyət:</b> ';
+ if(!LIVE.nasazliq_gorunur){o+='<span class="b">Nasazlıq vəziyyəti bu rol üçün göstərilmir</span></p>'}
+ else{
+  o+='<span class="b">'+h(SV[d.veziyyet]||'—')+'</span></p>';
+  if(LIVE.nasazliq_qeyd)o+='<p style="color:var(--mut);font-size:12px">'+h(LIVE.nasazliq_qeyd)+'</p>';
+  o+='<p><b>Açıq nasazlıqlar:</b></p>';
+  o+=d.nasazliqlar.length?'<ul class="lf">'+d.nasazliqlar.map(f=>'<li><a href="'+ha(f.url)+'">#'+h(f.id)+'</a> · '+h(f.qurgu_tag||'—')+(f.qurgu_ad?' — '+h(f.qurgu_ad):'')
+   +'<br>'+h(f.status_ad)+(f.dayanma?' · <b>dayanma var</b>':' · dayanma yoxdur')+(f.acilma?' · açılıb '+h(String(f.acilma).replace('T',' ').slice(0,16)):'')
+   +(f.tesvir?'<br><span style="color:var(--mut)">'+h(f.tesvir)+'</span>':'')+'</li>').join('')+'</ul>':'<p style="color:var(--mut)">Açıq nasazlıq yoxdur.</p>';
+ }
+ o+='<p><b>Növbədəki operator:</b></p>';
+ if(!LIVE.novbe_gorunur)o+='<p style="color:var(--mut)">Növbə məlumatı bu rol üçün göstərilmir.</p>';
+ else if(!LIVE.novbe.aciq)o+='<p style="color:var(--mut)">Açıq növbə yoxdur.</p>';
+ else if(!d.postlar.length)o+='<p style="color:var(--mut)">Bu zonada operator postu yoxdur; nasazlığı növbə rəisi açır'+(LIVE.novbe.reis?' (növbə rəisi: '+h(LIVE.novbe.reis)+')':'')+'.</p>';
+ else o+='<p>'+d.postlar.map(p=>'<b>'+h(p.kod)+'</b> · '+h(p.ad)+(p.izleyir?' (izləyir; zonanın ayrıca postu yoxdur)':'')+': '
+   +(!p.aktiv?'bu növbədə işləmir':p.isciler.length?h(p.isciler.join(', '))+' ('+p.isciler.length+'/'+p.nefer+')':'post hələ qəbul edilməyib')).join('<br>')
+   +'</p><p style="color:var(--mut);font-size:12px">Briqada '+h(LIVE.novbe.briqada||'—')+(LIVE.novbe.status==='tehvil_gozleyir'?' · təhvil gözləyir':'')+'.</p>';
+ return o;
+}
+function liveMsg(t){$('lv').textContent=t}
+async function pull(){
+ if(location.protocol==='file:'){liveMsg('Canlı vəziyyət yalnız platformada işləyir.');return}
+ try{
+  const r=await fetch('/api/plan/veziyyet',{headers:{Accept:'application/json'},cache:'no-store',credentials:'same-origin'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  if(!(r.headers.get('content-type')||'').includes('json'))throw new Error('giriş tələb olunur');
+  const d=await r.json(),key=JSON.stringify({...d,yenilendi:0});
+  LIVE=d;liveErr='';
+  liveMsg('Yenilənib: '+String(d.yenilendi).slice(11,19)+' · hər 10 san'+(d.nasazliq_gorunur?'':' · nasazlıq vəziyyəti bu rol üçün göstərilmir'));
+  if(key!==liveKey){liveKey=key;paint();if(curZone)inf.innerHTML=card(curZone)}
+ }catch(e){
+  liveErr='yenilənmədi ('+e.message+')';
+  liveMsg('Vəziyyət yenilənmədi ('+e.message+')'+(LIVE?'; göstərilən məlumat köhnə ola bilər, son yenilənmə '+String(LIVE.yenilendi).slice(11,19):''));
+ }
+}
+pull();setInterval(()=>{if(!document.hidden)pull()},10000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 </script></main></body></html>
