@@ -112,7 +112,21 @@ def check_csrf():
 
 
 # Hazır olan bölmələr: modul -> endpoint. Yeni bölmə hazır olanda bura əlavə edilir.
-LIVE_MODULES = {"novbe": "shifts.panel", "struktur": "structure.index", "nasazliq": "fault_pages.index"}
+LIVE_MODULES = {"novbe": "shifts.panel", "struktur": "structure.index", "nasazliq": "fault_pages.index",
+                "anbar": "warehouse.index"}
+
+
+def warehouse_label(label):
+    """Anbardar və baş mühəndisə minimumdan aşağı qalıqların sayını göstərir."""
+    from app.warehouse import ALERT_ROLES, low_stock
+    if current_user.role not in ALERT_ROLES:
+        return label
+    try:
+        with closing(connect_db()) as connection:
+            count = len(low_stock(connection))
+    except sqlite3.Error:
+        return label
+    return f"{label} ({count} xəbərdarlıq)" if count else label
 
 
 @app.context_processor
@@ -122,6 +136,8 @@ def layout_context():
         navigation.append({"label": "Zavod planı", "url": url_for("plan")})
         for module, label in MODULES.items():
             if can_access(current_user, module):
+                if module == "anbar":
+                    label = warehouse_label(label)
                 navigation.append({"label": label, "url": url_for(LIVE_MODULES[module]) if module in LIVE_MODULES else None})
         if current_user.role == "baş_muhendis":
             navigation.append({"label": "İdarə paneli", "url": None})
@@ -220,3 +236,5 @@ from app.fault_pages import fault_pages
 app.register_blueprint(fault_pages)
 from app.plan_live import plan_live  # E8: planın canlı vəziyyəti
 app.register_blueprint(plan_live)
+from app.warehouse import warehouse as warehouse_blueprint
+app.register_blueprint(warehouse_blueprint)

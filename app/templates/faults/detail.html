@@ -37,6 +37,7 @@
       </form>
       <script src="{{ url_for('static', filename='fault-form.js') }}" defer></script>
     {% endif %}
+    {% include "anbar/_fault_parts.html" %}
     {% if events %}
       <h2>Status tarixçəsi</h2>
       <ul>

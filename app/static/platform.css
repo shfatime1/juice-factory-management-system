@@ -106,3 +106,5 @@ button { cursor: pointer; }
 .shift-table { overflow-x: auto; }
 .shift-table table { width: 100%; border-collapse: collapse; background: var(--panel); }
 .shift-table :is(th, td) { padding: .625rem; border-bottom: 1px solid var(--border); text-align: start; }
+.stock-low td { background: #fcebe9; color: #8e211d; }
+.stock-table td:not(:nth-child(2)) { white-space: nowrap; }

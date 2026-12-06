@@ -7,6 +7,7 @@ from flask_login import current_user
 
 from app import can_access, connect_db, permission_required
 from app.faults import TECHNICIANS, choices, detail, listing, permitted_equipment
+from app.warehouse import fault_parts
 
 
 fault_pages = Blueprint("fault_pages", __name__, url_prefix="/nasazliq")
@@ -56,4 +57,4 @@ def card(fault_id):
             and can_access(current_user, "nasazliq", "write")):
         action = ACTIONS.get(fault["status"])
     return render_template("faults/detail.html", fault=fault, events=data["tarixce"],
-                           statuses=STATUS_LABELS, action=action)
+                           statuses=STATUS_LABELS, action=action, **fault_parts(fault))

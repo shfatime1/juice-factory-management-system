@@ -26,7 +26,7 @@ def create_tables(connection: sqlite3.Connection) -> None:
     CREATE TABLE spare_parts (kod TEXT PRIMARY KEY, ad TEXT, kateqoriya TEXT,
         atributlar TEXT, vahid TEXT, min_qaliq REAL, max_qaliq REAL, ref TEXT, sebeb TEXT);
     CREATE TABLE stock_moves (id INTEGER PRIMARY KEY, ehtiyat_hisse_kodu TEXT,
-        miqdar REAL, nov TEXT, nasazliq_id INTEGER, user_id INTEGER, vaxt TEXT);
+        miqdar REAL, nov TEXT, nasazliq_id INTEGER, user_id INTEGER, vaxt TEXT, qeyd TEXT);
     CREATE TABLE shifts (id INTEGER PRIMARY KEY, briqada TEXT, novbe_reisi_id INTEGER,
         baslama TEXT, bitme TEXT, status TEXT);
     CREATE TABLE shift_checks (id INTEGER PRIMARY KEY, shift_id INTEGER, user_id INTEGER,
