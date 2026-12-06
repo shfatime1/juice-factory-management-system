@@ -1,4 +1,4 @@
-# E5 və E6: anbar modulu (T3)
+# E5, E6 və F5: anbar modulu (T3)
 
 Kod: `app/warehouse.py`, şablonlar `app/templates/anbar/`, testlər `tests/test_warehouse.py`.
 
@@ -32,6 +32,17 @@ Kod: `app/warehouse.py`, şablonlar `app/templates/anbar/`, testlər `tests/test
 - **Mədaxil forması** `/anbar/medaxil` (yalnız anbardar, `T`): mədaxil və ya inventar düzəlişi.
   İnventarda faktiki sayılan miqdar yazılır, sistem fərqi özü hesablayır.
 - **Hərəkət tarixçəsi** `/anbar/hereketler`: material və növ filtri, nasazlığa keçid, kim və nə vaxt.
+
+## F5: Anbar hesabatı
+
+Səhifə: `/anbar/hesabat` (anbar səhifəsindəki "Anbar hesabatı" linki). Görmə hüququ anbar modulu ilə eynidir.
+
+- **Sifariş siyahısı**: qalığı minimumdan aşağı olan hissələr; sifariş miqdarı = `max_qaliq − qalıq`.
+  Qalıq E5-dəki kimi hərəkətlərin cəmidir, ona görə siyahı həmişə qalıqlarla üst-üstə düşür (`order_list()`).
+- **Sərfiyyat**: məxaric hərəkətləri hissə və qurğu üzrə qruplaşdırılır: hansı hissə, nə qədər, hansı qurğuya,
+  neçə nasazlıq üçün (`consumption()`). Mədaxil və inventar sərfiyyata düşmür. Başlama və bitmə tarixi ilə süzülür.
+- "Çap et" düyməsi səhifəni menyu və filtrlər olmadan çap edir.
+- Testlər: `tests/test_warehouse_report.py`.
 
 ## Demo ssenarisi (addım 4–5)
 
