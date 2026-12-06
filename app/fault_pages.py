@@ -6,7 +6,7 @@ from flask import Blueprint, abort, render_template, request
 from flask_login import current_user
 
 from app import can_access, connect_db, permission_required
-from app.faults import TECHNICIANS, choices, detail, listing
+from app.faults import TECHNICIANS, choices, detail, listing, permitted_equipment
 
 
 fault_pages = Blueprint("fault_pages", __name__, url_prefix="/nasazliq")
@@ -25,7 +25,12 @@ def index():
     records = listing().get_json()["nasazliqlar"]
     with closing(connect_db()) as connection:
         zones = connection.execute("SELECT kod,ad FROM zones ORDER BY kod").fetchall()
-        equipment = connection.execute("SELECT tag,ad FROM equipment ORDER BY tag").fetchall()
+        if current_user.role == "operator":
+            equipment = permitted_equipment(connection)
+            zone_codes = {item["zona_kodu"] for item in equipment}
+            zones = [zone for zone in zones if zone["kod"] in zone_codes]
+        else:
+            equipment = connection.execute("SELECT tag,ad FROM equipment ORDER BY tag").fetchall()
     may_report = current_user.role in REPORTERS and can_access(current_user, "nasazliq", "write")
     return render_template("faults/index.html", records=records, statuses=STATUS_LABELS, zones=zones,
                            equipment=equipment, filters=request.args, may_report=may_report)

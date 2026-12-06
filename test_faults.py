@@ -58,6 +58,14 @@ class FaultTests(unittest.TestCase):
     def test_screens_follow_api_access_and_repair_actions(self):
         operator = self.client("operator_a")
         self.assertIn(b'href="/nasazliq/"', operator.get("/").data)
+        filters = operator.get("/nasazliq/").data
+        self.assertIn(b'value="Z01-BNK-01"', filters)
+        self.assertNotIn(b'value="Z05-PRS-01"', filters)
+        self.assertIn(b'value="Z01"', filters)
+        self.assertNotIn(b'value="Z05"', filters)
+        other_operator = self.client("operator_b")
+        self.assertNotIn(b'value="Z01-BNK-01"', other_operator.get("/nasazliq/").data)
+        self.assertIn(b'value="Z05-PRS-01"', self.client("novbe_reisi_a").get("/nasazliq/").data)
         form = operator.get("/nasazliq/yeni").get_data(as_text=True)
         self.assertIn('action="/api/nasazliqlar"', form)
         self.assertIn('value="Z01-BNK-01"', form)
@@ -71,7 +79,7 @@ class FaultTests(unittest.TestCase):
         results = operator.get("/nasazliq/?status=aciq&zona_kodu=Z01&menim=1")
         self.assertIn(f'href="{card}"'.encode(), results.data)
         self.assertNotIn(f'href="{card}"'.encode(), operator.get("/nasazliq/?status=baglandi").data)
-        self.assertEqual(self.client("operator_b").get(card).status_code, 403)
+        self.assertEqual(other_operator.get(card).status_code, 403)
         self.assertNotIn(b'data-fault-api', operator.get(card).data)
 
         technician = self.client("elektrik_a")
