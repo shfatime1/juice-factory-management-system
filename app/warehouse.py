@@ -9,6 +9,7 @@ Hərəkət növləri:
 """
 
 from contextlib import closing
+from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 import sqlite3
 
@@ -254,3 +255,65 @@ def fault_parts(fault):
     except sqlite3.Error:
         return {"taken_parts": [], "may_take": False, "stock_parts": [], "suggested_part": None}
     return {"taken_parts": taken, "may_take": may_take, "stock_parts": parts, "suggested_part": suggested}
+
+
+# ---------------------------------------------------------------- F5: anbar hesabatı
+
+def consumption(connection, start=None, end=None):
+    """Sərfiyyat: hansı hissə, nə qədər, hansı qurğuya (yalnız məxaric hərəkətləri).
+
+    start və end daxil olmaqla günlərdir (datetime.date); None olduqda məhdudiyyət yoxdur.
+    """
+    sql = """SELECT sm.ehtiyat_hisse_kodu AS kod, sp.ad, sp.vahid, f.qurgu_tag, e.ad AS qurgu_adi,
+                    -SUM(sm.miqdar) AS miqdar, COUNT(DISTINCT sm.nasazliq_id) AS nasazliq_sayi
+             FROM stock_moves sm
+             LEFT JOIN spare_parts sp ON sp.kod = sm.ehtiyat_hisse_kodu
+             LEFT JOIN faults f ON f.id = sm.nasazliq_id
+             LEFT JOIN equipment e ON e.tag = f.qurgu_tag
+             WHERE sm.nov = 'mexaric'"""
+    args = []
+    if start:
+        sql += " AND sm.vaxt >= ?"
+        args.append(start.isoformat())
+    if end:
+        sql += " AND sm.vaxt < ?"
+        args.append((end + timedelta(days=1)).isoformat())
+    sql += " GROUP BY sm.ehtiyat_hisse_kodu, f.qurgu_tag ORDER BY sm.ehtiyat_hisse_kodu, f.qurgu_tag"
+    return [{**dict(row), "miqdar": clean(row["miqdar"])} for row in connection.execute(sql, args)]
+
+
+def order_list(connection):
+    """Sifariş siyahısı: minimumdan aşağı olan hissələr, sifariş miqdarı = max − qalıq."""
+    result = []
+    for item in low_stock(connection):
+        item["sifaris"] = clean((item["max_qaliq"] or 0) - item["qaliq"])
+        result.append(item)
+    return result
+
+
+def parse_day(raw):
+    raw = (raw or "").strip()
+    if not raw:
+        return None
+    try:
+        return date.fromisoformat(raw)
+    except ValueError:
+        abort(400)
+
+
+@warehouse.get("/hesabat")
+@permission_required("anbar")
+def report():
+    start = parse_day(request.args.get("baslama"))
+    end = parse_day(request.args.get("bitme"))
+    if start and end and start > end:
+        abort(400)
+    with closing(connect_db()) as connection:
+        used = consumption(connection, start, end)
+        orders = order_list(connection)
+    totals = {}
+    for row in used:
+        key = (row["kod"], row["ad"], row["vahid"])
+        totals[key] = clean(totals.get(key, 0) + row["miqdar"])
+    return render_template("anbar/report.html", used=used, totals=totals, orders=orders,
+                           start=start, end=end)
