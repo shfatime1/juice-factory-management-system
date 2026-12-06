@@ -214,3 +214,5 @@ from app.shifts import shifts as shifts_blueprint
 app.register_blueprint(shifts_blueprint)
 from . import structure  # noqa: E402  (circular import-a görə faylın sonunda)
 app.register_blueprint(structure.bp)
+from app.faults import faults as faults_blueprint
+app.register_blueprint(faults_blueprint)

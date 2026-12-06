@@ -41,6 +41,8 @@ def create_tables(connection: sqlite3.Connection) -> None:
     CREATE TABLE faults (id INTEGER PRIMARY KEY, komponent_tag TEXT, qurgu_tag TEXT,
         nov_kodu TEXT, tesvir TEXT, acan_id INTEGER, texnik_id INTEGER, status TEXT,
         dayanma TEXT, dayanma_deq REAL, sebeb TEXT, gorulen_is TEXT, acilma TEXT, baglanma TEXT);
+    CREATE TABLE fault_events (id INTEGER PRIMARY KEY, fault_id INTEGER NOT NULL,
+        user_id INTEGER NOT NULL, status TEXT NOT NULL, vaxt TEXT NOT NULL);
     CREATE TABLE work_logs (id INTEGER PRIMARY KEY, shift_id INTEGER, user_id INTEGER,
         qurgu_tag TEXT, "is" TEXT, baslama TEXT, bitme TEXT, qeyd TEXT);
     CREATE TABLE positions (kod TEXT PRIMARY KEY, ad TEXT, tabedir TEXT, novbeli TEXT,
