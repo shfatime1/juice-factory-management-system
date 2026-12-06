@@ -3,7 +3,7 @@
 > **Status: komanda təsdiqləyib (zona kodları, gigiyena sinfi, post_var, əlavə zonalar). Açıq qalanlar 6-cı bölmədədir.** Mənbə: `juice-plant-floor-plan.html` (zavod planı) və `Meyve_siresi_istehsal_prosesi.pptx`.
 > Plan konseptualdır. Bütün ölçülər və sahələr **fərziyyədir** (planın özündə "verified specifications: none" yazılıb).
 > Z01–Z20 zonalarının sahələri planın çertyojundakı ölçülərdən hesablanıb. Z12 və Z20 istisna olmaqla 18 binadaxili zonanın cəmi 60 × 36 = 2160 m²-ə (hesabla 2159.7) bərabərdir.
-> Z12 (soyuq otaq) Z02-nin içindədir, Z20 (tullantı sahəsi) isə binadan kənardadır, ona görə onlar cəmə daxil edilmir. Z20 üçün cədvəldə 73.3 m² yazılıb, planın üzərində isə 20 × 4 = 80 m² göstərilib. Z21–Z23 planda yoxdur, sahələri boşdur.
+> Z12 (soyuq otaq) Z02-nin içindədir, Z20 (tullantı sahəsi) isə binadan kənardadır, ona görə onlar cəmə daxil edilmir. Z20-nin sahəsi də çertyojdakı ölçüdən hesablanıb: 20 m × 3.67 m = 73.3 m². Planın üzərindəki “20 × 4 m” yazısı yuvarlaqlaşdırılmışdı, plandakı yazı 20 × 3.7 m-ə düzəldilib. Z21–Z23 planda yoxdur, sahələri boşdur.
 
 ## 1. Əsas axın (meyvədən məhsula)
 
@@ -24,7 +24,7 @@ Z01 → Z02 → Z03 → Z04 → Z05 → Z06 → Z07 → Z08 → Z09 → Z10 → 
 
 ## 2. Ayrıca axınlar
 
-**Qablaşdırma materialı.** Butulka, qapaq, etiket və karton təchizatçıdan Z13-ün öz qapısı ilə (cənub divar) gəlir və Z13-də saxlanır. Plan Z13-dən yalnız paletləyiciyə (Z09) gedən marşrutu göstərir. Boş butulka və qapağın Z08-də də lazım olması pptx-dən çıxır, amma plan bu yolu çəkmir. **Z08 üçün marşrut qrupla dəqiqləşdirilməlidir.** Bu axın meyvə və hazır məhsul yollarından ayrıdır.
+**Qablaşdırma materialı.** Butulka, qapaq, etiket və karton təchizatçıdan Z13-ün öz qapısı ilə (cənub divar) gəlir və Z13-də saxlanır. Plan Z13-dən yalnız paletləyiciyə (Z09) gedən marşrutu göstərir. Boş butulka və qapağın Z08-də də lazım olması pptx-dən çıxır, amma plan bu yolu çəkmir. **Qərar (T1):** Z08-in depaletləyicisinə (Z08-DPL-01) butulka və qapaq paletləri Z13-dən forkliftlə (P02 postu, Z10-FRK-01) daşınır. Yol Z17 dəhlizindəki forklift keçidindən keçir. Bu yol planda çəkilməyib, planda əlavə edilməsi T5-dən xahiş olunur. Bu axın meyvə və hazır məhsul yollarından ayrıdır.
 
 **Tullantı.** Z04-dən qabıq və çəyirdək, Z05-dən pres qalığı şimal divarındakı çıxışlarla Z20-yə (binadan kənar tullantı sahəsi) gedir. Z20 yükləmə qapılarından uzaqdır.
 
@@ -34,7 +34,7 @@ Z01 → Z02 → Z03 → Z04 → Z05 → Z06 → Z07 → Z08 → Z09 → Z10 → 
 
 **Ehtiyat hissə.** Z23-dən ehtiyat hissə təmir üçün istehsal zonalarına və Z19-a verilir. Bu yol da planda yoxdur.
 
-**Texniki təchizat.** Z19-da buxar, soyuq su və sıxılmış hava hazırlanır. Boru başlığı Z17 dəhlizinin üstündən keçib istehsal zonalarına paylanır. Planda CIP qurğusu yalnız Z08-in içindədir, Z21 isə CIP stansiyası kimi ayrıca zona qeydə alınıb.
+**Texniki təchizat.** Z19-da buxar, soyuq su və sıxılmış hava hazırlanır. Z19-a elektrik, su və yanacaq daxil olur (fərziyyə, plan göstərmir). Boru başlığı Z17 dəhlizinin üstündən keçib istehsal zonalarına paylanır. Planda CIP qurğusu yalnız Z08-in içindədir, Z21 isə CIP stansiyası kimi ayrıca zona qeydə alınıb.
 
 ## 3. Gigiyena sinfinin seçimi və səbəbləri
 
@@ -94,10 +94,11 @@ Qrupla müzakirədən sonra əlavə olundu. Planda yerləri və ölçüləri yox
 - **Z23 Ehtiyat hissə anbarı:** anbarlar demo ssenarisində hissə verir, T3-ün C5 tapşırığı da bunu tələb edir.
 - **İstəyə görə (əlavə edilməyib):** tualet və yeməkxana, planda yoxdur.
 
-## 6. Açıq qalanlar
+## 6. Qərarlar və qeydlər
 
-- **Z08 üçün qablaşdırma materialı marşrutu:** plan yalnız Z09-a yol göstərir. Butulka və qapağın Z08-ə yolu hələ dəqiqləşməyib.
-- **Z19 `daxil_olan`:** plan texniki otağa nəyin girdiyini göstərmir, cədvəldə "Müəyyən edilməyib" yazılıb.
-- **Z12–Z17 `daxil_olan` və `cixan`:** planda açıq yazılmayıb, texnoloji məntiqlə doldurulub.
-- **Z21–Z23 yolları:** Z22 → Z21 → Z08 və Z23 → zonalar yolları planda yoxdur.
-- **Z12 və Z13:** ortaq anbar-yükləmə postuna daxil edilməyib (`yox`). Qrup başqa cür istəsə, `post_var` dəyişir.
+- **Z08 üçün qablaşdırma materialı marşrutu:** qərar verilib, 2-ci bölmədə yazılıb. Yol planda çəkilməyib.
+- **Z19 `daxil_olan`:** elektrik, su və yanacaq. Plan göstərmir, ona görə cədvəldə “fərziyyə” qeydi var.
+- **Z20 sahəsi:** 73.3 m², çertyojdan hesablanıb (digər zonalarla eyni qayda).
+- **Z12–Z17 `daxil_olan` və `cixan`:** planda açıq yazılmayıb, texnoloji məntiqlə doldurulub (fərziyyə).
+- **Z21–Z23 yolları:** Z22 → Z21 → Z08 və Z23 → zonalar yolları planda yoxdur (fərziyyə).
+- **Z12 və Z13:** ortaq anbar-yükləmə postuna daxil edilməyib (`yox`).

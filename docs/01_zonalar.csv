@@ -17,7 +17,7 @@ Z15,Geyim dəyişmə otağı,25.0,İşçilər iş geyiminə keçir,İşçi (adi 
 Z16,Sanitariya və gigiyena məntəqəsi,25.0,"Əl yuma, ayaqqabı yuma, hava duşu",İşçi (iş geyimində),Gigiyenik keçidi bitirmiş işçi,umumi,yox
 Z17,İşçi dəhlizi,120.0,İşçiləri məhsul yolundan kənarda saxlayır; üstündə texniki boru xətti keçir,İşçilər,İşçilər,umumi,yox
 Z18,Ofis və idarəetmə otağı,53.3,"SCADA operator məntəqəsi, prosesin izlənməsi",Proses məlumatı,yoxdur,umumi,he
-Z19,Texniki xidmət və təchizat otağı,53.3,"Buxar qazanı, kompressor, soyuducu qurğu, emalatxana",Müəyyən edilməyib,Buxar; soyuq su; sıxılmış hava,umumi,yox
+Z19,Texniki xidmət və təchizat otağı,53.3,"Buxar qazanı, kompressor, soyuducu qurğu, emalatxana",Elektrik; su; yanacaq (fərziyyə: planda göstərilməyib),Buxar; soyuq su; sıxılmış hava,umumi,yox
 Z20,Tullantı yığma sahəsi,73.3,Qabıq və pres qalığının yığılması (binadan kənarda),Qabıq və pres qalığı,Tullantı konteynerləri ilə çıxarılır,tullanti,yox
 Z21,CIP stansiyası,,Xətlərin və avadanlığın yuyulması (CIP) üçün məhlulların hazırlanması,"Su, kimyəvi məhlul",CIP yuyucu məhlul (Z08 xəttinə),umumi,yox
 Z22,Kimyəvi maddə anbarı,,"CIP üçün turşu, qələvi və dezinfeksiya maddələrinin saxlanması",Kimyəvi maddə (təchizatçıdan),CIP üçün kimyəvi məhlul,umumi,yox
