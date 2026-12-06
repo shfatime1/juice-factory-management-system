@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}İdarə paneli · Şirə zavodu{% endblock %}
+{% block content %}
+  <h1>Baş mühəndisin idarə paneli</h1>
+  <p><a href="{{ url_for('plan') }}">Canlı zavod planına bax</a></p>
+
+  {% if sees_shifts %}
+    <section class="shift-section">
+      <h2>Cari növbə</h2>
+      {% if shift %}
+        <p>Briqada {{ shift.briqada }} · {{ shift.baslama }} · {{ 'Təhvil gözləyir' if shift.status == 'tehvil_gozleyir' else 'Açıq' }}</p>
+        <p><strong>Növbə rəisi:</strong> {{ leader.ad if leader else '—' }}</p>
+        <h3>Post qəbul edən işçilər</h3>
+        {% if workers %}<ul>{% for worker in workers %}<li>{{ worker.kod }} · {{ worker.post_ad }} — {{ worker.ad }}</li>{% endfor %}</ul>
+        {% else %}<p>Hələ post qəbulu qeydə alınmayıb.</p>{% endif %}
+        <p class="form-note">Siyahı qəbul edilmiş postlara əsaslanır; digər işçilərin davamiyyəti burada qeyd edilmir.</p>
+      {% else %}<p>Açıq və ya təhvil gözləyən növbə yoxdur.</p>{% endif %}
+      <a href="{{ url_for('shifts.panel') }}">Növbəyə bax</a>
+    </section>
+  {% endif %}
+
+  {% if sees_faults %}
+    <section class="shift-section">
+      <h2>Açıq nasazlıqlar</h2>
+      {% if faults %}<ul>{% for fault in faults %}
+        <li><strong>{{ fault.kritiklik or '—' }}</strong> · {{ fault.zona_kodu or '—' }} ·
+          <a href="{{ url_for('fault_pages.card', fault_id=fault.id) }}">{{ fault.qurgu_tag or '—' }} · #{{ fault.id }}</a>
+          — {{ fault.tesvir or '—' }}{% if fault.dayanma == 'he' %} · Dayanma var{% endif %}</li>
+      {% endfor %}</ul>{% else %}<p>Açıq nasazlıq yoxdur.</p>{% endif %}
+      <p class="form-note">Kritiklik A, sonra B və C ardıcıllığı ilə göstərilir.</p>
+    </section>
+    <section class="shift-section">
+      <h2>Zonalar üzrə dayanma</h2>
+      <p class="form-note">Müddət bağlı nasazlıqlarda qeydə alınmış dəqiqələrin cəmidir; aktiv dayanmanın müddəti daxil deyil.</p>
+      <div class="shift-table"><table>
+        <thead><tr><th>Zona</th><th>Qeydə alınmış dayanma</th><th>Hazırda açıq dayanma</th></tr></thead>
+        <tbody>{% for zone in zones %}<tr><td>{{ zone.kod }} · {{ zone.ad }}</td>
+          <td>{{ zone.deqiqe | int if zone.deqiqe == (zone.deqiqe | int) else zone.deqiqe }} dəq</td>
+          <td>{{ zone.aktiv or 0 }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </section>
+  {% endif %}
+
+  <section class="shift-section">
+    <h2>Anbar və qayda xəbərdarlıqları</h2>
+    {% if warnings %}<ul>{% for item in warnings %}
+      {% if item.nov == 'asagi_qaliq' %}<li>Az qalıq: {{ item.kod }} · {{ item.ad }} — {{ item.qaliq }} {{ item.vahid }}, minimum {{ item.minimum }}.</li>
+      {% elif item.nov == 'tekrar_nasazliq' %}<li>Təkrar nasazlıq: {{ item.qurgu_tag }} — 7 gündə {{ item.say }} nasazlıq.</li>
+      {% elif item.nov == 'geciken_tehvil' %}<li>Gecikən təhvil: {{ item.briqada }} briqadası — {{ item.deqiqe }} dəqiqə.</li>{% endif %}
+    {% endfor %}</ul>{% else %}<p>Aktiv xəbərdarlıq yoxdur.</p>{% endif %}
+    <a href="{{ url_for('alerts.index') }}">Bütün xəbərdarlıqlara bax</a>
+  </section>
+{% endblock %}

@@ -141,7 +141,7 @@ def layout_context():
                     label = warehouse_label(label)
                 navigation.append({"label": label, "url": url_for(LIVE_MODULES[module]) if module in LIVE_MODULES else None})
         if current_user.role == "baş_muhendis":
-            navigation.append({"label": "İdarə paneli", "url": None})
+            navigation.append({"label": "İdarə paneli", "url": url_for("dashboard.index")})
         if current_user.role in {"baş_muhendis", "novbe_reisi", "anbardar"}:
             navigation.append({"label": "Xəbərdarlıqlar", "url": url_for("alerts.index")})
     return {"account": current_user if current_user.is_authenticated else None,
@@ -243,3 +243,5 @@ from app.warehouse import warehouse as warehouse_blueprint
 app.register_blueprint(warehouse_blueprint)
 from app.alerts import alerts_bp
 app.register_blueprint(alerts_bp)
+from app.dashboard import dashboard
+app.register_blueprint(dashboard)

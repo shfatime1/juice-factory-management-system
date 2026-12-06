@@ -83,7 +83,7 @@ class AuthTests(unittest.TestCase):
                         response = self.client.get(f"/_test_permission/{module}/{action}")
                         expected = 200 if matrix[role][module] in levels else 403
                         self.assertEqual(response.status_code, expected, (role, module, action))
-                self.assertEqual("İdarə paneli (tezliklə)" in page, role == "baş_muhendis")
+                self.assertEqual('href="/idare-paneli/"' in page, role == "baş_muhendis")
 
     def test_password_command_hashes_password(self):
         result = app.test_cli_runner().invoke(args=["set-password", "operator_a"],
