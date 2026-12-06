@@ -112,7 +112,7 @@ def check_csrf():
 
 
 # Hazır olan bölmələr: modul -> endpoint. Yeni bölmə hazır olanda bura əlavə edilir.
-LIVE_MODULES = {"novbe": "shifts.panel", "struktur": "structure.index"}
+LIVE_MODULES = {"novbe": "shifts.panel", "struktur": "structure.index", "nasazliq": "fault_pages.index"}
 
 
 @app.context_processor
@@ -216,3 +216,5 @@ from . import structure  # noqa: E402  (circular import-a görə faylın sonunda
 app.register_blueprint(structure.bp)
 from app.faults import faults as faults_blueprint
 app.register_blueprint(faults_blueprint)
+from app.fault_pages import fault_pages
+app.register_blueprint(fault_pages)

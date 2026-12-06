@@ -92,10 +92,10 @@ def visible_faults(connection, faults):
     if not can_access(current_user, "nasazliq"):
         return []
     if current_user.role == "operator":
-        return [f for f in faults if str(f.get("acan_id")) == current_user.id]
-    if current_user.role in ("elektrik", "avtomatika", "mexanik"):
-        return [f for f in faults if str(f.get("texnik_id")) == current_user.id]
-    return faults
+        faults = [f for f in faults if str(f.get("acan_id")) == current_user.id]
+    elif current_user.role in ("elektrik", "avtomatika", "mexanik"):
+        faults = [f for f in faults if str(f.get("texnik_id")) == current_user.id]
+    return [{**fault, "url": url_for("fault_pages.card", fault_id=fault["id"])} for fault in faults]
 
 
 @shifts.get("/")

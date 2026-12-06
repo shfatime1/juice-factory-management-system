@@ -55,6 +55,41 @@ class FaultTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         return client.post(url, json=data, headers={"X-CSRF-Token": response.json["csrf_token"]})
 
+    def test_screens_follow_api_access_and_repair_actions(self):
+        operator = self.client("operator_a")
+        self.assertIn(b'href="/nasazliq/"', operator.get("/").data)
+        form = operator.get("/nasazliq/yeni").get_data(as_text=True)
+        self.assertIn('action="/api/nasazliqlar"', form)
+        self.assertIn('value="Z01-BNK-01"', form)
+        self.assertNotIn('value="Z05-PRS-01"', form)
+        data = {**self.data, "dayanma": "yox"}
+        response = self.post(operator, "/api/nasazliqlar", data)
+        self.assertEqual(response.status_code, 201)
+        fault_id = response.json["nasazliq"]["id"]
+        api = f"/api/nasazliqlar/{fault_id}"
+        card = f"/nasazliq/{fault_id}"
+        results = operator.get("/nasazliq/?status=aciq&zona_kodu=Z01&menim=1")
+        self.assertIn(f'href="{card}"'.encode(), results.data)
+        self.assertNotIn(f'href="{card}"'.encode(), operator.get("/nasazliq/?status=baglandi").data)
+        self.assertEqual(self.client("operator_b").get(card).status_code, 403)
+        self.assertNotIn(b'data-fault-api', operator.get(card).data)
+
+        technician = self.client("elektrik_a")
+        for action in ("qebul", "icra", "bagla"):
+            page = technician.get(card).get_data(as_text=True)
+            self.assertIn(f'action="{api}/{action}"', page)
+            if action == "bagla":
+                self.assertIn('value="0" readonly', page)
+                payload = {"sebeb": "Açar", "gorulen_is": "Dəyişdirildi", "dayanma_deq": 0}
+            else:
+                payload = None
+            self.assertEqual(self.post(technician, f"{api}/{action}", payload).status_code, 200)
+        closed = operator.get(card).get_data(as_text=True)
+        self.assertIn("Bağlandı", closed)
+        self.assertIn("Dəyişdirildi", closed)
+        self.assertIn("0 dəq", closed)
+        self.assertIn("Status tarixçəsi", closed)
+
     def test_full_lifecycle_assignment_and_shift_integration(self):
         operator = self.client("operator_a")
         choices = operator.get("/api/nasazliqlar/secimler").json
