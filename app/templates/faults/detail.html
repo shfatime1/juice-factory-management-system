@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Nasazlıq #{{ fault.id }} · Şirə zavodu{% endblock %}
+{% block content %}
+  <section class="shift-section">
+    <a class="shift-action" href="{{ url_for('faults.index') }}">Nasazlıqlara qayıt</a>
+    <h1>Nasazlıq #{{ fault.id }}</h1>
+    <p><strong>{{ statuses.get(fault.status, fault.status or '—') }}</strong> · {{ fault.nov_adi or 'Nasazlıq' }}</p>
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    <dl>
+      <dt>Zona və qurğu</dt><dd>{{ fault.zona_kodu or '—' }} · {{ fault.qurgu_tag or '—' }} {{ fault.qurgu_adi or '' }}</dd>
+      <dt>Komponent</dt><dd>{{ fault.komponent_tag or '—' }} {{ fault.komponent_adi or '' }}</dd>
+      <dt>Təsvir</dt><dd>{{ fault.tesvir or '—' }}</dd>
+      <dt>Dayanma</dt><dd>{{ {'he': 'Hə', 'yox': 'Yox'}.get(fault.dayanma, fault.dayanma or '—') }}</dd>
+      <dt>Açan şəxs</dt><dd>{{ fault.acan or '—' }}</dd>
+      <dt>Məsul texnik</dt><dd>{{ fault.texnik or '—' }}{% if fault.kime_oturulur %} · {{ fault.kime_oturulur }}{% endif %}</dd>
+      <dt>Açılma vaxtı</dt><dd>{{ fault.acilma or '—' }}</dd>
+      {% if fault.baglanma %}
+        <dt>Səbəb</dt><dd>{{ fault.sebeb }}</dd>
+        <dt>Görülən iş</dt><dd>{{ fault.gorulen_is }}</dd>
+        <dt>Dayanma müddəti</dt><dd>{{ fault.dayanma_deq }} dəq</dd>
+        <dt>Bağlanma vaxtı</dt><dd>{{ fault.baglanma }}</dd>
+      {% endif %}
+    </dl>
+    {% if action %}
+      <form method="post" class="shift-form" action="{{ url_for('faults.change_status', fault_id=fault.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="status" value="{{ action[0] }}">
+        {% if action[0] == 'baglandi' %}
+          <label for="sebeb">Səbəb</label>
+          <textarea id="sebeb" name="sebeb" rows="3" required>{{ request.form.get('sebeb', '') }}</textarea>
+          <label for="gorulen_is">Görülən iş</label>
+          <textarea id="gorulen_is" name="gorulen_is" rows="3" required>{{ request.form.get('gorulen_is', '') }}</textarea>
+          <label for="dayanma_deq">Dayanma müddəti (dəq)</label>
+          <input id="dayanma_deq" name="dayanma_deq" type="number" min="0" step="any" value="{{ request.form.get('dayanma_deq', '') }}" required>
+        {% endif %}
+        <button type="submit" class="primary">{{ action[1] }}</button>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Nasazlıqlar · Şirə zavodu{% endblock %}
+{% block content %}
+  <h1>Nasazlıqlar</h1>
+  {% if may_report %}<a class="shift-action" href="{{ url_for('faults.create') }}">Nasazlıq aç</a>{% endif %}
+  <form class="shift-form" method="get">
+    <label for="status">Status</label>
+    <select name="status" id="status">
+      <option value="">Hamısı</option>
+      {% for code, label in statuses.items() %}
+        <option value="{{ code }}"{% if filters.status == code %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <label for="zona">Zona</label>
+    <select name="zona" id="zona">
+      <option value="">Hamısı</option>
+      {% for zone in zones %}
+        <option value="{{ zone.kod }}"{% if filters.zona == zone.kod %} selected{% endif %}>{{ zone.kod }} · {{ zone.ad }}</option>
+      {% endfor %}
+    </select>
+    <label for="qurgu">Qurğu</label>
+    <select name="qurgu" id="qurgu">
+      <option value="">Hamısı</option>
+      {% for item in equipment %}
+        <option value="{{ item.tag }}"{% if filters.qurgu == item.tag %} selected{% endif %}>{{ item.tag }} · {{ item.ad }}</option>
+      {% endfor %}
+    </select>
+    <div class="shift-actions">
+      <label><input type="checkbox" name="menim" value="1"{% if filters.menim == '1' %} checked{% endif %}> Mənim işlərim</label>
+      <button type="submit">Göstər</button>
+      <a class="shift-action" href="{{ url_for('faults.index') }}">Filtrləri təmizlə</a>
+    </div>
+  </form>
+  {% if records %}
+    <div class="shift-table"><table>
+      <thead><tr><th scope="col">Kart</th><th scope="col">Qurğu</th><th scope="col">Status</th><th scope="col">Məsul</th><th scope="col">Açılma vaxtı</th></tr></thead>
+      <tbody>
+        {% for fault in records %}
+          <tr><td><a href="{{ url_for('faults.detail', fault_id=fault.id) }}">#{{ fault.id }} · {{ fault.nov_adi or 'Nasazlıq' }}</a></td>
+          <td>{{ fault.qurgu_tag or '—' }}</td><td>{{ statuses.get(fault.status, fault.status or '—') }}</td>
+          <td>{{ fault.texnik or '—' }}</td><td>{{ fault.acilma or '—' }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  {% else %}
+    <p>Nasazlıq tapılmadı.</p>
+  {% endif %}
+{% endblock %}

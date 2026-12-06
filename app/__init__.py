@@ -37,6 +37,7 @@ MODULES = {
     "novbe": "Növbə", "nasazliq": "Nasazlıqlar",
     "anbar": "Anbar", "struktur": "Struktur", "istifadeciler": "İstifadəçilər",
 }
+MODULE_ENDPOINTS = {"novbe": "shifts.panel", "nasazliq": "faults.index"}
 LEVELS = {"read": {"O", "Y", "T"}, "write": {"Y", "T"}, "approve": {"T"}}
 
 
@@ -118,7 +119,8 @@ def layout_context():
         navigation.append({"label": "Zavod planı", "url": url_for("plan")})
         for module, label in MODULES.items():
             if can_access(current_user, module):
-                navigation.append({"label": label, "url": url_for("shifts.panel") if module == "novbe" else None})
+                endpoint = MODULE_ENDPOINTS.get(module)
+                navigation.append({"label": label, "url": url_for(endpoint) if endpoint else None})
         if current_user.role == "baş_muhendis":
             navigation.append({"label": "İdarə paneli", "url": None})
     return {"account": current_user if current_user.is_authenticated else None,
@@ -208,5 +210,8 @@ def sync_permissions():
     click.echo("Səlahiyyətlər yeniləndi; istifadəçilər və növbələr saxlanıldı.")
 
 
+from app.faults import faults as faults_blueprint
 from app.shifts import shifts as shifts_blueprint
+
 app.register_blueprint(shifts_blueprint)
+app.register_blueprint(faults_blueprint)
