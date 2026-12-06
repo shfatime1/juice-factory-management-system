@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 
-DOCS = Path(__file__).resolve().parent / "docs"
+DOCS = Path(__file__).resolve().parent.parent / "docs"
 
 
 def csv_rows(filename):

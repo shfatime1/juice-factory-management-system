@@ -94,4 +94,4 @@ növbələrdə növbə rəisi paneldə laboratoriya qeydi yaza bilər; qeyd tari
 təhvilə baxarkən də görünür. Təhvil verilən anda bazadakı açıq nasazlıqların
 siyahısı saxlanılır; nasazlıq modulu E4 ayrıca hazırlanır.
 
-Yoxlamalar: `python -m unittest -v test_shifts test_seed test_auth test_plan`.
+Yoxlamalar: `python -m unittest discover -v`.

@@ -1,6 +1,6 @@
 # E5 və E6: anbar modulu (T3)
 
-Kod: `app/warehouse.py`, şablonlar `app/templates/anbar/`, testlər `test_warehouse.py`.
+Kod: `app/warehouse.py`, şablonlar `app/templates/anbar/`, testlər `tests/test_warehouse.py`.
 
 ## E5: Anbar qalıqları
 
@@ -37,7 +37,7 @@ Kod: `app/warehouse.py`, şablonlar `app/templates/anbar/`, testlər `test_wareh
 
 `SP-RUL-0005` (presin şnek valı rulmanı) `15_qaliqlar.csv`-də minimumdadır (3).
 Mexanik presin nasazlığını qəbul edib bu rulmanı götürəndə qalıq 2 olur və xəbərdarlıq çıxır.
-`test_warehouse.py` bu addımları yoxlayır.
+`tests/test_warehouse.py` bu addımları yoxlayır.
 
 ## Başqa fayllara toxunan kiçik dəyişikliklər (E5)
 
