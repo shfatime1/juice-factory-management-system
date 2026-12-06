@@ -15,6 +15,7 @@
   {% endif %}
   <div class="shift-actions">
     <a class="shift-action" href="{{ url_for('warehouse.history') }}">Hərəkət tarixçəsi</a>
+    <a class="shift-action" href="{{ url_for('warehouse.report') }}">Anbar hesabatı</a>
     {% if may_receive %}<a class="shift-action" href="{{ url_for('warehouse.receive') }}">Mədaxil / inventar düzəlişi</a>{% endif %}
   </div>
   <form class="shift-form" method="get">
