@@ -6,8 +6,9 @@ from flask import Blueprint, abort, render_template, request
 from flask_login import current_user
 
 from app import can_access, connect_db, permission_required
-from app.faults import TECHNICIANS, choices, detail, listing, permitted_equipment
+from app.faults import TECHNICIANS, can_view, choices, detail, listing, permitted_equipment
 from app.warehouse import fault_parts
+from ai.oxsar import find_similar
 
 
 fault_pages = Blueprint("fault_pages", __name__, url_prefix="/nasazliq")
@@ -52,9 +53,13 @@ def create():
 def card(fault_id):
     data = detail(fault_id).get_json()
     fault = data["nasazliq"]
+    similar = []
+    if fault["status"] != "baglandi":
+        with closing(connect_db()) as connection:
+            similar = find_similar(connection, fault, can_view)
     action = None
     if (current_user.role in TECHNICIANS and current_user.id == str(fault["texnik_id"])
             and can_access(current_user, "nasazliq", "write")):
         action = ACTIONS.get(fault["status"])
     return render_template("faults/detail.html", fault=fault, events=data["tarixce"],
-                           statuses=STATUS_LABELS, action=action, **fault_parts(fault))
+                           statuses=STATUS_LABELS, action=action, similar=similar, **fault_parts(fault))

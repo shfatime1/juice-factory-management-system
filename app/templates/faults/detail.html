@@ -38,6 +38,25 @@
       <script src="{{ url_for('static', filename='fault-form.js') }}" defer></script>
     {% endif %}
     {% include "anbar/_fault_parts.html" %}
+    {% if fault.status != 'baglandi' %}
+      <h2>Oxşar əvvəlki nasazlıqlar</h2>
+      {% if similar %}
+        <p>Bağlanmış və baxmaq icazəniz olan nasazlıqlardan seçilib.</p>
+        <ol>
+          {% for item in similar %}
+            <li>
+              <a href="{{ url_for('fault_pages.card', fault_id=item.id) }}">Nasazlıq #{{ item.id }} · {{ item.qurgu_tag }}</a>
+              <span> — oxşarlıq: {{ item.oxsarliq }}%</span>
+              <p>{{ item.tesvir }}</p>
+              <p><strong>Səbəb:</strong> {{ item.sebeb or 'Qeyd edilməyib' }}<br>
+                <strong>Görülən iş:</strong> {{ item.gorulen_is or 'Qeyd edilməyib' }}</p>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p>Göstərilə bilən oxşar bağlı nasazlıq tapılmadı.</p>
+      {% endif %}
+    {% endif %}
     {% if events %}
       <h2>Status tarixçəsi</h2>
       <ul>
