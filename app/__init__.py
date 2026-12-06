@@ -1,5 +1,6 @@
 from functools import wraps
 from contextlib import closing
+import csv
 from pathlib import Path
 import secrets
 import sqlite3
@@ -111,7 +112,7 @@ def check_csrf():
 
 
 # Hazır olan bölmələr: modul -> endpoint. Yeni bölmə hazır olanda bura əlavə edilir.
-LIVE_MODULES = {"struktur": "structure.index"}
+LIVE_MODULES = {"novbe": "shifts.panel", "struktur": "structure.index"}
 
 
 @app.context_processor
@@ -188,6 +189,28 @@ def set_password(username, password):
     click.echo("Parol yeniləndi.")
 
 
+@app.cli.command("sync-permissions")
+def sync_permissions():
+    """Update role permissions from the team's CSV without resetting users or shifts."""
+    try:
+        with (ROOT / "docs" / "09_selahiyyet.csv").open(encoding="utf-8-sig", newline="") as file:
+            reader = csv.DictReader(file)
+            columns = ["rol", *MODULES]
+            if set(reader.fieldnames or []) != set(columns):
+                raise click.ClickException("Səlahiyyət CSV sütunları uyğun deyil.")
+            rows = list(reader)
+        if not rows or any(not row.get("rol") or any(row.get(c) not in {"-", "O", "Y", "T"} for c in MODULES) for row in rows):
+            raise click.ClickException("Səlahiyyət CSV məlumatları düzgün deyil.")
+        with closing(connect_db()) as connection, connection:
+            connection.execute("DELETE FROM permissions")
+            connection.executemany(
+                'INSERT INTO permissions (rol,novbe,nasazliq,anbar,struktur,istifadeciler) VALUES (?,?,?,?,?,?)',
+                [tuple(row[column] for column in columns) for row in rows],
+            )
+    except (OSError, sqlite3.Error) as error:
+        raise click.ClickException(f"Səlahiyyətlər yenilənmədi: {error}") from error
+    click.echo("Səlahiyyətlər yeniləndi; istifadəçilər və növbələr saxlanıldı.")
+from app.shifts import shifts as shifts_blueprint
+app.register_blueprint(shifts_blueprint)
 from . import structure  # noqa: E402  (circular import-a görə faylın sonunda)
-
 app.register_blueprint(structure.bp)
