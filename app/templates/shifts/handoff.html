@@ -41,7 +41,7 @@
       </form>
     {% else %}
       <dl>
-        <dt>İstehsal miqdarı</dt><dd>{{ handoff.output }} butulka</dd>
+        <dt>İstehsal miqdarı</dt><dd>{% if handoff.output is none %}—{% elif handoff.output is number and handoff.output == (handoff.output | int) %}{{ handoff.output | int }}{% else %}{{ handoff.output }}{% endif %} butulka</dd>
         <dt>Dayanmalar</dt><dd>{{ handoff.downtime }} dəq</dd>
         <dt>Yarımçıq işlər</dt><dd>{{ handoff.unfinished or '—' }}</dd>
         <dt>Növbəti növbəyə qeyd</dt><dd>{{ handoff.note or '—' }}</dd>

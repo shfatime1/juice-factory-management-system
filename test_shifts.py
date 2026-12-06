@@ -67,11 +67,14 @@ class ShiftTests(unittest.TestCase):
         answers[f"qeyd_{first}"] = "Yoxlama lazimdir"
         self.assertEqual(self.post(operator, "/novbe/qebul", answers).status_code, 302)
         self.assertEqual(self.post(operator, "/novbe/qebul", answers).status_code, 400)
-        handoff = {"novbeti_briqada": "B", "istehsal_miqdari": "100", "dayanma_deqiqesi": "5",
+        handoff = {"novbeti_briqada": "B", "istehsal_miqdari": "1200", "dayanma_deqiqesi": "5",
                    "yarimciq_isler": "Yarimciq", "novbeti_novbeye_qeyd": "Qeyd"}
         self.assertEqual(self.post(operator, "/novbe/tehvil/1", handoff).status_code, 403)
         self.assertEqual(self.post(chief_a, "/novbe/tehvil/1", handoff).status_code, 302)
-        self.assertIn("Test nasazliq", chief_b.get("/novbe/tehvil/1").get_data(as_text=True))
+        handoff_page = chief_b.get("/novbe/tehvil/1").get_data(as_text=True)
+        self.assertIn("Test nasazliq", handoff_page)
+        self.assertIn("1200 butulka", handoff_page)
+        self.assertNotIn("1200.0 butulka", handoff_page)
         self.assertIn("Keyfiyyet qeyd", chief_b.get("/novbe/tehvil/1").get_data(as_text=True))
         self.assertNotIn("Test nasazliq", operator.get("/novbe/tehvil/1").get_data(as_text=True))
         self.assertEqual(self.post(chief_b, "/novbe/ac", {"briqada": "B"}).status_code, 409)
