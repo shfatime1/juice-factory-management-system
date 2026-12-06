@@ -1,0 +1,54 @@
+tag,ad,zona_kodu,tip,funksiya,kritiklik,menbe
+Z01-TRZ-01,Platforma tərəzisi,Z01,TRZ,Gələn meyvənin çəkilməsi,B,plan
+Z01-BNK-01,Qəbul bunkeri,Z01,BNK,Meyvənin boşaldılması və xəttə dozalanması,A,plan
+Z01-KNV-01,Bunker çıxış konveyeri,Z01,KNV,Meyvəni bunkerdən yuma zonasına ötürür,A,fərziyyə
+Z12-SOY-01,Soyuq otaq soyuducu aqreqatı,Z12,SOY,Soyuq saxlama otağının temperaturunu saxlayır,B,fərziyyə
+Z03-KNV-01,Yuyucuya qaldırıcı konveyer,Z03,KNV,Meyvəni baraban yuyucuya qaldırır,A,fərziyyə
+Z03-YUY-01,Baraban yuyucu,Z03,YUY,Meyvənin yuyulması,A,plan
+Z03-CES-01,Çeşidləmə lenti,Z03,CES,Yararsız meyvənin ayrılması,A,plan
+Z03-NAS-01,Yuyucu su nasosu,Z03,NAS,Yuyucuya su verir,A,fərziyyə
+Z03-CEN-01,İslatma çəni (flume),Z03,CEN,Meyvəni suda islatır və baraban yuyucuya ötürür,A,plan
+Z04-KNV-01,Qabıq soyana konveyer,Z04,KNV,Meyvəni Z03-dən Z04-ə ötürür,A,fərziyyə
+Z04-QBS-01,Qabıq soyan maşın,Z04,QBS,Qabığın ayrılması,A,plan
+Z04-KES-01,Kəsici,Z04,KES,"Meyvənin doğranması, çəyirdəyin ayrılması",A,plan
+Z04-DYR-01,Dəyirman (əzici),Z04,DYR,Meyvənin xırdalanması (kütlə),A,plan
+Z04-NAS-01,Kütlə nasosu,Z04,NAS,Meyvə kütləsini preslərə vurur,A,fərziyyə
+Z04-CEN-01,Kütlə çəni,Z04,CEN,"Dəyirmandan çıxan kütləni toplayır, kütlə nasosu buradan çəkir",A,plan
+Z05-PRS-01,Pres 1,Z05,PRS,Şirənin kütlədən sıxılması,B,plan
+Z05-PRS-02,Pres 2,Z05,PRS,Şirənin kütlədən sıxılması,B,plan
+Z05-KNV-01,Pres qalığı konveyeri,Z05,KNV,Pres qalığını tullantı sahəsinə (Z20) aparır,A,fərziyyə
+Z05-NAS-01,Xam şirə nasosu,Z05,NAS,Xam şirəni filtrasiyaya vurur,A,fərziyyə
+Z05-CEN-01,Şirə yığma çəni,Z05,CEN,"Preslərdən çıxan xam şirəni toplayır, xam şirə nasosu buradan çəkir",A,plan
+Z06-DEK-01,Dekanter,Z06,DEK,Bərk hissəciklərin ayrılması,A,plan
+Z06-UFQ-01,Ultrafiltrasiya (UF) qurğusu,Z06,UFQ,Şirənin durulaşdırılması,A,plan
+Z06-NAS-01,Filtrat nasosu,Z06,NAS,Filtrasiya olunmuş şirəni pasterizasiyaya vurur,A,fərziyyə
+Z06-UFQ-02,Ultrafiltrasiya (UF) qurğusu 2,Z06,UFQ,Şirənin durulaşdırılması,A,plan
+Z06-UFQ-03,Ultrafiltrasiya (UF) qurğusu 3,Z06,UFQ,Şirənin durulaşdırılması,A,plan
+Z06-CEN-01,Bufer çəni 1 (planda B1),Z06,CEN,"Dekanterdən sonra şirəni toplayır, UF qurğularını qidalandırır",A,plan
+Z06-CEN-02,Bufer çəni 2 (planda B2),Z06,CEN,"UF-dən sonra filtratı toplayır, filtrat nasosu buradan çəkir",A,plan
+Z07-IDS-01,İstilik dəyişdiricisi (pasterizator),Z07,IDS,Şirənin qızdırılması və soyudulması,A,plan
+Z07-CEN-01,Bufer çəni,Z07,CEN,Pasterizasiyadan sonra şirənin toplanması,A,fərziyyə
+Z07-NAS-01,Doldurucu qidalanma nasosu,Z07,NAS,Şirəni doldurucuya vurur,A,fərziyyə
+Z08-KNV-01,Boş butulka konveyeri,Z08,KNV,Boş butulkaları doldurucuya verir,A,fərziyyə
+Z08-DOL-01,Doldurucu,Z08,DOL,Butulkaların doldurulması,A,plan
+Z08-QAP-01,Qapaq bağlayan,Z08,QAP,Butulkaların bağlanması,A,plan
+Z08-KOD-01,Kodlayıcı (inkjet),Z08,KOD,Partiya və tarix kodunun vurulması,B,fərziyyə
+Z08-KNV-02,Dolu butulka konveyeri,Z08,KNV,Bağlanmış butulkaları Z09-a aparır,A,fərziyyə
+Z08-CEN-01,Bufer çəni (surge tank),Z08,CEN,"Doldurucu qarşısında şirəni toplayır, doldurucuya axını bərabərləşdirir",A,plan
+Z08-DPL-01,Depaletləyici və yaxalayıcı,Z08,DPL,"Boş butulkaları paletdən götürür, yaxalayır və boş butulka konveyerinə verir",A,plan
+Z08-YXL-01,Yoxlama qurğusu,Z08,YXL,"Doldurma səviyyəsini və qapağı yoxlayır, qüsurlu butulkanı xətdən çıxarır",A,plan
+Z09-ETK-01,Etiketləyici,Z09,ETK,Etiketin vurulması,A,plan
+Z09-QUT-01,Qutulayan,Z09,QUT,Butulkaların qutulara yığılması,A,plan
+Z09-PAL-01,Paletləyici,Z09,PAL,Qutuların paletə yığılması,B,plan
+Z09-STR-01,Streç sarıyıcı,Z09,STR,Paletin streç plyonka ilə sarınması,C,fərziyyə
+Z09-KNV-01,Qutu konveyeri,Z09,KNV,Qutuları paletləyiciyə aparır,A,fərziyyə
+Z10-FRK-01,Elektrik forklift,Z10,FRK,"Paletləri Z02, Z10 və Z11 arasında daşıyır, yükləmə qapılarında maşına yükləyir",B,"plan (Z02, Z10, Z11: forklift keçidi)"
+Z19-BXQ-01,Buxar qazanı,Z19,BXQ,Pasterizator üçün buxar,A,plan
+Z19-KMP-01,Hava kompressoru,Z19,KMP,Pnevmatik klapan və aktuatorlar üçün sıxılmış hava,A,plan
+Z19-SOY-01,Soyuducu qurğu (çiller),Z19,SOY,Pasterizator üçün soyuq su,A,plan
+Z19-HQR-01,Hava quruducusu,Z19,HQR,Sıxılmış havanın qurudulması,B,fərziyyə
+Z21-CIP-01,CIP stansiyası,Z21,CIP,Xətlərin yuyulması üçün məhlul hazırlanması,B,fərziyyə
+Z21-NAS-01,CIP nasosu,Z21,NAS,CIP məhlulunu xəttə vurur,B,fərziyyə
+Z14-REF-01,Refraktometr (Brix),Z14,REF,Şəkər miqdarının ölçülməsi,C,fərziyyə
+Z14-PHM-01,pH-metr,Z14,PHM,Turşuluğun ölçülməsi,C,fərziyyə
+Z14-HPL-01,HPLC xromatoqrafı,Z14,HPL,Şirədə şəkər və turşuların ayrı-ayrılıqda ölçülməsi,C,plan
