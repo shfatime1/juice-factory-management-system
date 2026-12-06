@@ -106,6 +106,10 @@ def panel():
         shift = current_shift(connection)
         assignments = []
         actions = [{"label": "Tarixçə", "url": url_for("shifts.history")}]
+        if current_user.role in ("novbe_reisi", "baş_muhendis"):
+            report_shift = shift or connection.execute("SELECT id FROM shifts ORDER BY id DESC LIMIT 1").fetchone()
+            if report_shift:
+                actions.append({"label": "Növbə hesabatı", "url": url_for("reports.view", shift_id=report_shift["id"])})
         if shift:
             for post in connection.execute("SELECT * FROM posts ORDER BY kod"):
                 users = connection.execute("""SELECT DISTINCT users.ad FROM shift_checks

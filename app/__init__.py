@@ -245,3 +245,6 @@ from app.alerts import alerts_bp
 app.register_blueprint(alerts_bp)
 from app.dashboard import dashboard
 app.register_blueprint(dashboard)
+
+from app.reports import reports as reports_blueprint
+app.register_blueprint(reports_blueprint)
