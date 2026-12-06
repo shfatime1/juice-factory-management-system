@@ -1,0 +1,24 @@
+{# E6: nasazlıq kartında ehtiyat hissələr. fault_pages.card bu dəyişənləri warehouse.fault_parts()-dan alır. #}
+{% if taken_parts or may_take %}
+  <h2>Ehtiyat hissələr</h2>
+  {% if taken_parts %}
+    <ul>
+      {% for part in taken_parts %}<li>{{ part.ehtiyat_hisse_kodu }} · {{ part.ad or '—' }}: {{ part.miqdar }} {{ part.vahid or '' }} · {{ part.istifadeci or '—' }} · {{ part.vaxt or '—' }}</li>{% endfor %}
+    </ul>
+  {% else %}
+    <p>Bu nasazlıq üçün hələ hissə götürülməyib.</p>
+  {% endif %}
+  {% if may_take %}
+    <form class="shift-form" method="post" action="{{ url_for('warehouse.take', fault_id=fault.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="take-part">Hissə</label>
+      <select id="take-part" name="ehtiyat_hisse_kodu" required>
+        <option value="">Seçin</option>
+        {% for part in stock_parts %}<option value="{{ part.kod }}"{% if part.kod == suggested_part %} selected{% endif %}>{{ part.kod }} · {{ part.ad }} (qalıq {{ part.qaliq }} {{ part.vahid }})</option>{% endfor %}
+      </select>
+      <label for="take-qty">Miqdar</label>
+      <input id="take-qty" name="miqdar" type="number" min="0" step="any" value="1" required>
+      <button type="submit" class="primary">Hissə götür</button>
+    </form>
+  {% endif %}
+{% endif %}
