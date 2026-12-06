@@ -68,6 +68,15 @@ class SimilarFaultTests(unittest.TestCase):
         self.assertEqual(find_similar(self.connection, target, lambda connection, row: True), [])
         self.assertEqual(find_similar(self.connection, {**target, "tesvir": "  "}, lambda c, r: True), [])
 
+    def test_equipment_tag_fragments_do_not_count_as_matching_symptoms(self):
+        self.insert("Mexaniki kipləyicidən sızma: Z07-NAS-01")
+        self.insert("Klapanın ilişməsi: Z08-NAS-02")
+        relevant = self.insert("Sensorun çirklənməsi: Z06-UFQ-03")
+        target = {"id": -1, "qurgu_tag": "Z01-BNK-01", "tesvir": "Sensorun çirklənməsi: Z07-NAS-01"}
+        matches = find_similar(self.connection, target, lambda c, r: True)
+        self.assertEqual([row["id"] for row in matches], [relevant])
+        self.assertEqual(find_similar(self.connection, {**target, "tesvir": "Z07-NAS-01"}, lambda c, r: True), [])
+
     def test_card_filters_inaccessible_faults_and_links_to_sources(self):
         visible = self.insert("motor qızır", login="operator_a", work="Görünən həll")
         hidden = self.insert("motor qızır", login="operator_b", work="Gizli həll")
