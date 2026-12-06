@@ -39,6 +39,12 @@ def not_stocked(code):
     return (code or "").strip().casefold().startswith("saxlanm")
 
 
+def fold(text):
+    """Azərbaycan hərfləri üçün axtarış normallaşdırması: İ/I/ı/i eyni sayılır.
+    str.casefold() 'İ'-ni 'i̇' (i + nöqtə) edir və 'istilik' sorğusu 'İstilik'-i tapmır."""
+    return (text or "").replace("İ", "i").replace("I", "i").replace("ı", "i").lower()
+
+
 def number(value):
     try:
         return float(value)
@@ -115,11 +121,11 @@ def search():
     q = request.args.get("q", "").strip()
     hits = []
     if q:
-        needle = q.casefold()
+        needle = fold(q)
         for r in rows("SELECT tag, ad, zona_kodu FROM equipment ORDER BY tag"):
-            if needle in r["tag"].casefold() or needle in (r["ad"] or "").casefold():
+            if needle in fold(r["tag"]) or needle in fold(r["ad"]):
                 hits.append(("Qurğu", r["tag"], r["ad"], url_for("structure.equipment", tag=r["tag"])))
         for r in rows("SELECT tag, ad, qurgu_tag FROM components ORDER BY tag"):
-            if needle in r["tag"].casefold() or needle in (r["ad"] or "").casefold():
+            if needle in fold(r["tag"]) or needle in fold(r["ad"]):
                 hits.append(("Komponent", r["tag"], r["ad"], url_for("structure.component", tag=r["tag"])))
     return render_template("structure.html", view="search", q=q, hits=hits)

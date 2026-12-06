@@ -1,6 +1,5 @@
 from functools import wraps
 from contextlib import closing
-import csv
 from pathlib import Path
 import secrets
 import sqlite3
@@ -111,6 +110,10 @@ def check_csrf():
         abort(400)
 
 
+# Hazır olan bölmələr: modul -> endpoint. Yeni bölmə hazır olanda bura əlavə edilir.
+LIVE_MODULES = {"struktur": "structure.index"}
+
+
 @app.context_processor
 def layout_context():
     navigation = []
@@ -118,7 +121,7 @@ def layout_context():
         navigation.append({"label": "Zavod planı", "url": url_for("plan")})
         for module, label in MODULES.items():
             if can_access(current_user, module):
-                navigation.append({"label": label, "url": url_for("shifts.panel") if module == "novbe" else None})
+                navigation.append({"label": label, "url": url_for(LIVE_MODULES[module]) if module in LIVE_MODULES else None})
         if current_user.role == "baş_muhendis":
             navigation.append({"label": "İdarə paneli", "url": None})
     return {"account": current_user if current_user.is_authenticated else None,
@@ -185,28 +188,6 @@ def set_password(username, password):
     click.echo("Parol yeniləndi.")
 
 
-@app.cli.command("sync-permissions")
-def sync_permissions():
-    """Update role permissions from the team's CSV without resetting users or shifts."""
-    try:
-        with (ROOT / "docs" / "09_selahiyyet.csv").open(encoding="utf-8-sig", newline="") as file:
-            reader = csv.DictReader(file)
-            columns = ["rol", *MODULES]
-            if set(reader.fieldnames or []) != set(columns):
-                raise click.ClickException("Səlahiyyət CSV sütunları uyğun deyil.")
-            rows = list(reader)
-        if not rows or any(not row.get("rol") or any(row.get(c) not in {"-", "O", "Y", "T"} for c in MODULES) for row in rows):
-            raise click.ClickException("Səlahiyyət CSV məlumatları düzgün deyil.")
-        with closing(connect_db()) as connection, connection:
-            connection.execute("DELETE FROM permissions")
-            connection.executemany(
-                'INSERT INTO permissions (rol,novbe,nasazliq,anbar,struktur,istifadeciler) VALUES (?,?,?,?,?,?)',
-                [tuple(row[column] for column in columns) for row in rows],
-            )
-    except (OSError, sqlite3.Error) as error:
-        raise click.ClickException(f"Səlahiyyətlər yenilənmədi: {error}") from error
-    click.echo("Səlahiyyətlər yeniləndi; istifadəçilər və növbələr saxlanıldı.")
+from . import structure  # noqa: E402  (circular import-a görə faylın sonunda)
 
-
-from app.shifts import shifts as shifts_blueprint
-app.register_blueprint(shifts_blueprint)
+app.register_blueprint(structure.bp)
