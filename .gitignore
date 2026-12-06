@@ -8,6 +8,7 @@ __pycache__/
 
 # Locally generated database
 data/factory.db
+data/demo.db
 data/.session_key
 
 # Environment variables

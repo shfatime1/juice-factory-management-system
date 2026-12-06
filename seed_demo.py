@@ -1,8 +1,8 @@
 """E7: 1 həftəlik nümunə (demo) məlumat.
 
-İstifadə (əvvəlcə `python seed.py --force`):
-    python seed_demo.py            # boş bazaya yazır
-    python seed_demo.py --force    # əvvəlki nümunə məlumatı silib yenidən yazır
+İstifadə: əvvəlcə ayrıca, boş test bazasını `seed.py` ilə yaradın:
+    python seed.py --database data/demo.db
+    python seed_demo.py --database data/demo.db
 
 Yazılanlar: 14 növbə (qrafik 08_novbe_qrafiki.csv-dən), post qəbulları,
 təhvillər, nasazlıqlar və onların tarixçəsi. Parollar təyin edilmir
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_DB = ROOT / "data" / "factory.db"
 TZ = timezone(timedelta(hours=4))
 FIRST_DAY = datetime(2026, 11, 23, tzinfo=TZ)  # bazar ertəsi; 7 gün
-TABLES = ("shifts", "shift_checks", "handovers", "shift_events", "faults", "fault_events")
+TABLES = ("shifts", "shift_checks", "handovers", "shift_events", "faults", "fault_events", "work_logs")
 
 DO_BY_ROLE = {
     "elektrik": "Elektrik bağlantıları yoxlanıldı, nasaz element dəyişdirildi",
@@ -34,11 +34,6 @@ REPEATED = {"Z07-NAS-01": 3, "Z05-PRS-01": 2, "Z08-DOL-01": 3}
 
 def iso(moment):
     return moment.isoformat(timespec="seconds")
-
-
-def clear(connection):
-    for table in TABLES:
-        connection.execute(f"DELETE FROM {table}")
 
 
 def user_ids(connection):
@@ -81,16 +76,22 @@ def pick_fault_plan(connection, rng, shifts_count, posts):
 def main():
     parser = argparse.ArgumentParser(description="1 həftəlik nümunə məlumat yazır.")
     parser.add_argument("--database", type=Path, default=DEFAULT_DB)
-    parser.add_argument("--force", action="store_true", help="Mövcud nümunə məlumatı silib yenidən yaz")
+    parser.add_argument("--force", action="store_true", help="Dəstəklənmir: mövcud məlumatlar silinmir")
     args = parser.parse_args()
+    if args.force:
+        parser.exit(1, "Xəta: --force dəstəklənmir. Nümunə üçün ayrıca boş baza yaradın.\n")
+    if not args.database.is_file():
+        parser.exit(1, "Xəta: baza tapılmadı. Əvvəlcə ayrıca test bazası yaradın.\n")
     rng = random.Random(2026)
     with closing(sqlite3.connect(args.database)) as connection:
         connection.row_factory = sqlite3.Row
-        existing = connection.execute("SELECT COUNT(*) FROM shifts").fetchone()[0]
-        if existing and not args.force:
-            parser.exit(1, "Xəta: bazada növbə var. Yenidən yazmaq üçün --force istifadə edin.\n")
-        connection.execute("BEGIN")
-        clear(connection)
+        connection.execute("BEGIN IMMEDIATE")
+        existing = any(connection.execute(f"SELECT 1 FROM {table} LIMIT 1").fetchone() for table in TABLES)
+        existing_moves = connection.execute(
+            "SELECT 1 FROM stock_moves WHERE nov IS NULL OR nov != 'ilkin_qaliq' LIMIT 1"
+        ).fetchone()
+        if existing or existing_moves:
+            parser.exit(1, "Xəta: bazada mövcud əməliyyatlar var. Ayrıca boş test bazası istifadə edin.\n")
         users = user_ids(connection)
         plan = build_shifts(connection, rng, users)
         posts = operator_posts(connection)
@@ -224,8 +225,25 @@ def main():
                                (shift_id, leader, "tehvil_verildi", iso(end - timedelta(minutes=10)), next_team))
             connection.execute("INSERT INTO shift_events (shift_id,user_id,action,vaxt,details) VALUES (?,?,?,?,?)",
                                (shift_id, receiver, "tehvil_qebul_edildi", iso(end), None))
+        # Mədaxil, nasazlığa bağlı məxaric və inventar düzəlişi bir hissə üzrə.
+        part = connection.execute("""SELECT f.id, f.texnik_id, f.acilma, c.ehtiyat_hisse_kodu
+            FROM faults f JOIN components c ON c.tag = f.komponent_tag
+            JOIN spare_parts sp ON sp.kod = c.ehtiyat_hisse_kodu
+            WHERE f.status = 'baglandi' ORDER BY f.id LIMIT 1""").fetchone()
+        if part is None:
+            raise SystemExit("Xəta: anbar nümunəsi üçün ehtiyat hissəsi olan nasazlıq tapılmadı.")
+        opened = datetime.fromisoformat(part["acilma"])
+        for kind, amount, fault_id, user_id, delay in (
+            ("medaxil", 5, None, users["anbardar"], 2),
+            ("mexaric", -1, part["id"], part["texnik_id"], 15),
+            ("inventar", -1, None, users["anbardar"], 30),
+        ):
+            connection.execute("""INSERT INTO stock_moves
+                (ehtiyat_hisse_kodu, miqdar, nov, nasazliq_id, user_id, vaxt)
+                VALUES (?,?,?,?,?,?)""", (part["ehtiyat_hisse_kodu"], amount, kind,
+                                         fault_id, user_id, iso(opened + timedelta(minutes=delay))))
         connection.commit()
-        print(f"Növbə: {len(plan)}, nasazlıq: {fault_total} (bağlı: {closed_total}, açıq: {fault_total - closed_total})")
+        print(f"Növbə: {len(plan)}, nasazlıq: {fault_total} (bağlı: {closed_total}, açıq: {fault_total - closed_total}), anbar hərəkəti: 3")
 
 
 if __name__ == "__main__":

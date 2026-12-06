@@ -1,6 +1,7 @@
 from functools import wraps
 from contextlib import closing
 import csv
+import os
 from pathlib import Path
 import secrets
 import sqlite3
@@ -13,7 +14,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 ROOT = Path(__file__).resolve().parent.parent
 app = Flask(__name__)
-app.config.update(DATABASE=ROOT / "data" / "factory.db", SESSION_COOKIE_HTTPONLY=True,
+app.config.update(DATABASE=Path(os.environ.get("FACTORY_DATABASE", ROOT / "data" / "factory.db")), SESSION_COOKIE_HTTPONLY=True,
                   SESSION_COOKIE_SAMESITE="Lax")
 
 
