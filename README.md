@@ -1,6 +1,6 @@
 # Şirə Zavodu İdarəetmə Sistemi
 
-Flask əsasında hazırlanan şirə zavodu idarəetmə platformasının başlanğıc versiyası.
+Şirə zavodunda növbələri, nasazlıqları, avadanlığı və ehtiyat hissələrini idarə edən Flask tətbiqi.
 
 ## Tələblər
 
@@ -24,7 +24,7 @@ python -m pip install -r requirements.txt
 
 ## Tətbiqin işə salınması
 
-Virtual mühit aktiv olduqda layihə qovluğunda bu əmri işlədin:
+Bazanı hazırlayıb istifadəçiyə parol təyin etdikdən sonra layihə qovluğunda bu əmri işlədin:
 
 ```bash
 flask run
@@ -64,17 +64,42 @@ flask set-password operator_a
 flask run
 ```
 
-Əmr parolu iki dəfə soruşur; yazılan parol ekranda görünmür və yalnız hash-i
-lokal bazada saxlanılır. İstifadəçi adları `docs/13_istifadeciler.csv`
-faylındadır. Digər test hesabları üçün əmri onların istifadəçi adı ilə
-təkrarlayın. `python seed.py --force` bazanı yenidən qurduğu üçün təyin edilmiş
-parolları da silir. `data/.session_key` lokal sessiya açarıdır və Git-ə daxil edilmir.
+Əmr parolu iki dəfə soruşur. Yazılan parol ekranda görünmür və yalnız hash-i lokal bazada saxlanılır. Digər rollar üçün əmri müvafiq istifadəçi adı ilə təkrarlayın. `python seed.py --force` bazanı yenidən qurduğu üçün təyin edilmiş parolları da silir. `data/.session_key` lokal sessiya açarıdır və Git-ə daxil edilmir.
 
-Girişdən sonra menyu C2 səlahiyyət matrisinə əsaslanır. Hələ hazırlanmadığı
-üçün keçidi olmayan bölmələr “tezliklə” kimi göstərilir. Növbə, nasazlıq və
-digər modullar qurulanda onların marşrutlarında `permission_required`
-dekoratoru tətbiq edilməli və C2-dəki istifadəçiyə aid məlumat məhdudiyyətləri
-ayrıca yoxlanmalıdır.
+Test istifadəçilərinin adları uydurmadır. Tam siyahı [test hesabları faylındadır](docs/13_istifadeciler.csv). Əsas demo hesabları aşağıdakı cədvəldədir.
+
+| Hesab | Demo rolu |
+| --- | --- |
+| `novbe_reisi_a`, `novbe_reisi_b` | A və B briqadalarının növbə rəisləri |
+| `operator_a` | P05 pres postunu qəbul edən operator |
+| `mexanik_a` | Pres nasazlığını qəbul edən mexanik |
+| `anbardar` | Ehtiyat hissələrinin qalıqlarına və hərəkətlərinə baxan anbardar |
+| `bas_muhendis` | İdarə panelinə və canlı plana baxan baş mühəndis |
+
+Girişdən sonra menyu və bölmələr [C2 səlahiyyət matrisinə](docs/09_selahiyyet.csv) uyğun açılır.
+
+## Demo bazası
+
+Ayrıca boş bazaya 14 növbə, 18 nasazlıq və 3 anbar hərəkəti əlavə etmək üçün layihə qovluğunda işlədin:
+
+```bash
+python seed.py --database data/demo.db
+python seed_demo.py --database data/demo.db
+```
+
+`data/demo.db` artıq varsa, yeni sınaq üçün hər iki əmrdə başqa fayl adı seçin. Bundan sonra həmin bazanı tətbiqə göstərin.
+
+- Git Bash, macOS və Linux üçün `export FACTORY_DATABASE=data/demo.db` işlədin.
+- PowerShell üçün `$env:FACTORY_DATABASE = 'data/demo.db'` işlədin.
+
+Eyni terminalda yuxarıdakı cədvəldən istifadə edəcəyiniz hesablara parol təyin edin və tətbiqi başladın:
+
+```bash
+python -m flask --app app set-password bas_muhendis
+python -m flask --app app run
+```
+
+`bas_muhendis` hesabı ilə idarə panelini, nasazlıq kartlarını, canlı planı, anbar hesabatını və növbə tarixçəsini göstərə bilərsiniz. Özünüz yeni növbə açıb ssenarini sıfırdan işlətmək istəyirsinizsə, ayrıca bazanı yalnız `seed.py` ilə yaradın. Nasazlıq kartında oxşar tövsiyəni göstərmək üçün əvvəlcə eyni roldan görünən bir köhnə nasazlığı qeyd edib bağlayın.
 
 ## Növbə modulu
 
@@ -91,7 +116,12 @@ qrafikdən avtomatik müəyyən edilmir; seçimi növbə rəisi edir.
 
 P10 yalnız iş günləri saat 08:00–16:00 başlayan növbədə aktivdir. Digər
 növbələrdə növbə rəisi paneldə laboratoriya qeydi yaza bilər; qeyd tarixçədə
-təhvilə baxarkən də görünür. Təhvil verilən anda bazadakı açıq nasazlıqların
-siyahısı saxlanılır; nasazlıq modulu E4 ayrıca hazırlanır.
+təhvilə baxarkən də görünür. Təhvil verilən anda bazadakı açıq nasazlıqların siyahısı saxlanılır və növbəti rəis həmin siyahıda nasazlıq kartlarını aça bilər.
 
-Yoxlamalar: `python -m unittest discover -v`.
+## Oxşar nasazlıq axtarışı
+
+Nasazlıq kartı TF-IDF və kosinus oxşarlığı ilə təsvirə uyğun üçədək bağlanmış halı göstərir. Təklifdə əvvəlki səbəb, görülən iş və mənbə kartına keçid olur. Axtarış istifadəçinin baxa bildiyi qeydlərlə məhdudlaşır və lokal işləyir. Ətraflı məlumat [F1 sənədindədir](docs/f1_oxsar.md).
+
+## Yoxlamalar
+
+Avtomatik testləri `python -m unittest discover -v` ilə işlədin. [H4 və G1 brauzer sınağı](docs/H4_G1_brauzer_yoxlamasi.md) nəticələri və açıq məsələni göstərir.
