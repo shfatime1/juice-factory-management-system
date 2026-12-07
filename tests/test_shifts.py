@@ -58,7 +58,8 @@ class ShiftTests(unittest.TestCase):
         self.assertEqual(other.get("/novbe/qebul?post_kodu=P01").status_code, 403)
         with closing(sqlite3.connect(self.db)) as connection, connection:
             items = connection.execute("SELECT sira,cavab_tipi FROM checklist WHERE post_kodu='P01'").fetchall()
-            connection.execute("INSERT INTO faults (qurgu_tag,tesvir,status) VALUES ('Z01-BNK-01','Test nasazliq','aciq')")
+            technician = connection.execute("SELECT id FROM users WHERE login='elektrik_a'").fetchone()[0]
+            connection.execute("INSERT INTO faults (qurgu_tag,tesvir,status,nov_kodu,texnik_id) VALUES ('Z01-BNK-01','Test nasazliq','aciq','N-MOT-01',?)", (technician,))
         answers = {f"cavab_{number}": "he" if typ == "he_yox" else "12.5" for number, typ in items}
         first = next(number for number, typ in items if typ == "he_yox")
         answers[f"cavab_{first}"] = "yox"
@@ -84,7 +85,7 @@ class ShiftTests(unittest.TestCase):
         with closing(sqlite3.connect(self.db)) as connection:
             self.assertEqual(connection.execute("SELECT status FROM shifts ORDER BY id").fetchall(), [("baglandi",), ("aciq",)])
             self.assertEqual(connection.execute("SELECT COUNT(*) FROM shift_checks").fetchone()[0], len(items))
-            self.assertEqual(connection.execute("SELECT COUNT(*) FROM shift_events").fetchone()[0], 6)
+            self.assertEqual(connection.execute("SELECT COUNT(*) FROM shift_events").fetchone()[0], 7)
             self.assertTrue(connection.execute("SELECT tesdiq_vaxti FROM handovers").fetchone()[0])
         result = app.test_cli_runner().invoke(args=["sync-permissions"])
         self.assertEqual(result.exit_code, 0, result.output)

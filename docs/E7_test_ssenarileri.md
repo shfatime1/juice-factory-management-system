@@ -147,5 +147,7 @@ Qeyd: istifadəçilər uydurmadır. Parollar yazılmır, hər istifadəçi üç�
 
 1. **Texnik briqada dəyişəndə (10.3).** Nasazlıq A briqadası vaxtında açılıb və təhvildə qalıbsa, B briqadasının texniki onu görmür və qəbul/bağlaya bilmir. Qərar lazımdır: nasazlıq yeni briqadanın texnikinə keçsin, ya köhnə texnikdə qalsın.
 2. **Anbardar (S9).** Nasazlıq API-si 403 yox, boş siyahı qaytarır. Matrisə görə anbardarın bu bölməyə girişi “anbar hərəkəti ilə bağlı” olmalıdır, E5-dən sonra dəqiqləşdirilməlidir.
+
+**K1/K2 üzrə son vəziyyət:** K1 üçün açıq işin eyni ixtisas üzrə yeni briqada texnikinə ötürülməsi tətbiq olunub və avtomatik test edilib; müəllimlə H1 qərarının təsdiqi və brauzerdə təkrar sınaq qalır. K2-də anbar hərəkəti ilə əlaqəli iş yoxdursa boş siyahı düzgündür; əlaqəli/əlaqəsiz qeyd icazələri avtomatik yoxlanıb. Qaydalar: `docs/H1_H2_qerarlar.md`.
 3. **2.7 yoxlanmadı.** Çox yerli post (P03, 4 yer) üçün bir briqadada 4 operator lazımdır, seed-də 1 operator var.
 4. **Brauzer yoxlaması qalır.** Düymələrin görünməsi, xəta mətnləri, çap görünüşü.

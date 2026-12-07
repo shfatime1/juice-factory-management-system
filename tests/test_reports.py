@@ -1,4 +1,5 @@
 from contextlib import closing
+import os
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -18,7 +19,9 @@ class ReportTests(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.db = Path(cls.tmp.name) / "factory.db"
         seed.seed(cls.db)
-        subprocess.run([sys.executable, "seed_demo.py", "--database", str(cls.db)], check=True, capture_output=True)
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+        subprocess.run([sys.executable, "seed_demo.py", "--database", str(cls.db)],
+                       check=True, capture_output=True, env=env)
         cls.original = app.config["DATABASE"]
         app.config.update(TESTING=True, DATABASE=cls.db)
         with closing(sqlite3.connect(cls.db)) as connection, connection:

@@ -94,8 +94,29 @@ def visible_faults(connection, faults):
     if current_user.role == "operator":
         faults = [f for f in faults if str(f.get("acan_id")) == current_user.id]
     elif current_user.role in ("elektrik", "avtomatika", "mexanik"):
-        faults = [f for f in faults if str(f.get("texnik_id")) == current_user.id]
+        assigned = {row["id"] for row in connection.execute("SELECT id FROM faults WHERE texnik_id=?", (current_user.id,))}
+        faults = [f for f in faults if f.get("id") in assigned]
     return [{**fault, "url": url_for("fault_pages.card", fault_id=fault["id"])} for fault in faults]
+
+
+def reassign_open_faults(connection, team):
+    """Açıq işləri qəbul edən briqadanın eyni ixtisaslı texnikinə keçirir."""
+    closed = {"baglandi", "bağlandı", "baglanib", "bağlanıb", "closed"}
+    transfers = []
+    rows = connection.execute("""SELECT f.id, f.status, f.texnik_id, ft.kime_oturulur
+        FROM faults f LEFT JOIN fault_types ft ON ft.kod=f.nov_kodu ORDER BY f.id""").fetchall()
+    for row in rows:
+        if (row["status"] or "").strip().casefold() in closed:
+            continue
+        role = row["kime_oturulur"]
+        if role not in {"elektrik", "avtomatika", "mexanik"}:
+            abort(409, f"Nasazlıq #{row['id']} üçün texnik ixtisası müəyyən edilməyib; təhvil qəbul edilmədi.")
+        technicians = connection.execute("""SELECT u.id FROM users u JOIN positions p ON p.kod=u.vezife_kodu
+            WHERE p.platforma_rolu=? AND u.briqada=? ORDER BY u.id""", (role, team)).fetchall()
+        if len(technicians) != 1:
+            abort(409, f"{team} briqadasında {role} üçün bir uyğun texnik tapılmadı; təhvil qəbul edilmədi.")
+        transfers.append((row["id"], row["texnik_id"], technicians[0]["id"], role))
+    return transfers
 
 
 @shifts.get("/")
@@ -277,7 +298,15 @@ def accept(shift_id):
             abort(403)
         if shift["status"] != "tehvil_gozleyir":
             abort(409)
+        transfers = reassign_open_faults(connection, handover["novbeti_briqada"])
         timestamp = now()
+        for fault_id, previous_id, technician_id, role in transfers:
+            if previous_id != technician_id:
+                connection.execute("UPDATE faults SET texnik_id=? WHERE id=?", (technician_id, fault_id))
+                event(connection, shift_id, "nasazliq_teyinati", json.dumps({
+                    "nasazliq_id": fault_id, "evvelki_texnik_id": previous_id,
+                    "yeni_texnik_id": technician_id, "ixtisas": role,
+                }, ensure_ascii=False))
         connection.execute("UPDATE handovers SET qebul_eden_id=?,tesdiq_vaxti=? WHERE id=?", (current_user.id, timestamp, handover["id"]))
         connection.execute("UPDATE shifts SET status='baglandi',bitme=? WHERE id=?", (timestamp, shift_id))
         event(connection, shift_id, "tehvil_qebul_edildi")
