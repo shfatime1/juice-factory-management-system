@@ -71,4 +71,6 @@ Zavod həftədə 7 gün işləyir, laborant isə 1 nəfərdir və gündüz işl�
 
 ## Növbə qrafiki
 
-`08_novbe_qrafiki.csv`: 30 gün, 6 günlük dövr. Hər briqada 6 gündən 4-ündə işləyir (2 gün I növbə, 2 gün II növbə), 2 gün istirahət edir. 30 gündə hər briqada 20 növbə işləyir (orta həftədə ~37 saat). Eyni briqada axşam növbəsindən dərhal səhər növbəsinə düşmür (yoxlanıb).
+`08_novbe_qrafiki.csv`: 30 gün, 6 günlük dövr. Hər briqada 6 gündən 4-ündə işləyir (2 gün I növbə, 2 gün II növbə), 2 gün istirahət edir. 30 gündə hər briqada 20 növbə işləyir (orta         həftədə ~37 saat). Eyni briqada axşam növbəsindən dərhal səhər növbəsinə düşmür (yoxlanıb).
+
+Qeyd: `13_istifadeciler.csv`-dəki adlar uydurmadır, real şəxslərə aid deyil. Yalnız test və demo üçündür.
