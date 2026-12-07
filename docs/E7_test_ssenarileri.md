@@ -120,7 +120,7 @@ Qeyd: P10 yalnız iş günləri 08:00–16:00 arası aktivdir. S3-ü iş saatın
 |---|---|---|---|
 | 10.1 | Bağlanmamış nasazlıq varkən növbə rəisi təhvil səhifəsini açır | Bağlanmamış nasazlıqlar siyahıdadır | ✅ Keçdi |
 | 10.2 | Hamısını bağla, təhvil səhifəsini yenilə | "Göstəriləcək açıq nasazlıq yoxdur" | ✅ Keçdi: bağlandıqdan sonra “açıq nasazlıq yoxdur” |
-| 10.3 | Açıq nasazlıqla təhvili göndər və B briqadası təsdiqləyir | Nasazlıq təhvildə qalır; **açıq sual**: B-nin texniki onu görürmü və bağlaya bilirmi? (qrupda qərar gözlənilir) | ❗ Nəticə: təhvil təsdiqlənəndən sonra B briqadasının texniki (`elektrik_b`) həmin nasazlığı siyahıda **görmür** (0), `mexanik_b` qəbul etməyə çalışanda 403. Nasazlıq yalnız A briqadasının texnikində qalır. Qrup qərarı gözlənilir |
+| 10.3 | Açıq nasazlıqla təhvili göndər və B briqadası təsdiqləyir | Nasazlıq yeni briqadanın eyni ixtisaslı texnikinə keçir (H1 qərarı, `docs/H1_H2_qerarlar.md`) | ✅ Keçdi (8 dekabr, brauzer, K1 düzəlişindən sonra): A→B təhvilində #17 və #18 açıq idi, `novbe_reisi_b` təsdiq etdi. Məsul Cavid İsmayılovdan (`avtomatika_c`) Anar Sultanova (`avtomatika_b`) keçdi, statuslar (#18 Açıq, #17 İcrada) dəyişmədi. Anar #18-i qəbul edə bildi (“Qəbul edildi”, sonra “İcraya başla”). `avtomatika_c` siyahısında #17 və #18 artıq görünmür (yalnız öz köhnə bağlanmış #13 qalır) |
 
 ## Nümunə məlumat (1 həftə)
 
@@ -145,10 +145,10 @@ Qeyd: istifadəçilər uydurmadır. Parollar yazılmır, hər istifadəçi üç�
 
 ## Tapılan məsələlər
 
-1. **Texnik briqada dəyişəndə (10.3).** Nasazlıq A briqadası vaxtında açılıb və təhvildə qalıbsa, B briqadasının texniki onu görmür və qəbul/bağlaya bilmir. Qərar lazımdır: nasazlıq yeni briqadanın texnikinə keçsin, ya köhnə texnikdə qalsın.
-2. **Anbardar (S9).** Nasazlıq API-si 403 yox, boş siyahı qaytarır. Matrisə görə anbardarın bu bölməyə girişi “anbar hərəkəti ilə bağlı” olmalıdır, E5-dən sonra dəqiqləşdirilməlidir.
+1. **Texnik briqada dəyişəndə (10.3). Düzəldildi (K1).** Əvvəl B briqadasının texniki açıq nasazlığı görmürdü və qəbul edə bilmirdi. İndi B təhvili təsdiq edəndə açıq nasazlıqlar B-nin eyni ixtisaslı texnikinə keçir; 8 dekabrda brauzerdə yoxlanıb.
+2. **Anbardar (S9). Qərar verildi (H2).** Anbardar yalnız anbar hərəkəti ilə əlaqəli nasazlıqları görür, statusu dəyişə bilməz. Əlaqə yoxdursa boş siyahı (200) normaldır, əlaqəsiz kartda 403. Qayda `docs/H1_H2_qerarlar.md`-dədir.
 3. **2.7 yoxlandı (8 dekabr).** P03 (4 yer): 4 operator qəbul edir, 5-ci rədd olunur. Seed-də hər briqadada 1 operator olduğu üçün yoxlama müvəqqəti test operatorları ilə aparıldı.
-4. **Brauzer yoxlaması qalır.** Düymələrin görünməsi, xəta mətnləri, çap görünüşü.
+4. **Brauzer yoxlaması.** Pres ssenarisi və çap Cavid tərəfindən yoxlanıb (`docs/H4_G1_brauzer_yoxlamasi.md`), 10.3 isə 8 dekabrda yoxlandı. Hər ssenarinin düymə və xəta mətnləri hələ tam sətir-sətir yoxlanmayıb.
 
 
 **K1/K2 üzrə son vəziyyət:** K1 üçün açıq işin eyni ixtisas üzrə yeni briqada texnikinə ötürülməsi tətbiq olunub və avtomatik test edilib; müəllimlə H1 qərarının təsdiqi və brauzerdə təkrar sınaq qalır. K2-də anbar hərəkəti ilə əlaqəli iş yoxdursa boş siyahı düzgündür; əlaqəli/əlaqəsiz qeyd icazələri avtomatik yoxlanıb. Qaydalar: `docs/H1_H2_qerarlar.md`.
