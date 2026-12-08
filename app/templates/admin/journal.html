@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block page_title %}Jurnal{% endblock %}
+{% block page_subtitle %}Hesablar üzrə edilən dəyişikliklər: kim, kimə, nə, nə vaxt. Son 300 qeyd.{% endblock %}
+{% block breadcrumbs %}
+  <nav class="breadcrumbs" aria-label="Yol"><a href="{{ url_for('admin.index') }}">İstifadəçilər</a><span class="sep">/</span><span>Jurnal</span></nav>
+{% endblock %}
+
+{% block content %}
+  {% if events %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Vaxt</th><th scope="col">Əməl</th><th scope="col">Hesab</th><th scope="col">Detallar</th><th scope="col">Admin</th></tr></thead>
+        <tbody>
+          {% for event in events %}
+            <tr>
+              <td class="muted" style="white-space:nowrap">{{ event.vaxt | replace('T', ' ') | truncate(19, True, '') }}</td>
+              <td><span class="badge no-dot {{ 'badge-danger' if event.action == 'bloklandi' else ('badge-ok' if event.action in ('acildi', 'yaradildi') else 'badge-info') }}">{{ action_labels.get(event.action, event.action) }}</span></td>
+              <td>{% if event.user_id %}<a href="{{ url_for('admin.edit', user_id=event.user_id) }}">{{ event.user_ad or event.user_login or ('#' ~ event.user_id) }}</a>{% else %}—{% endif %}</td>
+              <td>{{ event.details or '—' }}</td>
+              <td>{{ event.admin_ad or event.admin_login or '—' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty"><strong>Jurnal boşdur</strong>Hesab yaradılanda, parol və ya rol dəyişəndə qeyd burada görünür.</div>
+  {% endif %}
+{% endblock %}

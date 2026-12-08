@@ -1,28 +1,66 @@
 {% extends "base.html" %}
-{% block title %}Mədaxil · Şirə zavodu{% endblock %}
+{% block page_title %}Mədaxil və inventar düzəlişi{% endblock %}
+{% block page_subtitle %}Anbara daxil olan hissəni və ya sayımdan sonra faktiki miqdarı qeyd edin.{% endblock %}
+{% block breadcrumbs %}<nav class="breadcrumbs" aria-label="Yol"><a href="{{ url_for('warehouse.index') }}">Anbar</a><span class="sep">/</span><span>Mədaxil</span></nav>{% endblock %}
+{% block page_actions %}
+  <a class="btn" href="{{ url_for('warehouse.history') }}"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg> Hərəkət tarixçəsi</a>
+{% endblock %}
 {% block content %}
-  <section class="shift-section">
-    <a class="shift-action" href="{{ url_for('warehouse.index') }}">Qalıqlara qayıt</a>
-    <h1>Mədaxil və inventar düzəlişi</h1>
-    <p class="form-note">Mədaxil: anbara daxil olan miqdar. İnventar düzəlişi: sayımda tapılan faktiki miqdar; sistem fərqi özü hesablayır, səbəb məcburidir.</p>
-    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
-    <form class="shift-form" method="post" action="{{ url_for('warehouse.receive') }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <label for="nov">Hərəkət növü</label>
-      <select id="nov" name="nov" required>
-        <option value="medaxil"{% if form.get('nov') != 'inventar' %} selected{% endif %}>Mədaxil (+)</option>
-        <option value="inventar"{% if form.get('nov') == 'inventar' %} selected{% endif %}>İnventar düzəlişi (faktiki miqdar)</option>
-      </select>
-      <label for="part">Ehtiyat hissə</label>
-      <select id="part" name="ehtiyat_hisse_kodu" required>
-        <option value="">Seçin</option>
-        {% for part in parts %}<option value="{{ part.kod }}"{% if form.get('ehtiyat_hisse_kodu') == part.kod %} selected{% endif %}>{{ part.kod }} · {{ part.ad }} (qalıq {{ part.qaliq }} {{ part.vahid }})</option>{% endfor %}
-      </select>
-      <label for="miqdar">Miqdar</label>
-      <input id="miqdar" name="miqdar" type="number" min="0" step="any" value="{{ form.get('miqdar', '') }}" required>
-      <label for="qeyd">Qeyd</label>
-      <textarea id="qeyd" name="qeyd" rows="2" maxlength="500">{{ form.get('qeyd', '') }}</textarea>
-      <button type="submit" class="primary">Yadda saxla</button>
-    </form>
-  </section>
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-header"><h2>Yeni hərəkət</h2></div>
+      {% if error %}
+        <div class="alert alert-danger" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>{{ error }}</span></div>
+      {% endif %}
+      <form class="form" method="post" action="{{ url_for('warehouse.receive') }}" style="margin-block:0">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <label for="nov">Hərəkət növü</label>
+          <select id="nov" name="nov" required>
+            <option value="medaxil"{% if form.get('nov') != 'inventar' %} selected{% endif %}>Mədaxil (+)</option>
+            <option value="inventar"{% if form.get('nov') == 'inventar' %} selected{% endif %}>İnventar düzəlişi (faktiki miqdar)</option>
+          </select>
+          <span class="field-hint">Mədaxil qalığa əlavə olunur; inventar düzəlişində sayılan faktiki miqdar yazılır.</span>
+        </div>
+        <div class="field">
+          <label for="part">Ehtiyat hissə</label>
+          <select id="part" name="ehtiyat_hisse_kodu" required>
+            <option value="">Seçin</option>
+            {% for part in parts %}<option value="{{ part.kod }}"{% if form.get('ehtiyat_hisse_kodu') == part.kod %} selected{% endif %}>{{ part.kod }} · {{ part.ad }} (qalıq {{ part.qaliq }} {{ part.vahid }})</option>{% endfor %}
+          </select>
+          <span class="field-hint">Siyahıda hər hissənin cari qalığı göstərilir.</span>
+        </div>
+        <div class="field">
+          <label for="miqdar">Miqdar</label>
+          <input id="miqdar" name="miqdar" type="number" min="0" step="any" value="{{ form.get('miqdar', '') }}" required>
+          <span class="field-hint">Ədəd və dəst üçün tam ədəd; litr və kiloqram üçün kəsr ola bilər (məs. 12.5).</span>
+        </div>
+        <div class="field">
+          <label for="qeyd">Qeyd</label>
+          <textarea id="qeyd" name="qeyd" rows="2" maxlength="500">{{ form.get('qeyd', '') }}</textarea>
+          <span class="field-hint">Təchizatçı, qaimə nömrəsi və ya düzəlişin səbəbi. İnventar düzəlişində məcburidir (ən çox 500 simvol).</span>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Yadda saxla</button>
+          <a class="btn btn-ghost" href="{{ url_for('warehouse.index') }}">İmtina</a>
+        </div>
+      </form>
+    </div>
+
+    <div>
+      <div class="card is-accent">
+        <div class="card-header"><h2>Necə işləyir</h2></div>
+        <p class="form-note">Mədaxil: anbara daxil olan miqdar. İnventar düzəlişi: sayımda tapılan faktiki miqdar; sistem fərqi özü hesablayır, səbəb məcburidir.</p>
+        <dl class="dl-grid">
+          <div><dt>Mədaxil</dt><dd>Qalıq = cari qalıq + miqdar</dd></div>
+          <div><dt>İnventar düzəlişi</dt><dd>Hərəkət = sayılan miqdar − cari qalıq</dd></div>
+          <div><dt>Məxaric</dt><dd>Burada yazılmır — texnik nasazlıq kartından götürür</dd></div>
+        </dl>
+      </div>
+      <div class="alert alert-info" role="note" style="margin-top:1.25rem">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>Yadda saxlandıqdan sonra seçilmiş hissənin hərəkət tarixçəsi açılır və yeni qalıq göstərilir.</span>
+      </div>
+    </div>
+  </div>
 {% endblock %}

@@ -1,53 +1,127 @@
 {% extends "base.html" %}
 
-{% block title %}Növbə paneli · Şirə zavodu{% endblock %}
+{% block page_title %}Növbə paneli{% endblock %}
+{% block page_subtitle %}{% if shift %}{{ shift.team }} briqadasının cari növbəsi: postların qəbulu, laboratoriya qeydləri və təhvil.{% else %}Hazırda açıq növbə yoxdur; növbə açıldıqdan sonra post qəbulu başlayır.{% endif %}{% endblock %}
+
+{% block page_actions %}
+  {% for action in actions %}
+    {% if 'tehvil' in action.url or 'qebul' in action.url %}
+      <a class="btn btn-primary" href="{{ action.url }}"><svg class="icon" aria-hidden="true"><use href="#{% if 'tehvil' in action.url %}i-swap{% else %}i-check{% endif %}"/></svg> {{ action.label }}</a>
+    {% elif 'hesabat' in action.url %}
+      <a class="btn" href="{{ action.url }}"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> {{ action.label }}</a>
+    {% else %}
+      <a class="btn" href="{{ action.url }}"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg> {{ action.label }}</a>
+    {% endif %}
+  {% endfor %}
+{% endblock %}
 
 {% block content %}
-  <section class="shift-section">
-    <h1>Növbə paneli</h1>
-    {% if shift %}
-      <p>{{ shift.team }} · {{ shift.starts_at }} · {{ shift.status }}</p>
-      <div class="shift-table">
+  {% set status_labels = {'aciq': 'Açıq', 'tehvil_gozleyir': 'Təhvil gözləyir', 'baglandi': 'Bağlandı'} %}
+  {% if shift %}
+    {% set ns = namespace(accepted=0, active=0) %}
+    {% for row in assignments %}
+      {% if row.checklist_status != 'Bu növbədə işləmir' %}{% set ns.active = ns.active + 1 %}{% endif %}
+      {% if row.checklist_status.startswith('Qəbul') %}{% set ns.accepted = ns.accepted + 1 %}{% endif %}
+    {% endfor %}
+    <section class="card is-accent">
+      <div class="card-header">
+        <h2>Cari növbə</h2>
+        <span class="badge badge-{{ shift.status }}">{{ status_labels.get(shift.status, shift.status) }}</span>
+      </div>
+      <dl class="dl-grid">
+        <div><dt>Briqada</dt><dd>{{ shift.team }} briqadası</dd></div>
+        <div><dt>Başlama</dt><dd>{{ shift.starts_at | replace('T', ' ') | truncate(16, True, '') }}</dd></div>
+        <div><dt>Bitmə</dt><dd>{% if shift.ends_at %}{{ shift.ends_at | replace('T', ' ') | truncate(16, True, '') }}{% else %}<span class="muted">Davam edir</span>{% endif %}</dd></div>
+        <div><dt>Qəbul edilən post</dt><dd>{{ ns.accepted }} / {{ ns.active }}</dd></div>
+      </dl>
+    </section>
+
+    <section class="card is-tight">
+      <div class="card-header">
+        <h2>Postlar və çeklist vəziyyəti</h2>
+        <span class="muted">Hər post üçün qəbul edən işçi və çeklistin durumu</span>
+      </div>
+      <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Post</th><th scope="col">İşçi</th><th scope="col">Çeklist</th></tr></thead>
           <tbody>
             {% for row in assignments %}
-              <tr><td>{{ row.post }}</td><td>{{ row.worker }}</td><td>{{ row.checklist_status }}</td></tr>
+              <tr{% if row.checklist_status == 'Bu növbədə işləmir' %} class="row-muted"{% endif %}>
+                <td>{{ row.post }}</td>
+                <td>{{ row.worker }}</td>
+                <td>
+                  {% if row.checklist_status.startswith('Qəbul') %}
+                    <span class="badge badge-ok">{{ row.checklist_status }}</span>
+                  {% elif row.checklist_status == 'Gözləyir' %}
+                    <span class="badge badge-warn">{{ row.checklist_status }}</span>
+                  {% else %}
+                    <span class="badge badge-muted no-dot">{{ row.checklist_status }}</span>
+                  {% endif %}
+                </td>
+              </tr>
             {% else %}
-              <tr><td colspan="3">Post təyinatı yoxdur.</td></tr>
+              <tr><td colspan="3"><div class="empty"><strong>Post təyinatı yoxdur</strong>Bu növbə üçün post siyahısı boşdur.</div></td></tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
-    {% else %}
-      <p>Açıq növbə yoxdur.</p>
+    </section>
+
+    <div class="grid grid-2" style="margin-top:1.25rem">
+      <section class="card">
+        <div class="card-header">
+          <h2>Laboratoriya qeydləri</h2>
+          <span class="badge badge-muted no-dot">{{ quality_notes | length }}</span>
+        </div>
+        {% if quality_notes %}
+          <ul class="timeline">
+            {% for note in quality_notes %}
+              <li><span class="when">{{ note.vaxt | replace('T', ' ') | truncate(16, True, '') }}</span><span>{{ note.details }}</span></li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="empty"><strong>Qeyd yoxdur</strong>Bu növbədə laboratoriya qeydi hələ yazılmayıb.</div>
+        {% endif %}
+      </section>
+
+      {% if can_note %}
+        <section class="card">
+          <div class="card-header"><h2>Keyfiyyət qeydi əlavə et</h2></div>
+          <form class="form" method="post" action="{{ url_for('shifts.quality_note') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="field">
+              <label for="lab-qeyd">Laborant olmayan vaxt üçün keyfiyyət qeydi</label>
+              <textarea id="lab-qeyd" name="qeyd" required placeholder="Məs.: Brix 11,8 · pH 3,4 · rəng normal"></textarea>
+              <span class="field-hint">Laboratoriya növbədə işləmədiyi vaxt ölçmələri növbə rəisi qeyd edir.</span>
+            </div>
+            <div class="form-actions">
+              <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-lab"/></svg> Qeydi saxla</button>
+            </div>
+          </form>
+        </section>
+      {% endif %}
+    </div>
+  {% else %}
+    <section class="card">
+      <div class="empty">
+        <strong>Açıq növbə yoxdur</strong>
+        {% if can_open %}Növbəni açmaq üçün aşağıdakı formadan istifadə edin.{% else %}Növbə rəisi növbəni açdıqdan sonra post qəbulu mümkün olacaq.{% endif %}
+      </div>
       {% if can_open %}
-        <form method="post" action="{{ url_for('shifts.open_shift') }}" class="shift-form">
+        <form method="post" action="{{ url_for('shifts.open_shift') }}" class="form">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <label for="briqada">Briqada</label>
-          <select id="briqada" name="briqada" required>
-            <option value="{{ user_team }}">{{ user_team }}</option>
-          </select>
-          <button class="primary" type="submit">Növbəni aç</button>
+          <div class="field">
+            <label for="briqada">Briqada</label>
+            <select id="briqada" name="briqada" required>
+              <option value="{{ user_team }}">{{ user_team }}</option>
+            </select>
+            <span class="field-hint">Yalnız öz briqadanızın növbəsini aça bilərsiniz.</span>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-unlock"/></svg> Növbəni aç</button>
+          </div>
         </form>
       {% endif %}
-    {% endif %}
-    {% if shift and quality_notes %}
-      <h2>Laboratoriya qeydləri</h2>
-      <ul>{% for note in quality_notes %}<li>{{ note.vaxt }} · {{ note.details }}</li>{% endfor %}</ul>
-    {% endif %}
-    {% if can_note %}
-      <form method="post" action="{{ url_for('shifts.quality_note') }}" class="shift-form">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <label for="lab-qeyd">Laborant olmayan vaxt üçün keyfiyyət qeydi</label>
-        <textarea id="lab-qeyd" name="qeyd" required></textarea>
-        <button type="submit">Qeydi saxla</button>
-      </form>
-    {% endif %}
-    <div class="shift-actions">
-      {% for action in actions %}
-        <a class="shift-action" href="{{ action.url }}">{{ action.label }}</a>
-      {% endfor %}
-    </div>
-  </section>
+    </section>
+  {% endif %}
 {% endblock %}

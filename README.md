@@ -78,6 +78,20 @@ Test istifadəçilərinin adları uydurmadır. Tam siyahı [test hesabları fayl
 
 Girişdən sonra menyu və bölmələr [C2 səlahiyyət matrisinə](docs/09_selahiyyet.csv) uyğun açılır.
 
+## İstifadəçilər modulu (admin paneli)
+
+`admin` hesabı ilə daxil olduqda **İstifadəçilər** bölməsi (`/istifadeciler/`) açılır: yeni hesab yaratmaq, parol təyin etmək, vəzifə (rol) və briqadanı dəyişmək, hesabı bloklamaq, səlahiyyət matrisinə və dəyişiklik jurnalına baxmaq. Hesab silinmir, bloklanır. Qaydalar [F7 sənədindədir](docs/f7_istifadeciler.md). Admin parolu ilk dəfə `flask set-password admin` ilə təyin edilir.
+
+## Zavodun adı və görünüş
+
+İnterfeys yan menyu, başlıq zolağı və rola görə ana paneldən ibarətdir. Yan menyuda zavodun adı göstərilir; standart ad `Şəfəq Şirə Zavodu`-dur və `PLANT_NAME` mühit dəyişəni ilə dəyişdirilir:
+
+```powershell
+$env:PLANT_NAME = 'Öz zavodunuzun adı'
+```
+
+Bütün üslub `app/static/platform.css` faylındadır (rəng və ölçü dəyişənləri faylın başındadır).
+
 ## Demo bazası
 
 Ayrıca boş bazaya 14 növbə, 18 nasazlıq və 3 anbar hərəkəti əlavə etmək üçün layihə qovluğunda işlədin:

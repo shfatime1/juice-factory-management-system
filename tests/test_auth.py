@@ -77,8 +77,12 @@ class AuthTests(unittest.TestCase):
                 page = self.client.get("/").get_data(as_text=True)
                 for module, label in MODULES.items():
                     allowed = matrix[role][module] != "-"
-                    rendered = (f'>{label}</a>' in page) if module in LIVE_MODULES else (label + " (tezliklə)" in page)
+                    # Yan menyuda hər hazır modulun keçidi data-module ilə işarələnir; hazır olmayan modul göstərilmir.
+                    self.assertIn(module, LIVE_MODULES, module)
+                    rendered = f'data-module="{module}"' in page
                     self.assertEqual(rendered, allowed, (role, module))
+                    if allowed:
+                        self.assertIn(f'<span class="nav-text">{label}</span>', page, (role, module))
                     for action, levels in {"read": "OYT", "write": "YT", "approve": "T"}.items():
                         response = self.client.get(f"/_test_permission/{module}/{action}")
                         expected = 200 if matrix[role][module] in levels else 403

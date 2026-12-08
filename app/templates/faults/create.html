@@ -1,47 +1,82 @@
 {% extends "base.html" %}
-{% block title %}Nasazlıq aç · Şirə zavodu{% endblock %}
+{% block page_title %}Nasazlıq aç{% endblock %}
+{% block page_subtitle %}Qurğunu, komponenti və nasazlıq növünü seçib qısa təsvir yazın — kart dərhal məsul texnikə ötürülür.{% endblock %}
+{% block breadcrumbs %}<nav class="breadcrumbs" aria-label="Yol"><a href="{{ url_for('fault_pages.index') }}">Nasazlıqlar</a><span class="sep">/</span><span>Yeni</span></nav>{% endblock %}
+{% block page_actions %}<a class="btn" href="{{ url_for('fault_pages.index') }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Nasazlıqlara qayıt</a>{% endblock %}
 {% block content %}
-  <a class="shift-action" href="{{ url_for('fault_pages.index') }}">Nasazlıqlara qayıt</a>
-  <h1>Nasazlıq aç</h1>
   {% if not equipment %}
-    <p>{% if account.role == 'operator' %}Nasazlıq bildirmək üçün əvvəlcə cari növbədə öz iş postunu qəbul et.{% else %}Nasazlıq bildirmək üçün açıq növbəyə cavabdeh olmalısan.{% endif %}</p>
-    <a class="shift-action" href="{{ url_for('shifts.panel') }}">Növbə panelinə bax</a>
+    <div class="card">
+      <div class="alert alert-info" role="alert">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>{% if account.role == 'operator' %}Nasazlıq bildirmək üçün əvvəlcə cari növbədə öz iş postunu qəbul et.{% else %}Nasazlıq bildirmək üçün açıq növbəyə cavabdeh olmalısan.{% endif %}</span>
+      </div>
+      <a class="btn btn-primary" href="{{ url_for('shifts.panel') }}"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Növbə panelinə bax</a>
+    </div>
   {% else %}
-    <p class="form-error" id="fault-error" role="alert" hidden></p>
-    <form method="post" action="{{ url_for('faults.create') }}" class="shift-form" id="fault-form"
-          data-fault-api data-card-base="{{ url_for('fault_pages.index') }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <label for="zona_kodu">Zona</label>
-      <select id="zona_kodu" name="zona_kodu" required>
-        <option value="">Zona seç</option>
-        {% for zone in zones %}<option value="{{ zone.kod }}">{{ zone.kod }} · {{ zone.ad }}</option>{% endfor %}
-      </select>
-      <label for="qurgu_tag">Qurğu</label>
-      <select id="qurgu_tag" name="qurgu_tag" required>
-        <option value="">Qurğu seç</option>
-        {% for item in equipment %}<option value="{{ item.tag }}" data-zone="{{ item.zona_kodu }}">{{ item.tag }} · {{ item.ad }}</option>{% endfor %}
-      </select>
-      <label for="komponent_tag">Komponent</label>
-      <select id="komponent_tag" name="komponent_tag" required>
-        <option value="">Komponent seç</option>
-        {% for item in components %}<option value="{{ item.tag }}" data-equipment="{{ item.qurgu_tag }}" data-category="{{ item.kateqoriya }}">{{ item.tag }} · {{ item.ad }}</option>{% endfor %}
-      </select>
-      <label for="nov_kodu">Nasazlıq növü</label>
-      <select id="nov_kodu" name="nov_kodu" required>
-        <option value="">Növ seç</option>
-        {% for item in types %}<option value="{{ item.kod }}" data-category="{{ item.kateqoriya }}">{{ item.ad }} · {{ item.elamet }}</option>{% endfor %}
-      </select>
-      <label for="tesvir">Təsvir</label>
-      <textarea id="tesvir" name="tesvir" rows="4" maxlength="2000" required></textarea>
-      <fieldset>
-        <legend>Dayanma var?</legend>
-        <div class="shift-actions">
-          <label><input type="radio" name="dayanma" value="he" required> Hə</label>
-          <label><input type="radio" name="dayanma" value="yox" required> Yox</label>
+    <div class="card is-accent">
+      <div class="card-header">
+        <h2>Nasazlıq məlumatları</h2>
+        <span class="muted">Bütün sahələr məcburidir</span>
+      </div>
+      <p class="form-error" id="fault-error" role="alert" hidden></p>
+      <form method="post" action="{{ url_for('faults.create') }}" class="form" id="fault-form"
+            data-fault-api data-card-base="{{ url_for('fault_pages.index') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-row">
+          <div class="field">
+            <label for="zona_kodu">Zona</label>
+            <select id="zona_kodu" name="zona_kodu" required>
+              <option value="">Zona seç</option>
+              {% for zone in zones %}<option value="{{ zone.kod }}">{{ zone.kod }} · {{ zone.ad }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="qurgu_tag">Qurğu</label>
+            <select id="qurgu_tag" name="qurgu_tag" required>
+              <option value="">Qurğu seç</option>
+              {% for item in equipment %}<option value="{{ item.tag }}" data-zone="{{ item.zona_kodu }}">{{ item.tag }} · {{ item.ad }}</option>{% endfor %}
+            </select>
+            <span class="field-hint">Yalnız seçilmiş zonanın qurğuları göstərilir.</span>
+          </div>
         </div>
-      </fieldset>
-      <button class="primary" type="submit">Nasazlığı aç</button>
-    </form>
-    <script src="{{ url_for('static', filename='fault-form.js') }}" defer></script>
+        <div class="form-row">
+          <div class="field">
+            <label for="komponent_tag">Komponent</label>
+            <select id="komponent_tag" name="komponent_tag" required>
+              <option value="">Komponent seç</option>
+              {% for item in components %}<option value="{{ item.tag }}" data-equipment="{{ item.qurgu_tag }}" data-category="{{ item.kateqoriya }}">{{ item.tag }} · {{ item.ad }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="nov_kodu">Nasazlıq növü</label>
+            <select id="nov_kodu" name="nov_kodu" required>
+              <option value="">Növ seç</option>
+              {% for item in types %}<option value="{{ item.kod }}" data-category="{{ item.kateqoriya }}">{{ item.ad }} · {{ item.elamet }}</option>{% endfor %}
+            </select>
+            <span class="field-hint">Növ komponentin kateqoriyasına görə süzülür.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="tesvir">Təsvir</label>
+          <textarea id="tesvir" name="tesvir" rows="4" maxlength="2000" required placeholder="Nə baş verdi, nə vaxt və necə özünü göstərir?"></textarea>
+          <span class="field-hint">Ən çox 2000 simvol. Dəqiq təsvir texnikə oxşar halları tapmağa kömək edir.</span>
+        </div>
+        <fieldset>
+          <legend>Dayanma var?</legend>
+          <div class="choice-row">
+            <label><input type="radio" name="dayanma" value="he" required> Hə</label>
+            <label><input type="radio" name="dayanma" value="yox" required> Yox</label>
+          </div>
+          <span class="field-hint">«Hə» — qurğu dayanıb və istehsal təsirlənir.</span>
+        </fieldset>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg> Nasazlığı aç</button>
+          <a class="btn btn-ghost" href="{{ url_for('fault_pages.index') }}">Ləğv et</a>
+        </div>
+      </form>
+    </div>
   {% endif %}
+{% endblock %}
+{% block scripts %}
+  {% if equipment %}<script src="{{ url_for('static', filename='fault-form.js') }}" defer></script>{% endif %}
 {% endblock %}

@@ -1,53 +1,182 @@
 {% extends "base.html" %}
-{% block title %}İdarə paneli · Şirə zavodu{% endblock %}
+{% block page_title %}İdarə paneli{% endblock %}
+{% block page_subtitle %}Baş mühəndis üçün cari növbə, açıq nasazlıqlar, zonalar üzrə dayanma və aktiv xəbərdarlıqların ümumi görünüşü.{% endblock %}
+{% block page_actions %}
+  <a class="btn" href="{{ url_for('alerts.index') }}"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg> Xəbərdarlıqlar</a>
+  <a class="btn btn-primary" href="{{ url_for('plan') }}"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg> Canlı plan</a>
+{% endblock %}
 {% block content %}
-  <h1>Baş mühəndisin idarə paneli</h1>
-  <p><a href="{{ url_for('plan') }}">Canlı zavod planına bax</a></p>
+  {% set active_stops = faults | selectattr('dayanma', 'equalto', 'he') | list %}
 
-  {% if sees_shifts %}
-    <section class="shift-section">
-      <h2>Cari növbə</h2>
+  <div class="grid grid-4">
+    {% if sees_shifts %}
+    <div class="kpi {{ 'is-ok' if shift and shift.status != 'tehvil_gozleyir' else ('is-warn' if shift else 'is-plain') }}">
+      <span class="kpi-label">Cari növbə</span>
+      <span class="kpi-value">{% if shift %}Briqada {{ shift.briqada }}{% else %}Yoxdur{% endif %}</span>
+      <span class="kpi-note">{% if shift %}{{ 'Təhvil gözləyir' if shift.status == 'tehvil_gozleyir' else 'Açıq' }} · {{ shift.baslama | replace('T', ' ') | truncate(16, True, '') }}{% else %}Açıq və ya təhvil gözləyən növbə yoxdur{% endif %}</span>
+    </div>
+    {% endif %}
+    {% if sees_faults %}
+    <div class="kpi {{ 'is-danger' if faults else 'is-ok' }}">
+      <span class="kpi-label">Açıq nasazlıq</span>
+      <span class="kpi-value">{{ faults | length }}</span>
+      <span class="kpi-note">{% if faults %}Kritiklik A üstünlüklə göstərilir{% else %}Açıq nasazlıq yoxdur{% endif %}</span>
+    </div>
+    <div class="kpi {{ 'is-danger' if active_stops else 'is-ok' }}">
+      <span class="kpi-label">Aktiv dayanma</span>
+      <span class="kpi-value">{{ active_stops | length }}</span>
+      <span class="kpi-note">{% if active_stops %}Dayanma ilə açıq nasazlıq{% else %}Hazırda dayanma yoxdur{% endif %}</span>
+    </div>
+    {% endif %}
+    <div class="kpi {{ 'is-warn' if warnings else 'is-ok' }}">
+      <span class="kpi-label">Xəbərdarlıq</span>
+      <span class="kpi-value">{{ warnings | length }}</span>
+      <span class="kpi-note">{% if warnings %}Anbar və qayda xəbərdarlıqları{% else %}Aktiv xəbərdarlıq yoxdur{% endif %}</span>
+    </div>
+  </div>
+
+  <div class="section grid grid-2">
+    {% if sees_shifts %}
+    <section class="card" aria-labelledby="dash-shift">
+      <div class="card-header">
+        <h2 id="dash-shift">Cari növbə</h2>
+        {% if shift %}<span class="badge badge-{{ shift.status }}">{{ 'Təhvil gözləyir' if shift.status == 'tehvil_gozleyir' else 'Açıq' }}</span>{% endif %}
+      </div>
       {% if shift %}
-        <p>Briqada {{ shift.briqada }} · {{ shift.baslama }} · {{ 'Təhvil gözləyir' if shift.status == 'tehvil_gozleyir' else 'Açıq' }}</p>
-        <p><strong>Növbə rəisi:</strong> {{ leader.ad if leader else '—' }}</p>
-        <h3>Post qəbul edən işçilər</h3>
-        {% if workers %}<ul>{% for worker in workers %}<li>{{ worker.kod }} · {{ worker.post_ad }} — {{ worker.ad }}</li>{% endfor %}</ul>
-        {% else %}<p>Hələ post qəbulu qeydə alınmayıb.</p>{% endif %}
-        <p class="form-note">Siyahı qəbul edilmiş postlara əsaslanır; digər işçilərin davamiyyəti burada qeyd edilmir.</p>
-      {% else %}<p>Açıq və ya təhvil gözləyən növbə yoxdur.</p>{% endif %}
-      <a href="{{ url_for('shifts.panel') }}">Növbəyə bax</a>
+        <dl class="dl-grid">
+          <div><dt>Briqada</dt><dd>{{ shift.briqada }}</dd></div>
+          <div><dt>Başlama</dt><dd>{{ shift.baslama | replace('T', ' ') | truncate(16, True, '') }}</dd></div>
+          <div><dt>Növbə rəisi</dt><dd>{{ leader.ad if leader else '—' }}</dd></div>
+        </dl>
+        <h3 style="margin-top:1.1rem">Post qəbul edən işçilər</h3>
+        {% if workers %}
+          <div class="table-wrap" style="margin-top:.5rem">
+            <table>
+              <thead><tr><th scope="col">Post</th><th scope="col">Post adı</th><th scope="col">İşçi</th></tr></thead>
+              <tbody>
+                {% for worker in workers %}
+                <tr><td class="mono">{{ worker.kod }}</td><td>{{ worker.post_ad }}</td><td>{{ worker.ad }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="empty" style="margin-top:.5rem"><strong>Hələ post qəbulu qeydə alınmayıb.</strong>İşçilər postu qəbul etdikcə burada görünəcək.</div>
+        {% endif %}
+        <p class="form-note" style="margin-top:.75rem">Siyahı qəbul edilmiş postlara əsaslanır; digər işçilərin davamiyyəti burada qeyd edilmir.</p>
+      {% else %}
+        <div class="empty"><strong>Açıq və ya təhvil gözləyən növbə yoxdur.</strong>Növbə açıldıqda briqada, rəis və post qəbulları burada görünəcək.</div>
+      {% endif %}
+      <div class="card-footer">
+        <a class="btn btn-sm" href="{{ url_for('shifts.panel') }}"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Növbəyə bax</a>
+      </div>
     </section>
-  {% endif %}
+    {% endif %}
+
+    {% if sees_faults %}
+    <section class="card" aria-labelledby="dash-faults">
+      <div class="card-header">
+        <h2 id="dash-faults">Açıq nasazlıqlar</h2>
+        <span class="muted">Kritiklik A, sonra B və C ardıcıllığı ilə göstərilir.</span>
+      </div>
+      {% if faults %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Kritiklik</th>
+                <th scope="col">Zona</th>
+                <th scope="col">Qurğu · kart</th>
+                <th scope="col">Təsvir</th>
+                <th scope="col">Dayanma</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for fault in faults %}
+              <tr>
+                <td>{% if fault.kritiklik %}<span class="badge badge-{{ fault.kritiklik | upper }} no-dot">{{ fault.kritiklik }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+                <td class="mono">{{ fault.zona_kodu or '—' }}</td>
+                <td><a href="{{ url_for('fault_pages.card', fault_id=fault.id) }}">{{ fault.qurgu_tag or '—' }} · #{{ fault.id }}</a></td>
+                <td>{{ fault.tesvir or '—' }}</td>
+                <td>{% if fault.dayanma == 'he' %}<span class="badge badge-danger">Dayanma var</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty"><strong>Açıq nasazlıq yoxdur.</strong>Bütün nasazlıq kartları bağlanıb.</div>
+      {% endif %}
+      <div class="card-footer">
+        <a class="btn btn-sm" href="{{ url_for('fault_pages.index') }}"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg> Bütün nasazlıqlar</a>
+      </div>
+    </section>
+    {% endif %}
+  </div>
 
   {% if sees_faults %}
-    <section class="shift-section">
-      <h2>Açıq nasazlıqlar</h2>
-      {% if faults %}<ul>{% for fault in faults %}
-        <li><strong>{{ fault.kritiklik or '—' }}</strong> · {{ fault.zona_kodu or '—' }} ·
-          <a href="{{ url_for('fault_pages.card', fault_id=fault.id) }}">{{ fault.qurgu_tag or '—' }} · #{{ fault.id }}</a>
-          — {{ fault.tesvir or '—' }}{% if fault.dayanma == 'he' %} · Dayanma var{% endif %}</li>
-      {% endfor %}</ul>{% else %}<p>Açıq nasazlıq yoxdur.</p>{% endif %}
-      <p class="form-note">Kritiklik A, sonra B və C ardıcıllığı ilə göstərilir.</p>
-    </section>
-    <section class="shift-section">
-      <h2>Zonalar üzrə dayanma</h2>
-      <p class="form-note">Müddət bağlı nasazlıqlarda qeydə alınmış dəqiqələrin cəmidir; aktiv dayanmanın müddəti daxil deyil.</p>
-      <div class="shift-table"><table>
-        <thead><tr><th>Zona</th><th>Qeydə alınmış dayanma</th><th>Hazırda açıq dayanma</th></tr></thead>
-        <tbody>{% for zone in zones %}<tr><td>{{ zone.kod }} · {{ zone.ad }}</td>
-          <td>{{ zone.deqiqe | int if zone.deqiqe == (zone.deqiqe | int) else zone.deqiqe }} dəq</td>
-          <td>{{ zone.aktiv or 0 }}</td></tr>{% endfor %}</tbody>
-      </table></div>
-    </section>
+  <section class="section card is-tight" aria-labelledby="dash-zones">
+    <div class="card-header">
+      <h2 id="dash-zones">Zonalar üzrə dayanma</h2>
+      <span class="muted">Müddət bağlı nasazlıqlarda qeydə alınmış dəqiqələrin cəmidir; aktiv dayanmanın müddəti daxil deyil.</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Zona</th>
+            <th scope="col" class="num">Qeydə alınmış dayanma</th>
+            <th scope="col" class="num">Hazırda açıq dayanma</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for zone in zones %}
+          <tr{% if not zone.aktiv and not zone.deqiqe %} class="row-muted"{% endif %}>
+            <td><span class="mono">{{ zone.kod }}</span> · {{ zone.ad }}</td>
+            <td class="num">{{ zone.deqiqe | int if zone.deqiqe == (zone.deqiqe | int) else zone.deqiqe }} dəq</td>
+            <td class="num">{% if zone.aktiv %}<span class="badge badge-danger no-dot">{{ zone.aktiv }}</span>{% else %}0{% endif %}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="3"><div class="empty" style="border:0">Zona siyahısı boşdur.</div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
   {% endif %}
 
-  <section class="shift-section">
-    <h2>Anbar və qayda xəbərdarlıqları</h2>
-    {% if warnings %}<ul>{% for item in warnings %}
-      {% if item.nov == 'asagi_qaliq' %}<li>Az qalıq: {{ item.kod }} · {{ item.ad }} — {{ item.qaliq }} {{ item.vahid }}, minimum {{ item.minimum }}.</li>
-      {% elif item.nov == 'tekrar_nasazliq' %}<li>Təkrar nasazlıq: {{ item.qurgu_tag }} — 7 gündə {{ item.say }} nasazlıq.</li>
-      {% elif item.nov == 'geciken_tehvil' %}<li>Gecikən təhvil: {{ item.briqada }} briqadası — {{ item.deqiqe }} dəqiqə.</li>{% endif %}
-    {% endfor %}</ul>{% else %}<p>Aktiv xəbərdarlıq yoxdur.</p>{% endif %}
-    <a href="{{ url_for('alerts.index') }}">Bütün xəbərdarlıqlara bax</a>
+  <section class="section card{% if warnings %} is-warn{% endif %}" aria-labelledby="dash-warnings">
+    <div class="card-header">
+      <h2 id="dash-warnings">Anbar və qayda xəbərdarlıqları</h2>
+      {% if warnings %}<span class="badge badge-warn">{{ warnings | length }} aktiv</span>{% endif %}
+    </div>
+    {% if warnings %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Növ</th><th scope="col">Xəbərdarlıq</th></tr></thead>
+          <tbody>
+            {% for item in warnings %}
+            <tr>
+              {% if item.nov == 'asagi_qaliq' %}
+                <td><span class="badge badge-warn no-dot">Anbar</span></td>
+                <td>Az qalıq: <span class="mono">{{ item.kod }}</span> · {{ item.ad }} — <span class="text-danger">{{ item.qaliq }} {{ item.vahid }}</span>, minimum {{ item.minimum }}.</td>
+              {% elif item.nov == 'tekrar_nasazliq' %}
+                <td><span class="badge badge-danger no-dot">Nasazlıq</span></td>
+                <td>Təkrar nasazlıq: <span class="mono">{{ item.qurgu_tag }}</span> — 7 gündə {{ item.say }} nasazlıq.</td>
+              {% elif item.nov == 'geciken_tehvil' %}
+                <td><span class="badge badge-info no-dot">Növbə</span></td>
+                <td>Gecikən təhvil: {{ item.briqada }} briqadası — {{ item.deqiqe }} dəqiqə.</td>
+              {% endif %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty"><strong>Aktiv xəbərdarlıq yoxdur.</strong>Təkrar nasazlıq, az qalıq və gecikən təhvil qaydaları hazırda heç nə göstərmir.</div>
+    {% endif %}
+    <div class="card-footer">
+      <a class="btn btn-sm" href="{{ url_for('alerts.index') }}"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg> Bütün xəbərdarlıqlara bax</a>
+    </div>
   </section>
 {% endblock %}

@@ -12,7 +12,7 @@ def create_tables(connection: sqlite3.Connection) -> None:
     """
     connection.executescript("""
     CREATE TABLE users (id INTEGER PRIMARY KEY, login TEXT UNIQUE, ad TEXT,
-        parol_hash TEXT, vezife_kodu TEXT, briqada TEXT);
+        parol_hash TEXT, vezife_kodu TEXT, briqada TEXT, aktiv INTEGER NOT NULL DEFAULT 1);
     CREATE TABLE zones (kod TEXT PRIMARY KEY, ad TEXT, sahe_m2 REAL, funksiya TEXT,
         gigiyena_sinfi TEXT, daxil_olan TEXT, cixan TEXT, post_var TEXT);
     CREATE TABLE posts (kod TEXT PRIMARY KEY, ad TEXT, zonalar TEXT, novbede_nefer INTEGER,
@@ -50,4 +50,7 @@ def create_tables(connection: sqlite3.Connection) -> None:
     CREATE TABLE shift_schedule (gun INTEGER PRIMARY KEY, I_novbe TEXT, II_novbe TEXT, istirahet TEXT);
     CREATE TABLE permissions (rol TEXT PRIMARY KEY, novbe TEXT, nasazliq TEXT,
         anbar TEXT, struktur TEXT, istifadeciler TEXT);
+    -- İstifadəçi hesabları üzrə admin əməlləri (kim, kimə, nə, nə vaxt).
+    CREATE TABLE user_events (id INTEGER PRIMARY KEY, admin_id INTEGER NOT NULL,
+        user_id INTEGER, action TEXT NOT NULL, details TEXT, vaxt TEXT NOT NULL);
     """)

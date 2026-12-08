@@ -1,10 +1,71 @@
 {% extends "base.html" %}
 
+{% block page_title %}Ana panel{% endblock %}
+{% block page_subtitle %}{% if account %}Xoş gəldiniz, {{ account.name }}. {{ account.position }}{% if account.team %}, {{ account.team }} briqadası{% endif %}.{% endif %}{% endblock %}
+
 {% block content %}
-  <h1>Şirə zavodu platforması</h1>
-  {% if account %}
-    <p><a href="{{ url_for('plan') }}">Zavod planına bax</a></p>
+  {% if not account %}
+    <div class="grid grid-2">
+      <section class="card is-accent">
+        <h2>{{ plant_name }}</h2>
+        <p class="muted" style="margin-top:.5rem">Növbələr, nasazlıqlar, anbar və zavodun strukturu bir yerdə. Davam etmək üçün hesabınızla daxil olun.</p>
+        <a class="btn btn-primary" href="{{ url_for('login') }}">Daxil ol <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </section>
+    </div>
   {% else %}
-    <p>Platformaya daxil olmaq üçün <a href="{{ url_for('login') }}">giriş edin</a>.</p>
+    {% if db_error %}
+      <div class="alert alert-danger" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Baza oxunmadı. Əvvəlcə <code>python seed.py</code> işlədin.</span></div>
+    {% endif %}
+
+    {% if stats %}
+      <div class="grid grid-4">
+        {% for stat in stats %}
+          <a class="kpi is-{{ stat.tone }}" href="{{ stat.url }}" style="color:inherit;text-decoration:none">
+            <span class="kpi-label">{{ stat.label }}</span>
+            <span class="kpi-value">{{ stat.value }}</span>
+            <span class="kpi-note">{{ stat.note }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <section class="section">
+      <div class="section-title"><h2>Qısa yollar</h2></div>
+      <div class="grid grid-3">
+        {% for action in actions %}
+          <a class="action-card is-{{ action.tone }}" href="{{ action.url }}">
+            <span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#i-{{ action.icon }}"/></svg></span>
+            <span style="min-width:0">
+              <span class="action-title" style="display:block">{{ action.label }}</span>
+              <span class="action-desc" style="display:block">{{ action.desc }}</span>
+            </span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if recent %}
+      <section class="section">
+        <div class="section-title"><h2>Son nasazlıqlar</h2><a class="btn btn-sm" href="{{ url_for('fault_pages.index') }}">Hamısına bax</a></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Kart</th><th scope="col">Qurğu</th><th scope="col">Təsvir</th><th scope="col">Texnik</th><th scope="col">Status</th><th scope="col">Açılma</th></tr></thead>
+            <tbody>
+              {% set labels = {'aciq': 'Açıq', 'qebul_edildi': 'Qəbul edildi', 'icrada': 'İcrada', 'baglandi': 'Bağlandı'} %}
+              {% for fault in recent %}
+                <tr>
+                  <td><a href="{{ url_for('fault_pages.card', fault_id=fault.id) }}">#{{ fault.id }}</a></td>
+                  <td class="mono">{{ fault.qurgu_tag or '—' }}</td>
+                  <td>{{ (fault.tesvir or '—') | truncate(70) }}</td>
+                  <td>{{ fault.texnik_ad or '—' }}</td>
+                  <td><span class="badge badge-{{ fault.status }}">{{ labels.get(fault.status, fault.status or '—') }}</span></td>
+                  <td class="muted" style="white-space:nowrap">{{ (fault.acilma or '—') | replace('T', ' ') | truncate(16, True, '') }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    {% endif %}
   {% endif %}
 {% endblock %}

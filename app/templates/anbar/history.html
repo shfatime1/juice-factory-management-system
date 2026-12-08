@@ -1,39 +1,66 @@
 {% extends "base.html" %}
-{% block title %}Anbar hərəkətləri · Şirə zavodu{% endblock %}
+{% block page_title %}Anbar hərəkətləri{% endblock %}
+{% block page_subtitle %}Son 500 hərəkət: mədaxil və başlanğıc qalıq müsbət, məxaric mənfi, inventar düzəlişi fərq qədər yazılır.{% endblock %}
+{% block breadcrumbs %}<nav class="breadcrumbs" aria-label="Yol"><a href="{{ url_for('warehouse.index') }}">Anbar</a><span class="sep">/</span><span>Hərəkətlər</span></nav>{% endblock %}
+{% block page_actions %}
+  <a class="btn" href="{{ url_for('warehouse.index') }}"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg> Qalıqlar</a>
+  <a class="btn" href="{{ url_for('warehouse.report') }}"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Anbar hesabatı</a>
+{% endblock %}
 {% block content %}
-  <a class="shift-action" href="{{ url_for('warehouse.index') }}">Qalıqlara qayıt</a>
-  <h1>Anbar hərəkətləri</h1>
-  <form class="shift-form" method="get">
-    <label for="kod">Material</label>
-    <select id="kod" name="kod">
-      <option value="">Hamısı</option>
-      {% for part in parts %}<option value="{{ part.kod }}"{% if code == part.kod %} selected{% endif %}>{{ part.kod }} · {{ part.ad }}</option>{% endfor %}
-    </select>
-    <label for="nov">Növ</label>
-    <select id="nov" name="nov">
-      <option value="">Hamısı</option>
-      {% for key, label in types.items() %}<option value="{{ key }}"{% if kind == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
-    </select>
-    <div class="shift-actions"><button type="submit">Göstər</button></div>
+  {% set badge_class = {'ilkin_qaliq': 'badge-muted', 'medaxil': 'badge-ok', 'mexaric': 'badge-danger', 'inventar': 'badge-info'} %}
+  <form class="toolbar" method="get">
+    <div class="field is-wide">
+      <label for="kod">Material</label>
+      <select id="kod" name="kod">
+        <option value="">Hamısı</option>
+        {% for part in parts %}<option value="{{ part.kod }}"{% if code == part.kod %} selected{% endif %}>{{ part.kod }} · {{ part.ad }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="nov">Növ</label>
+      <select id="nov" name="nov">
+        <option value="">Hamısı</option>
+        {% for key, label in types.items() %}<option value="{{ key }}"{% if kind == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="toolbar-actions">
+      <button type="submit" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Göstər</button>
+      {% if code or kind %}<a class="btn btn-ghost" href="{{ url_for('warehouse.history') }}">Filtrləri təmizlə</a>{% endif %}
+    </div>
   </form>
+
   {% if moves %}
-    <div class="shift-table"><table>
-      <thead><tr><th scope="col">Vaxt</th><th scope="col">Material</th><th scope="col">Növ</th><th scope="col">Miqdar</th><th scope="col">Nasazlıq</th><th scope="col">Kim</th><th scope="col">Qeyd</th></tr></thead>
-      <tbody>
-        {% for move in moves %}
-          <tr>
-            <td>{{ move.vaxt or '—' }}</td>
-            <td>{{ move.ehtiyat_hisse_kodu }} · {{ move.hisse_adi or '—' }}</td>
-            <td>{{ types.get(move.nov, move.nov or '—') }}</td>
-            <td>{% if move.miqdar > 0 %}+{% endif %}{{ move.miqdar }} {{ move.vahid or '' }}</td>
-            <td>{% if move.nasazliq_id %}<a href="{{ url_for('fault_pages.card', fault_id=move.nasazliq_id) }}">#{{ move.nasazliq_id }}</a>{% if move.qurgu_tag %} · {{ move.qurgu_tag }}{% endif %}{% else %}—{% endif %}</td>
-            <td>{{ move.istifadeci or '—' }}</td>
-            <td>{{ move.qeyd or '—' }}</td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table></div>
+    <div class="card is-tight">
+      <div class="card-header">
+        <h2>{% if code %}{{ code }} üzrə hərəkətlər{% else %}Hərəkət tarixçəsi{% endif %}</h2>
+        <span class="muted">{{ moves | length }} hərəkət{% if moves | length == 500 %} (limit){% endif %}</span>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr>
+          <th scope="col">Vaxt</th>
+          <th scope="col">Material</th>
+          <th scope="col">Növ</th>
+          <th scope="col" class="num">Miqdar</th>
+          <th scope="col">Nasazlıq</th>
+          <th scope="col">Kim</th>
+          <th scope="col">Qeyd</th>
+        </tr></thead>
+        <tbody>
+          {% for move in moves %}
+            <tr>
+              <td class="mono" style="white-space:nowrap">{{ (move.vaxt | replace('T', ' ') | truncate(16, True, '')) if move.vaxt else '—' }}</td>
+              <td><a class="mono" href="{{ url_for('warehouse.history', kod=move.ehtiyat_hisse_kodu) }}">{{ move.ehtiyat_hisse_kodu }}</a><br><span class="muted" style="font-size:.88rem">{{ move.hisse_adi or '—' }}</span></td>
+              <td><span class="badge {{ badge_class.get(move.nov, 'badge-muted') }}">{{ types.get(move.nov, move.nov or '—') }}</span></td>
+              <td class="num">{% if move.miqdar > 0 %}<span class="text-ok">+{{ move.miqdar }}</span>{% elif move.miqdar < 0 %}<span class="text-danger">{{ move.miqdar }}</span>{% else %}{{ move.miqdar }}{% endif %} <span class="muted">{{ move.vahid or '' }}</span></td>
+              <td style="white-space:nowrap">{% if move.nasazliq_id %}<a href="{{ url_for('fault_pages.card', fault_id=move.nasazliq_id) }}">#{{ move.nasazliq_id }}</a>{% if move.qurgu_tag %} <span class="muted">· {{ move.qurgu_tag }}</span>{% endif %}{% else %}<span class="muted">—</span>{% endif %}</td>
+              <td>{{ move.istifadeci or '—' }}</td>
+              <td>{{ move.qeyd or '—' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    </div>
   {% else %}
-    <p>Hərəkət tapılmadı.</p>
+    <div class="empty"><strong>Hərəkət tapılmadı.</strong>Seçilmiş material və növ üzrə hələ hərəkət yazılmayıb.</div>
   {% endif %}
 {% endblock %}

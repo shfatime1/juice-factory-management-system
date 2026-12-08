@@ -1,27 +1,87 @@
 {% extends "base.html" %}
-{% block title %}Xəbərdarlıqlar · Şirə zavodu{% endblock %}
+{% block page_title %}Xəbərdarlıqlar{% endblock %}
+{% block page_subtitle %}Qaydalar üzrə hesablanan aktiv xəbərdarlıqlar; heç nə saxlanmır, hər açılışda yenidən hesablanır.{% endblock %}
 {% block content %}
-  <section class="shift-section">
-    <h1>Xəbərdarlıqlar</h1>
-    {% if items %}
-      <ul>
-        {% for item in items %}
-          <li>
-            {% if item.nov == 'tekrar_nasazliq' %}
-              <strong>Təkrar nasazlıq:</strong> {{ item.qurgu_tag }} qurğusunda son 7 gündə {{ item.say }} nasazlıq.
-              <a href="{{ url_for('fault_pages.index', q=item.qurgu_tag) }}">Nasazlıqlara bax</a>
-            {% elif item.nov == 'asagi_qaliq' %}
-              <strong>Az qalıq:</strong> {{ item.kod }} · {{ item.ad }} — {{ item.qaliq }} {{ item.vahid }}, minimum {{ item.minimum }}.
-              <a href="{{ url_for('warehouse.index', q=item.kod) }}">Anbara bax</a>
-            {% elif item.nov == 'geciken_tehvil' %}
-              <strong>Gecikən təhvil:</strong> {{ item.briqada }} briqadası üçün təhvil {{ item.deqiqe }} dəqiqə gecikir.
-              <a href="{{ url_for('shifts.panel') }}">Növbəyə bax</a>
-            {% endif %}
-          </li>
-        {% endfor %}
-      </ul>
-    {% else %}
-      <p>Hazırda göstəriləcək xəbərdarlıq yoxdur.</p>
-    {% endif %}
+  {% set repeated = items | selectattr('nov', 'equalto', 'tekrar_nasazliq') | list %}
+  {% set low = items | selectattr('nov', 'equalto', 'asagi_qaliq') | list %}
+  {% set late = items | selectattr('nov', 'equalto', 'geciken_tehvil') | list %}
+
+  {% if not items %}
+    <div class="empty"><strong>Hazırda göstəriləcək xəbərdarlıq yoxdur.</strong>Qaydalar işə düşdükdə xəbərdarlıqlar burada növlər üzrə qruplaşdırılacaq.</div>
+  {% endif %}
+
+  {% if repeated %}
+  <section class="card is-danger" aria-labelledby="alerts-repeated">
+    <div class="card-header">
+      <h2 id="alerts-repeated">Təkrar nasazlıq</h2>
+      <span class="badge badge-danger">{{ repeated | length }} qurğu</span>
+    </div>
+    <p class="muted">Son 7 gündə eyni qurğuda 3 və daha çox nasazlıq açılıb.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Qurğu</th><th scope="col">Xəbərdarlıq</th><th scope="col"></th></tr></thead>
+        <tbody>
+          {% for item in repeated %}
+          <tr>
+            <td class="mono">{{ item.qurgu_tag }}</td>
+            <td><strong>Təkrar nasazlıq:</strong> {{ item.qurgu_tag }} qurğusunda son 7 gündə {{ item.say }} nasazlıq.</td>
+            <td class="num"><a class="btn btn-sm" href="{{ url_for('fault_pages.index', q=item.qurgu_tag) }}"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg> Nasazlıqlara bax</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </section>
+  {% endif %}
+
+  {% if low %}
+  <section class="card is-warn" aria-labelledby="alerts-low">
+    <div class="card-header">
+      <h2 id="alerts-low">Az qalıq</h2>
+      <span class="badge badge-warn">{{ low | length }} hissə</span>
+    </div>
+    <p class="muted">Ehtiyat hissənin anbar qalığı minimum həddən aşağı düşüb.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Kod</th><th scope="col">Xəbərdarlıq</th><th scope="col" class="num">Qalıq</th><th scope="col" class="num">Minimum</th><th scope="col"></th></tr></thead>
+        <tbody>
+          {% for item in low %}
+          <tr>
+            <td class="mono">{{ item.kod }}</td>
+            <td><strong>Az qalıq:</strong> {{ item.kod }} · {{ item.ad }} — {{ item.qaliq }} {{ item.vahid }}, minimum {{ item.minimum }}.</td>
+            <td class="num text-danger">{{ item.qaliq }} {{ item.vahid }}</td>
+            <td class="num">{{ item.minimum }}</td>
+            <td class="num"><a class="btn btn-sm" href="{{ url_for('warehouse.index', q=item.kod) }}"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg> Anbara bax</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if late %}
+  <section class="card is-warn" aria-labelledby="alerts-late">
+    <div class="card-header">
+      <h2 id="alerts-late">Gecikən təhvil</h2>
+      <span class="badge badge-tehvil_gozleyir">{{ late | length }} növbə</span>
+    </div>
+    <p class="muted">Növbə 8 saatı keçib və 30 dəqiqədən çoxdur ki təhvil verilməyib.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Briqada</th><th scope="col">Xəbərdarlıq</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
+        <tbody>
+          {% for item in late %}
+          <tr>
+            <td>{{ item.briqada }}</td>
+            <td><strong>Gecikən təhvil:</strong> {{ item.briqada }} briqadası üçün təhvil {{ item.deqiqe }} dəqiqə gecikir.</td>
+            <td><span class="badge badge-{{ item.status }}">{{ 'Təhvil gözləyir' if item.status == 'tehvil_gozleyir' else 'Açıq' }}</span></td>
+            <td class="num"><a class="btn btn-sm" href="{{ url_for('shifts.panel') }}"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Növbəyə bax</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
 {% endblock %}

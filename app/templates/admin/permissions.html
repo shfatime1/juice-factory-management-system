@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block page_title %}Səlahiyyətlər{% endblock %}
+{% block page_subtitle %}Hansı rol hansı modulu görür, yazır və təsdiqləyir. Mənbə: docs/09_selahiyyet.csv. Burada dəyişdirilmir; CSV dəyişəndə <code>flask sync-permissions</code> işlədilir.{% endblock %}
+{% block breadcrumbs %}
+  <nav class="breadcrumbs" aria-label="Yol"><a href="{{ url_for('admin.index') }}">İstifadəçilər</a><span class="sep">/</span><span>Səlahiyyətlər</span></nav>
+{% endblock %}
+
+{% block content %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Rol</th>{% for key, label in modules.items() %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td><strong>{{ names.get(row.rol, row.rol) }}</strong><div class="muted mono" style="font-size:.82rem">{{ row.rol }}</div></td>
+            {% for key in modules %}
+              {% set level = row[key] %}
+              <td>{% if level == '-' %}<span class="badge badge-muted no-dot">—</span>{% elif level == 'O' %}<span class="badge badge-info no-dot">O · Oxuyur</span>{% elif level == 'Y' %}<span class="badge badge-warn no-dot">Y · Yazır</span>{% else %}<span class="badge badge-ok no-dot">T · Təsdiqləyir</span>{% endif %}</td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="form-note" style="margin-top:1rem">Matris "yalnız öz" məhdudiyyətini göstərmir: operator yalnız öz açdığı nasazlıqları, texnik yalnız ona təyin edilən işləri görür (10_is_axinlari.md).</p>
+{% endblock %}
