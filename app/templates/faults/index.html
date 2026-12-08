@@ -1,50 +1,81 @@
 {% extends "base.html" %}
-{% block title %}Nasazlıqlar · Şirə zavodu{% endblock %}
+{% block page_title %}Nasazlıqlar{% endblock %}
+{% block page_subtitle %}Qurğularda qeydə alınmış nasazlıqlar, statusları və məsul texniklər.{% endblock %}
+{% block page_actions %}
+  {% if may_report %}<a class="btn btn-primary" href="{{ url_for('fault_pages.create') }}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Nasazlıq aç</a>{% endif %}
+{% endblock %}
 {% block content %}
-  <h1>Nasazlıqlar</h1>
-  {% if may_report %}<a class="shift-action" href="{{ url_for('fault_pages.create') }}">Nasazlıq aç</a>{% endif %}
-  <form class="shift-form" method="get">
-    <label for="q">Axtarış</label>
-    <input type="search" id="q" name="q" value="{{ filters.get('q', '') }}" placeholder="Kod, qurğu və ya təsvir">
-    <label for="status">Status</label>
-    <select name="status" id="status">
-      <option value="">Hamısı</option>
-      {% for code, label in statuses.items() %}
-        <option value="{{ code }}"{% if filters.status == code %} selected{% endif %}>{{ label }}</option>
-      {% endfor %}
-    </select>
-    <label for="zona">Zona</label>
-    <select name="zona_kodu" id="zona">
-      <option value="">Hamısı</option>
-      {% for zone in zones %}
-        <option value="{{ zone.kod }}"{% if filters.zona_kodu == zone.kod %} selected{% endif %}>{{ zone.kod }} · {{ zone.ad }}</option>
-      {% endfor %}
-    </select>
-    <label for="qurgu">Qurğu</label>
-    <select name="qurgu_tag" id="qurgu">
-      <option value="">Hamısı</option>
-      {% for item in equipment %}
-        <option value="{{ item.tag }}"{% if filters.qurgu_tag == item.tag %} selected{% endif %}>{{ item.tag }} · {{ item.ad }}</option>
-      {% endfor %}
-    </select>
-    <div class="shift-actions">
+  <form class="toolbar" method="get" aria-label="Filtrlər">
+    <div class="field is-wide">
+      <label for="q">Axtarış</label>
+      <input type="search" id="q" name="q" value="{{ filters.get('q', '') }}" placeholder="Kod, qurğu və ya təsvir">
+    </div>
+    <div class="field">
+      <label for="status">Status</label>
+      <select name="status" id="status">
+        <option value="">Hamısı</option>
+        {% for code, label in statuses.items() %}
+          <option value="{{ code }}"{% if filters.status == code %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="zona">Zona</label>
+      <select name="zona_kodu" id="zona">
+        <option value="">Hamısı</option>
+        {% for zone in zones %}
+          <option value="{{ zone.kod }}"{% if filters.zona_kodu == zone.kod %} selected{% endif %}>{{ zone.kod }} · {{ zone.ad }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="qurgu">Qurğu</label>
+      <select name="qurgu_tag" id="qurgu">
+        <option value="">Hamısı</option>
+        {% for item in equipment %}
+          <option value="{{ item.tag }}"{% if filters.qurgu_tag == item.tag %} selected{% endif %}>{{ item.tag }} · {{ item.ad }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="choice-row">
       <label><input type="checkbox" name="menim" value="1"{% if filters.menim == '1' %} checked{% endif %}> Mənim işlərim</label>
-      <button type="submit">Göstər</button>
-      <a class="shift-action" href="{{ url_for('fault_pages.index') }}">Filtrləri təmizlə</a>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Göstər</button>
+      <a class="btn btn-ghost" href="{{ url_for('fault_pages.index') }}">Filtrləri təmizlə</a>
     </div>
   </form>
+
   {% if records %}
-    <div class="shift-table"><table>
-      <thead><tr><th scope="col">Kart</th><th scope="col">Qurğu</th><th scope="col">Status</th><th scope="col">Məsul</th><th scope="col">Açılma vaxtı</th></tr></thead>
-      <tbody>
-        {% for fault in records %}
-          <tr><td><a href="{{ url_for('fault_pages.card', fault_id=fault.id) }}">#{{ fault.id }} · {{ fault.nov_adi or 'Nasazlıq' }}</a></td>
-          <td>{{ fault.qurgu_tag or '—' }}</td><td>{{ statuses.get(fault.status, fault.status or '—') }}</td>
-          <td>{{ fault.texnik_ad or '—' }}</td><td>{{ fault.acilma or '—' }}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Kart</th>
+            <th scope="col">Qurğu</th>
+            <th scope="col">Status</th>
+            <th scope="col">Məsul</th>
+            <th scope="col">Açılma vaxtı</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for fault in records %}
+            <tr{% if fault.status == 'baglandi' %} class="row-muted"{% endif %}>
+              <td><a href="{{ url_for('fault_pages.card', fault_id=fault.id) }}">#{{ fault.id }} · {{ fault.nov_adi or 'Nasazlıq' }}</a></td>
+              <td><span class="mono">{{ fault.qurgu_tag or '—' }}</span></td>
+              <td><span class="badge badge-{{ fault.status }}">{{ statuses.get(fault.status, fault.status or '—') }}</span></td>
+              <td>{{ fault.texnik_ad or '—' }}</td>
+              <td class="mono">{% if fault.acilma %}{{ fault.acilma | replace('T', ' ') | truncate(16, True, '') }}{% else %}—{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:.75rem">{{ records | length }} nasazlıq göstərilir.</p>
   {% else %}
-    <p>Nasazlıq tapılmadı.</p>
+    <div class="empty">
+      <strong>Nasazlıq tapılmadı.</strong>
+      Seçilmiş filtrlərə uyğun nasazlıq yoxdur. Filtrləri dəyişin{% if may_report %} və ya yeni nasazlıq açın{% endif %}.
+    </div>
   {% endif %}
 {% endblock %}

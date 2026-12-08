@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block page_title %}İstifadəçilər{% endblock %}
+{% block page_subtitle %}Hesablar, rollar və briqadalar. Hesab silinmir: tarixçə istifadəçiyə istinad edir, ona görə lazım olmayan hesab bloklanır.{% endblock %}
+{% block page_actions %}
+  <a class="btn" href="{{ url_for('admin.permissions') }}"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Səlahiyyətlər</a>
+  <a class="btn" href="{{ url_for('admin.journal') }}"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Jurnal</a>
+  <a class="btn btn-primary" href="{{ url_for('admin.create') }}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Yeni istifadəçi</a>
+{% endblock %}
+
+{% block content %}
+  <div class="grid grid-4" style="margin-bottom:1.25rem">
+    <div class="kpi is-info"><span class="kpi-label">Cəmi hesab</span><span class="kpi-value">{{ counts.cem }}</span><span class="kpi-note">13_istifadeciler.csv + paneldən əlavə edilənlər</span></div>
+    <div class="kpi {{ 'is-warn' if counts.parolsuz else 'is-ok' }}"><span class="kpi-label">Parolsuz</span><span class="kpi-value">{{ counts.parolsuz or 0 }}</span><span class="kpi-note">giriş edə bilmir</span></div>
+    <div class="kpi {{ 'is-danger' if counts.bloklanmis else 'is-ok' }}"><span class="kpi-label">Bloklanmış</span><span class="kpi-value">{{ counts.bloklanmis or 0 }}</span><span class="kpi-note">sessiyası bağlanır</span></div>
+  </div>
+
+  <form class="toolbar" method="get">
+    <div class="field is-wide">
+      <label for="q">Axtarış</label>
+      <input type="search" id="q" name="q" value="{{ filters.q }}" placeholder="Login, ad və ya vəzifə">
+    </div>
+    <div class="field">
+      <label for="rol">Rol</label>
+      <select id="rol" name="rol">
+        <option value="">Hamısı</option>
+        {% for role in roles %}<option value="{{ role.rol }}"{% if filters.rol == role.rol %} selected{% endif %}>{{ role.ad }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="briqada">Briqada</label>
+      <select id="briqada" name="briqada">
+        <option value="">Hamısı</option>
+        {% for team in teams %}<option value="{{ team }}"{% if filters.briqada == team %} selected{% endif %}>{{ team }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="veziyyet">Vəziyyət</label>
+      <select id="veziyyet" name="veziyyet">
+        <option value="">Hamısı</option>
+        <option value="aktiv"{% if filters.veziyyet == 'aktiv' %} selected{% endif %}>Aktiv</option>
+        <option value="blok"{% if filters.veziyyet == 'blok' %} selected{% endif %}>Bloklanmış</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="parol">Parol</label>
+      <select id="parol" name="parol">
+        <option value="">Hamısı</option>
+        <option value="var"{% if filters.parol == 'var' %} selected{% endif %}>Təyin edilib</option>
+        <option value="yoxdur"{% if filters.parol == 'yoxdur' %} selected{% endif %}>Təyin edilməyib</option>
+      </select>
+    </div>
+    <div class="toolbar-actions">
+      <button type="submit" class="btn">Göstər</button>
+      <a class="btn btn-ghost" href="{{ url_for('admin.index') }}">Təmizlə</a>
+    </div>
+  </form>
+
+  {% if users %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">İstifadəçi</th><th scope="col">Vəzifə</th><th scope="col">Briqada</th><th scope="col">Parol</th><th scope="col">Vəziyyət</th><th scope="col"><span class="sr-only">Əməl</span></th></tr></thead>
+        <tbody>
+          {% for user in users %}
+            <tr{% if not user.aktiv %} class="row-muted"{% endif %}>
+              <td>
+                <a href="{{ url_for('admin.edit', user_id=user.id) }}">{{ user.ad }}</a>
+                <div class="muted mono" style="font-size:.85rem">{{ user.login }}</div>
+              </td>
+              <td>{{ user.vezife_adi or user.vezife_kodu }}<div class="muted" style="font-size:.82rem">{{ user.platforma_rolu }}</div></td>
+              <td>{% if user.briqada %}<span class="badge no-dot badge-brand">{{ user.briqada }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+              <td>{% if user.parol_var %}<span class="badge badge-ok">Təyin edilib</span>{% else %}<span class="badge badge-warn">Yoxdur</span>{% endif %}</td>
+              <td>{% if user.aktiv %}<span class="badge badge-ok">Aktiv</span>{% else %}<span class="badge badge-danger">Bloklanıb</span>{% endif %}</td>
+              <td style="text-align:end"><a class="btn btn-sm" href="{{ url_for('admin.edit', user_id=user.id) }}"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-edit"/></svg> Aç</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty"><strong>İstifadəçi tapılmadı</strong>Filtrləri dəyişin və ya yeni hesab yaradın.</div>
+  {% endif %}
+{% endblock %}

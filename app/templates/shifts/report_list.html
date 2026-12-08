@@ -1,22 +1,29 @@
 {% extends "base.html" %}
 
-{% block title %}Növbə hesabatları · Şirə zavodu{% endblock %}
+{% block page_title %}Növbə hesabatları{% endblock %}
+{% block page_subtitle %}Hər növbə üçün bir klikdə çapa uyğun hesabat: postlar, nasazlıqlar, laboratoriya qeydləri və təhvil.{% endblock %}
+{% block breadcrumbs %}<nav class="breadcrumbs" aria-label="Yol"><a href="{{ url_for('shifts.panel') }}">Növbə paneli</a><span class="sep">/</span><span>Hesabatlar</span></nav>{% endblock %}
 
 {% block content %}
-  <section class="shift-section">
-    <h1>Növbə hesabatları</h1>
-    <div class="shift-table">
+  {% if shifts %}
+    <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col">Briqada</th><th scope="col">Başlama</th><th scope="col">Bitmə</th><th scope="col">Status</th><th scope="col">Hesabat</th></tr></thead>
+        <thead><tr><th scope="col">№</th><th scope="col">Briqada</th><th scope="col">Başlama</th><th scope="col">Bitmə</th><th scope="col">Status</th><th scope="col">Hesabat</th></tr></thead>
         <tbody>
           {% for s in shifts %}
-            <tr><td>{{ s.briqada }}</td><td>{{ s.baslama }}</td><td>{{ s.bitme or '—' }}</td><td>{{ s.status_ad }}</td>
-              <td><a href="{{ s.url }}">Hesabata bax</a></td></tr>
-          {% else %}
-            <tr><td colspan="5">Hələ növbə yoxdur.</td></tr>
+            <tr>
+              <td class="mono">{{ s.id }}</td>
+              <td><strong>{{ s.briqada }}</strong> briqadası</td>
+              <td>{{ s.baslama | replace('T', ' ') | truncate(16, True, '') }}</td>
+              <td>{% if s.bitme %}{{ s.bitme | replace('T', ' ') | truncate(16, True, '') }}{% else %}—{% endif %}</td>
+              <td><span class="badge badge-{{ s.status }}">{{ s.status_ad }}</span></td>
+              <td><a href="{{ s.url }}"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"/></svg> Hesabata bax</a></td>
+            </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
-  </section>
+  {% else %}
+    <div class="empty"><strong>Hələ növbə yoxdur</strong>İlk növbə açıldıqdan sonra hesabatı burada tapacaqsınız.</div>
+  {% endif %}
 {% endblock %}

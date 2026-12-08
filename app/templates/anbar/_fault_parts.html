@@ -1,24 +1,59 @@
 {# E6: nasazlıq kartında ehtiyat hissələr. fault_pages.card bu dəyişənləri warehouse.fault_parts()-dan alır. #}
 {% if taken_parts or may_take %}
-  <h2>Ehtiyat hissələr</h2>
-  {% if taken_parts %}
-    <ul>
-      {% for part in taken_parts %}<li>{{ part.ehtiyat_hisse_kodu }} · {{ part.ad or '—' }}: {{ part.miqdar }} {{ part.vahid or '' }} · {{ part.istifadeci or '—' }} · {{ part.vaxt or '—' }}</li>{% endfor %}
-    </ul>
-  {% else %}
-    <p>Bu nasazlıq üçün hələ hissə götürülməyib.</p>
-  {% endif %}
-  {% if may_take %}
-    <form class="shift-form" method="post" action="{{ url_for('warehouse.take', fault_id=fault.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <label for="take-part">Hissə</label>
-      <select id="take-part" name="ehtiyat_hisse_kodu" required>
-        <option value="">Seçin</option>
-        {% for part in stock_parts %}<option value="{{ part.kod }}"{% if part.kod == suggested_part %} selected{% endif %}>{{ part.kod }} · {{ part.ad }} (qalıq {{ part.qaliq }} {{ part.vahid }})</option>{% endfor %}
-      </select>
-      <label for="take-qty">Miqdar</label>
-      <input id="take-qty" name="miqdar" type="number" min="0" step="any" value="1" required>
-      <button type="submit" class="primary">Hissə götür</button>
-    </form>
-  {% endif %}
+  <div class="card">
+    <div class="card-header">
+      <h2>Ehtiyat hissələr</h2>
+      {% if taken_parts %}<span class="muted">{{ taken_parts | length }} hərəkət</span>{% endif %}
+    </div>
+    {% if taken_parts %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Kod</th>
+              <th scope="col">Hissə</th>
+              <th scope="col" class="num">Miqdar</th>
+              <th scope="col">Götürən</th>
+              <th scope="col">Vaxt</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for part in taken_parts %}
+              <tr>
+                <td><span class="mono">{{ part.ehtiyat_hisse_kodu }}</span></td>
+                <td>{{ part.ad or '—' }}</td>
+                <td class="num">{{ part.miqdar }} {{ part.vahid or '' }}</td>
+                <td>{{ part.istifadeci or '—' }}</td>
+                <td class="mono">{% if part.vaxt %}{{ part.vaxt | replace('T', ' ') | truncate(16, True, '') }}{% else %}—{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty"><strong>Hissə götürülməyib</strong>Bu nasazlıq üçün hələ hissə götürülməyib.</div>
+    {% endif %}
+    {% if may_take %}
+      <form class="form" method="post" action="{{ url_for('warehouse.take', fault_id=fault.id) }}" style="max-width:none">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-row">
+          <div class="field" style="grid-column:span 2">
+            <label for="take-part">Hissə</label>
+            <select id="take-part" name="ehtiyat_hisse_kodu" required>
+              <option value="">Seçin</option>
+              {% for part in stock_parts %}<option value="{{ part.kod }}"{% if part.kod == suggested_part %} selected{% endif %}>{{ part.kod }} · {{ part.ad }} (qalıq {{ part.qaliq }} {{ part.vahid }})</option>{% endfor %}
+            </select>
+            {% if suggested_part %}<span class="field-hint">Komponentin öz ehtiyat hissəsi (<span class="mono">{{ suggested_part }}</span>) əvvəlcədən seçilib.</span>{% endif %}
+          </div>
+          <div class="field">
+            <label for="take-qty">Miqdar</label>
+            <input id="take-qty" name="miqdar" type="number" min="0" step="any" value="1" required>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg> Hissə götür</button>
+        </div>
+      </form>
+    {% endif %}
+  </div>
 {% endif %}

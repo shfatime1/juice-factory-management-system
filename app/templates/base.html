@@ -3,44 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Şirə zavodu platforması{% endblock %}</title>
+  <title>{% block title %}{% if self.page_title() | trim %}{{ self.page_title() | trim }} · {% endif %}{{ plant_name }}{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='platform.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}" type="image/svg+xml">
+  {% block head %}{% endblock %}
 </head>
-<body>
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="brand" href="{{ url_for('home') }}">Şirə zavodu</a>
-      {# D4 supplies the signed-in account and navigation allowed for its role. #}
-      {% if account %}
-        <nav aria-label="Əsas menyu">
-          <a href="{{ url_for('home') }}">Ana panel</a>
-          {% for item in navigation | default([]) %}
-            {% if item.url %}
-            <a href="{{ item.url }}">{{ item.label }}</a>
-            {% else %}
-            <span title="Bu bölmə hələ hazırlanmayıb">{{ item.label }} (tezliklə)</span>
-            {% endif %}
-          {% endfor %}
-        </nav>
-        <div class="account">
-          <span>{{ account.name }} · {{ account.role }}</span>
-          {% if logout_url %}
-            <form method="post" action="{{ logout_url }}">
-              {% if csrf_token is defined %}
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-              {% endif %}
-              <button type="submit">Çıxış</button>
-            </form>
-          {% endif %}
-        </div>
-      {% else %}
-        <a class="header-link" href="{{ url_for('login') }}">Daxil ol</a>
-      {% endif %}
+<body class="{% block body_class %}{% endblock %}">
+{% include "_icons.html" %}
+{% block body %}
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Yan menyu">
+    <a class="brand" href="{{ url_for('home') }}">
+      <img class="brand-mark" src="{{ url_for('static', filename='logo.svg') }}" alt="" width="40" height="40">
+      <span><span class="brand-name">{{ plant_name }}</span><span class="brand-sub">İdarəetmə platforması</span></span>
+    </a>
+    {% if account %}
+    <nav class="nav" aria-label="Əsas menyu">
+      {% set ns = namespace(group=None) %}
+      {% for item in navigation | default([]) %}
+        {% if item.group != ns.group %}{% set ns.group = item.group %}<div class="nav-group">{{ item.group }}</div>{% endif %}
+        <a class="nav-link{% if item.active %} is-active{% endif %}" href="{{ item.url }}"{% if item.module %} data-module="{{ item.module }}"{% endif %}{% if item.title %} title="{{ item.title }}" aria-label="{{ item.title }}"{% endif %}{% if item.active %} aria-current="page"{% endif %}>
+          <svg class="icon" aria-hidden="true"><use href="#i-{{ item.icon or 'dot' }}"/></svg><span class="nav-text">{{ item.label }}</span>{% if item.badge %}<span class="nav-badge">{{ item.badge }}</span>{% endif %}
+        </a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <span class="avatar" aria-hidden="true">{{ account.initials }}</span>
+        <span style="min-width:0">
+          <span class="user-name" title="{{ account.name }}">{{ account.name }}</span>
+          <span class="user-role" style="display:block">{{ account.position }}{% if account.team %} · {{ account.team }} briqadası{% endif %}</span>
+        </span>
+        {% if logout_url %}
+        <form method="post" action="{{ logout_url }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="logout-btn" type="submit" title="Çıxış" aria-label="Çıxış"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg></button>
+        </form>
+        {% endif %}
+      </div>
     </div>
-  </header>
-  <main class="page" id="main">
-    {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
-    {% block content %}{% endblock %}
-  </main>
+    {% else %}
+    <div class="sidebar-footer"><a class="btn btn-primary btn-block" href="{{ url_for('login') }}">Daxil ol</a></div>
+    {% endif %}
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" type="button" id="menu-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Menyu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <div class="topbar-title">
+        <span class="crumb">{{ plant_name }}</span>
+        {% if self.page_title() | trim %}<span class="sep" aria-hidden="true">/</span><span>{{ self.page_title() | trim }}</span>{% endif %}
+      </div>
+      <div class="topbar-right">
+        {% if account %}
+          {% if shift_chip %}
+            <a class="chip" href="{{ shift_chip.url }}" title="{{ shift_chip.title }}"><span class="chip-dot{% if shift_chip.state == 'off' %} is-off{% elif shift_chip.state == 'warn' %} is-warn{% endif %}" aria-hidden="true"></span><span class="chip-text">{{ shift_chip.label }}</span></a>
+          {% endif %}
+          {% if alerts_url %}
+            <a class="icon-btn" href="{{ alerts_url }}" title="Xəbərdarlıqlar" aria-label="Xəbərdarlıqlar{% if alert_count %}: {{ alert_count }}{% endif %}"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>{% if alert_count %}<span class="count">{{ alert_count }}</span>{% endif %}</a>
+          {% endif %}
+        {% else %}
+          <a class="btn btn-sm" href="{{ url_for('login') }}">Daxil ol</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="page" id="main">
+      {% set messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-list">
+          {% for message in messages %}<div class="alert alert-ok" role="status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>{{ message }}</span></div>{% endfor %}
+        </div>
+      {% endif %}
+      {% block page_header %}
+        {% if self.page_title() | trim %}
+        <header class="page-header">
+          <div>
+            {% block breadcrumbs %}{% endblock %}
+            <h1>{{ self.page_title() | trim }}</h1>
+            {% if self.page_subtitle() | trim %}<p class="page-subtitle">{{ self.page_subtitle() | trim }}</p>{% endif %}
+          </div>
+          {% if self.page_actions() | trim %}<div class="page-actions">{{ self.page_actions() }}</div>{% endif %}
+        </header>
+        {% endif %}
+      {% endblock %}
+      {% if false %}{# Blok tərifləri: yalnız self.page_title() və s. ilə oxunur, burada çap olunmur. #}
+        {% block page_title %}{% endblock %}{% block page_subtitle %}{% endblock %}{% block page_actions %}{% endblock %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<script>
+  (function () {
+    var button = document.getElementById('menu-toggle'), sidebar = document.getElementById('sidebar');
+    if (!button || !sidebar) return;
+    button.addEventListener('click', function () {
+      var open = sidebar.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    function close() { sidebar.classList.remove('is-open'); button.setAttribute('aria-expanded', 'false'); }
+    document.addEventListener('click', function (event) {
+      if (sidebar.classList.contains('is-open') && !sidebar.contains(event.target) && !button.contains(event.target)) close();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && sidebar.classList.contains('is-open')) { close(); button.focus(); }
+    });
+  })();
+</script>
+{% endblock %}
+{% block scripts %}{% endblock %}
 </body>
 </html>

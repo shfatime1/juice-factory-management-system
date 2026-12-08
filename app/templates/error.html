@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} · {{ plant_name }}{% endblock %}
+{% block page_header %}{% endblock %}
+
+{% block content %}
+  <section class="error-page">
+    <div class="error-code" aria-hidden="true">{{ code }}</div>
+    <h1>{{ title }}</h1>
+    <p class="muted" style="margin-top:.75rem">{{ description }}</p>
+    <div class="btn-group" style="justify-content:center;margin-top:1.25rem">
+      <a class="btn btn-primary" href="{{ url_for('home') }}"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg> Ana panel</a>
+      <a class="btn" href="javascript:history.back()">Geri qayıt</a>
+    </div>
+  </section>
+{% endblock %}

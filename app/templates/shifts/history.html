@@ -1,24 +1,30 @@
 {% extends "base.html" %}
 
-{% block title %}Növbə tarixçəsi · Şirə zavodu{% endblock %}
+{% block page_title %}Növbə tarixçəsi{% endblock %}
+{% block page_subtitle %}Bütün növbələr, ən yenisi yuxarıda. Təhvil verilmiş növbələrin təhvil vərəqinə keçid var.{% endblock %}
+{% block breadcrumbs %}<nav class="breadcrumbs" aria-label="Yol"><a href="{{ url_for('shifts.panel') }}">Növbə paneli</a><span class="sep">/</span><span>Tarixçə</span></nav>{% endblock %}
+{% block page_actions %}<a class="btn" href="{{ url_for('shifts.panel') }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Növbə paneli</a>{% endblock %}
 
 {% block content %}
-  <section class="shift-section">
-    <h1>Növbə tarixçəsi</h1>
-    <div class="shift-table">
+  {% set status_labels = {'aciq': 'Açıq', 'tehvil_gozleyir': 'Təhvil gözləyir', 'baglandi': 'Bağlandı'} %}
+  {% if shifts %}
+    <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">Briqada</th><th scope="col">Başlama</th><th scope="col">Bitmə</th><th scope="col">Status</th><th scope="col">Təhvil</th></tr></thead>
         <tbody>
           {% for shift in shifts %}
-            <tr>
-              <td>{{ shift.team }}</td><td>{{ shift.starts_at }}</td><td>{{ shift.ends_at or '—' }}</td><td>{{ shift.status }}</td>
-              <td>{% if shift.url %}<a href="{{ shift.url }}">Təhvilə bax</a>{% else %}—{% endif %}</td>
+            <tr{% if shift.status == 'baglandi' %} class="row-muted"{% endif %}>
+              <td><strong>{{ shift.team }}</strong> briqadası</td>
+              <td>{{ shift.starts_at | replace('T', ' ') | truncate(16, True, '') }}</td>
+              <td>{% if shift.ends_at %}{{ shift.ends_at | replace('T', ' ') | truncate(16, True, '') }}{% else %}—{% endif %}</td>
+              <td><span class="badge badge-{{ shift.status }}">{{ status_labels.get(shift.status, shift.status) }}</span></td>
+              <td>{% if shift.url %}<a href="{{ shift.url }}">Təhvilə bax <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>{% else %}<span class="muted">—</span>{% endif %}</td>
             </tr>
-          {% else %}
-            <tr><td colspan="5">Növbə tarixçəsi boşdur.</td></tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
-  </section>
+  {% else %}
+    <div class="empty"><strong>Növbə tarixçəsi boşdur</strong>İlk növbə açıldıqdan sonra burada görünəcək.</div>
+  {% endif %}
 {% endblock %}

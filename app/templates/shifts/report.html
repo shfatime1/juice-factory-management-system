@@ -1,98 +1,175 @@
 {% extends "base.html" %}
 
-{% block title %}Növbə hesabatı · Şirə zavodu{% endblock %}
-
-{% block content %}
+{% block head %}
   <style>
-    .report h2 { margin-top: 1.5rem; }
-    .report .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .5rem 1rem; margin: 0 0 1rem; }
-    .report .meta dt { font-size: .85rem; opacity: .7; }
-    .report .meta dd { margin: 0; font-weight: 600; }
-    .report .sum { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: .5rem 0 1rem; }
     @media print {
-      .site-header, .no-print { display: none !important; }
-      .report { max-width: none; }
-      .shift-table { overflow: visible; }
-      body { background: #fff; }
+      .breadcrumbs, .page-subtitle { display: none !important; }
+      .page-header { margin-bottom: 1rem; }
+      .grid { gap: .75rem; }
+      .card, .table-wrap { break-inside: avoid; }
+      .kpi::after { display: none; }
+      a { color: inherit; text-decoration: none; }
     }
   </style>
-  <section class="shift-section report">
-    <p class="no-print"><a href="{{ url_for('reports.index') }}">← Bütün hesabatlar</a>
-      · <button type="button" onclick="window.print()">Çap et</button></p>
-    <h1>Növbə hesabatı</h1>
-    <dl class="meta">
+{% endblock %}
+
+{% block page_title %}Növbə hesabatı{% endblock %}
+{% block page_subtitle %}Növbə №{{ report.shift.id }} · {{ report.shift.team }} briqadası · {{ report.shift.start | replace('T', ' ') | truncate(16, True, '') }}{% if report.shift.end %} — {{ report.shift.end | replace('T', ' ') | truncate(16, True, '') }}{% endif %}{% endblock %}
+{% block breadcrumbs %}<nav class="breadcrumbs" aria-label="Yol"><a href="{{ url_for('reports.index') }}">Növbə hesabatları</a><span class="sep">/</span><span>Növbə №{{ report.shift.id }}</span></nav>{% endblock %}
+{% block page_actions %}
+  <a class="btn no-print" href="{{ url_for('reports.index') }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Bütün hesabatlar</a>
+  <button class="btn btn-primary no-print" type="button" onclick="window.print()"><svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg> Çap et</button>
+{% endblock %}
+
+{% block content %}
+  <section class="card is-accent">
+    <div class="card-header">
+      <h2>Növbə məlumatları</h2>
+      <span class="badge {% if report.shift.status == 'Açıq' %}badge-aciq{% elif report.shift.status == 'Təhvil gözləyir' %}badge-tehvil_gozleyir{% elif report.shift.status == 'Bağlandı' %}badge-baglandi{% else %}badge-muted{% endif %}">{{ report.shift.status }}</span>
+    </div>
+    <dl class="dl-grid">
       <div><dt>Briqada</dt><dd>{{ report.shift.team }}</dd></div>
       <div><dt>Növbə rəisi</dt><dd>{{ report.shift.leader or '—' }}</dd></div>
-      <div><dt>Başlama</dt><dd>{{ report.shift.start }}</dd></div>
-      <div><dt>Bitmə</dt><dd>{{ report.shift.end or '—' }}</dd></div>
+      <div><dt>Başlama</dt><dd>{{ report.shift.start | replace('T', ' ') | truncate(16, True, '') }}</dd></div>
+      <div><dt>Bitmə</dt><dd>{% if report.shift.end %}{{ report.shift.end | replace('T', ' ') | truncate(16, True, '') }}{% else %}—{% endif %}</dd></div>
       <div><dt>Status</dt><dd>{{ report.shift.status }}</dd></div>
     </dl>
-    <p class="sum">
-      <span>Qəbul edilən post: <b>{{ report.accepted }}/{{ report.posts|length }}</b></span>
-      <span>Açılan nasazlıq: <b>{{ report.opened }}</b></span>
-      <span>Bağlanan nasazlıq: <b>{{ report.closed }}</b></span>
-      <span>Dayanma (bağlananlar): <b>{{ report.downtime|int }} dəq</b></span>
-      {% if report.handover %}<span>İstehsal: <b>{{ report.handover.istehsal }} butulka</b></span>{% endif %}
-    </p>
+  </section>
 
-    <h2>Postlar</h2>
-    <div class="shift-table">
+  <div class="grid grid-4" style="margin-top:1.25rem">
+    <div class="kpi {% if report.accepted == report.posts|length %}is-ok{% else %}is-warn{% endif %}">
+      <span class="kpi-label">Qəbul edilən post</span>
+      <span class="kpi-value">{{ report.accepted }}<span class="muted" style="font-size:1rem;font-weight:600"> / {{ report.posts|length }}</span></span>
+      <span class="kpi-note">çeklisti doldurulmuş postlar</span>
+    </div>
+    <div class="kpi {% if report.opened %}is-danger{% else %}is-plain{% endif %}">
+      <span class="kpi-label">Açılan nasazlıq</span>
+      <span class="kpi-value">{{ report.opened }}</span>
+      <span class="kpi-note">bu növbədə qeydə alınıb</span>
+    </div>
+    <div class="kpi is-info">
+      <span class="kpi-label">Bağlanan nasazlıq</span>
+      <span class="kpi-value">{{ report.closed }}</span>
+      <span class="kpi-note">bu növbədə bağlanıb</span>
+    </div>
+    <div class="kpi {% if report.downtime %}is-warn{% else %}is-ok{% endif %}">
+      <span class="kpi-label">Dayanma (bağlananlar)</span>
+      <span class="kpi-value">{{ report.downtime|int }}<span class="muted" style="font-size:1rem;font-weight:600"> dəq</span></span>
+      <span class="kpi-note">bağlanan nasazlıqlar üzrə</span>
+    </div>
+    {% if report.handover %}
+      <div class="kpi">
+        <span class="kpi-label">İstehsal</span>
+        <span class="kpi-value">{{ report.handover.istehsal }}<span class="muted" style="font-size:1rem;font-weight:600"> butulka</span></span>
+        <span class="kpi-note">təhvil vərəqinə əsasən</span>
+      </div>
+    {% endif %}
+  </div>
+
+  <section class="card is-tight" style="margin-top:1.25rem">
+    <div class="card-header">
+      <h2>Postlar</h2>
+      <span class="muted">Qəbul edən işçilər və “Yox” cavablı bəndlər</span>
+    </div>
+    <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">Post</th><th scope="col">Qəbul edən</th><th scope="col">Uyğunsuzluqlar ("Yox")</th></tr></thead>
         <tbody>
           {% for post in report.posts %}
-            <tr>
+            <tr{% if not post.people and post.kod == 'P10' %} class="row-muted"{% endif %}>
               <td>{{ post.kod }} · {{ post.ad }}</td>
-              <td>{% if post.people %}{{ post.people|join(', ') }}{% elif post.kod == 'P10' %}Bu növbədə işləmir{% else %}Qəbul edilməyib{% endif %}</td>
-              <td>{% if post.problems %}<ul>{% for p in post.problems %}<li>{{ p.bend }}: {{ p.qeyd }}</li>{% endfor %}</ul>{% else %}—{% endif %}</td>
+              <td>
+                {% if post.people %}{{ post.people|join(', ') }}
+                {% elif post.kod == 'P10' %}<span class="badge badge-muted no-dot">Bu növbədə işləmir</span>
+                {% else %}<span class="badge badge-warn">Qəbul edilməyib</span>{% endif %}
+              </td>
+              <td>
+                {% if post.problems %}
+                  <ul>{% for p in post.problems %}<li><span class="text-danger">{{ p.bend }}</span>{% if p.qeyd %}: {{ p.qeyd }}{% endif %}</li>{% endfor %}</ul>
+                {% else %}<span class="text-ok">—</span>{% endif %}
+              </td>
             </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
+  </section>
 
-    {% if report.notes %}
-      <h2>Laboratoriya qeydləri</h2>
-      <ul>{% for note in report.notes %}<li>{{ note.vaxt }} · {{ note.details }}</li>{% endfor %}</ul>
+  {% if report.notes %}
+    <section class="card">
+      <div class="card-header">
+        <h2>Laboratoriya qeydləri</h2>
+        <span class="badge badge-muted no-dot">{{ report.notes | length }}</span>
+      </div>
+      <ul class="timeline">
+        {% for note in report.notes %}
+          <li><span class="when">{{ note.vaxt | replace('T', ' ') | truncate(16, True, '') }}</span><span>{{ note.details }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <section class="card is-tight">
+    <div class="card-header">
+      <h2>Nasazlıqlar</h2>
+      <span class="muted">Bu növbədə açılan və ya bağlanan nasazlıqlar</span>
+    </div>
+    {% if report.faults %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">№</th><th scope="col">Qurğu</th><th scope="col">Növ</th><th scope="col">Açan</th><th scope="col">Texnik</th><th scope="col">Status</th><th scope="col" class="num">Dayanma</th><th scope="col">Bu növbədə</th></tr></thead>
+          <tbody>
+            {% for f in report.faults %}
+              <tr>
+                <td class="mono">{{ f.id }}</td>
+                <td><span class="mono">{{ f.qurgu_tag }}</span>{% if f.tesvir %}<br><small class="muted">{{ f.tesvir }}</small>{% endif %}</td>
+                <td>{{ f.nov_adi or f.nov_kodu }}</td>
+                <td>{{ f.acan_ad or '—' }}</td>
+                <td>{{ f.texnik_ad or '—' }}</td>
+                <td><span class="badge badge-{{ f.status }}">{{ f.status_ad }}</span></td>
+                <td class="num">{% if f.dayanma_deq is not none %}{{ f.dayanma_deq|int }} dəq{% elif f.dayanma == 'he' %}var{% else %}—{% endif %}</td>
+                <td>{% if f.opened_here and f.closed_here %}açıldı, bağlandı{% elif f.opened_here %}açıldı{% else %}bağlandı{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div style="padding:0 1.25rem 1.25rem"><div class="empty"><strong>Bu növbədə nasazlıq olmayıb</strong>Açılan və ya bağlanan nasazlıq qeydə alınmayıb.</div></div>
     {% endif %}
+  </section>
 
-    <h2>Nasazlıqlar</h2>
-    <div class="shift-table">
-      <table>
-        <thead><tr><th scope="col">№</th><th scope="col">Qurğu</th><th scope="col">Növ</th><th scope="col">Açan</th><th scope="col">Texnik</th><th scope="col">Status</th><th scope="col">Dayanma</th><th scope="col">Bu növbədə</th></tr></thead>
-        <tbody>
-          {% for f in report.faults %}
-            <tr>
-              <td>{{ f.id }}</td><td>{{ f.qurgu_tag }}</td><td>{{ f.nov_adi or f.nov_kodu }}</td>
-              <td>{{ f.acan_ad or '—' }}</td><td>{{ f.texnik_ad or '—' }}</td><td>{{ f.status_ad }}</td>
-              <td>{% if f.dayanma_deq is not none %}{{ f.dayanma_deq|int }} dəq{% elif f.dayanma == 'he' %}var{% else %}—{% endif %}</td>
-              <td>{% if f.opened_here and f.closed_here %}açıldı, bağlandı{% elif f.opened_here %}açıldı{% else %}bağlandı{% endif %}</td>
-            </tr>
-          {% else %}
-            <tr><td colspan="8">Bu növbədə nasazlıq olmayıb.</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
+  <section class="card">
+    <div class="card-header">
+      <h2>Növbə təhvili</h2>
+      {% if report.handover %}
+        {% if report.handover.tesdiq %}<span class="badge badge-ok">Qəbul edildi</span>{% else %}<span class="badge badge-warn">Qəbul gözlənilir</span>{% endif %}
+      {% endif %}
     </div>
-
-    <h2>Növbə təhvili</h2>
     {% if report.handover %}
-      <dl class="meta">
+      <dl class="dl-grid">
         <div><dt>Təhvil verən</dt><dd>{{ report.handover.veren or '—' }}</dd></div>
         <div><dt>Təhvil alan</dt><dd>{{ report.handover.qebul or 'Gözlənilir' }}</dd></div>
         <div><dt>Növbəti briqada</dt><dd>{{ report.handover.novbeti }}</dd></div>
         <div><dt>İstehsal</dt><dd>{{ report.handover.istehsal }} butulka</dd></div>
         <div><dt>Dayanmalar</dt><dd>{{ report.handover.dayanma }} dəq</dd></div>
+        <div><dt>Təhvil vaxtı</dt><dd>{% if report.handover.vaxt %}{{ report.handover.vaxt | replace('T', ' ') | truncate(16, True, '') }}{% else %}—{% endif %}</dd></div>
       </dl>
-      <p><b>Növbəti növbəyə qeyd:</b> {{ report.handover.qeyd or '—' }}</p>
-      <p><b>Yarımçıq işlər:</b> {{ report.handover.yarimciq or '—' }}</p>
-      <p><b>Təhvil zamanı açıq nasazlıqlar:</b>
-        {% if report.handover.open_faults %}
-          <ul>{% for f in report.handover.open_faults %}<li>{{ f.label }}</li>{% endfor %}</ul>
-        {% else %}yoxdur{% endif %}
-      </p>
+      <hr>
+      <dl class="dl-grid">
+        <div><dt>Növbəti növbəyə qeyd</dt><dd>{{ report.handover.qeyd or '—' }}</dd></div>
+        <div><dt>Yarımçıq işlər</dt><dd>{{ report.handover.yarimciq or '—' }}</dd></div>
+        <div>
+          <dt>Təhvil zamanı açıq nasazlıqlar</dt>
+          <dd>
+            {% if report.handover.open_faults %}
+              <ul style="margin:0;padding-inline-start:1.1rem">{% for f in report.handover.open_faults %}<li>{{ f.label }}</li>{% endfor %}</ul>
+            {% else %}yoxdur{% endif %}
+          </dd>
+        </div>
+      </dl>
     {% else %}
-      <p>Bu növbə üçün təhvil hələ verilməyib.</p>
+      <div class="empty"><strong>Təhvil hələ verilməyib</strong>Növbə rəisi təhvili göndərdikdən sonra məlumat burada görünəcək.</div>
     {% endif %}
   </section>
 {% endblock %}

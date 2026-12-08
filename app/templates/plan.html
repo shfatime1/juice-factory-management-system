@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block page_title %}Zavod planı{% endblock %}
+{% block page_subtitle %}İzahlı plan: zonaya toxunun, kart CSV fayllarından yığılır. Nasazlıq və növbə vəziyyəti canlı yenilənir.{% endblock %}
+{% block page_actions %}
+  <a class="btn" href="{{ frame_url }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg> Yeni pəncərədə aç</a>
+{% endblock %}
+
+{% block content %}
+  <iframe class="plan-frame" src="{{ frame_url }}" title="Zavod planı"></iframe>
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block page_title %}{% if mode == 'create' %}Yeni istifadəçi{% else %}{{ user.ad }}{% endif %}{% endblock %}
+{% block page_subtitle %}{% if mode == 'create' %}Hesab yaradın, vəzifəni seçin; rol vəzifədən avtomatik gəlir. Parolu indi və ya sonra təyin edə bilərsiniz.{% else %}<span class="mono">{{ user.login }}</span> · {{ user.vezife_adi or user.vezife_kodu }}{% if user.briqada %} · {{ user.briqada }} briqadası{% endif %}{% endif %}{% endblock %}
+{% block breadcrumbs %}
+  <nav class="breadcrumbs" aria-label="Yol"><a href="{{ url_for('admin.index') }}">İstifadəçilər</a><span class="sep">/</span><span>{% if mode == 'create' %}Yeni{% else %}{{ user.login }}{% endif %}</span></nav>
+{% endblock %}
+{% block page_actions %}
+  {% if mode == 'edit' %}
+    {% if user.aktiv %}<span class="badge badge-ok">Aktiv</span>{% else %}<span class="badge badge-danger">Bloklanıb</span>{% endif %}
+    {% if user.parol_hash %}<span class="badge badge-ok">Parol var</span>{% else %}<span class="badge badge-warn">Parol yoxdur</span>{% endif %}
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if error %}
+    <div class="alert alert-danger" role="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>{{ error }}</span></div>
+  {% endif %}
+
+  <div class="grid grid-2">
+    <section class="card">
+      <div class="card-header"><h2>{% if mode == 'create' %}Hesab məlumatı{% else %}Məlumat{% endif %}</h2>{% if mode == 'edit' and is_self %}<span class="badge badge-info">Sizin hesabınız</span>{% endif %}</div>
+      {% if mode == 'edit' and blockers %}
+        <div class="alert alert-warn" role="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <span>Vəzifə və briqada hələ dəyişdirilə bilmir, hesab bloklana bilmir: <ul>{% for reason in blockers %}<li>{{ reason }}</li>{% endfor %}</ul></span></div>
+      {% endif %}
+      <form method="post" class="form" action="{{ url_for('admin.create') if mode == 'create' else url_for('admin.edit', user_id=user.id) }}" id="user-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if mode == 'create' %}
+          <div class="field">
+            <label for="login">İstifadəçi adı</label>
+            <input id="login" name="login" value="{{ form.get('login', '') }}" autocomplete="off" autocapitalize="none" spellcheck="false" pattern="[a-z][a-z0-9_.\-]{2,31}" required>
+            <span class="field-hint">Kiçik latın hərfləri, rəqəm, _ . - (3–32 simvol). Sonradan dəyişmir.</span>
+          </div>
+        {% endif %}
+        <div class="field">
+          <label for="ad">Ad soyad</label>
+          <input id="ad" name="ad" value="{{ form.get('ad', '') }}" maxlength="80" required{% if mode == 'edit' and not can_write %} readonly{% endif %}>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="vezife_kodu">Vəzifə</label>
+            <select id="vezife_kodu" name="vezife_kodu" required{% if mode == 'edit' and not can_write %} disabled{% endif %}>
+              <option value="">Seçin</option>
+              {% for position in positions %}
+                <option value="{{ position.kod }}" data-role="{{ position.platforma_rolu }}" data-team="{{ 'he' if position.platforma_rolu in team_roles else 'yox' }}"{% if form.get('vezife_kodu') == position.kod %} selected{% endif %}>{{ position.ad }} ({{ position.platforma_rolu }})</option>
+              {% endfor %}
+            </select>
+            <span class="field-hint">Rol və səlahiyyətlər vəzifədən gəlir (03_vezifeler.csv).</span>
+          </div>
+          <div class="field">
+            <label for="briqada">Briqada</label>
+            <select id="briqada" name="briqada"{% if mode == 'edit' and not can_write %} disabled{% endif %}>
+              <option value="">— (gündüz vəzifəsi)</option>
+              {% for team in teams %}<option value="{{ team }}"{% if form.get('briqada') == team %} selected{% endif %}>{{ team }}</option>{% endfor %}
+            </select>
+            <span class="field-hint" id="team-hint">Növbəli vəzifələr üçün məcburidir.</span>
+          </div>
+        </div>
+        {% if mode == 'create' %}
+          <div class="form-row">
+            <div class="field">
+              <label for="parol">Parol (ixtiyari)</label>
+              <input id="parol" name="parol" type="password" autocomplete="new-password" minlength="8">
+            </div>
+            <div class="field">
+              <label for="parol2">Parolu təkrar</label>
+              <input id="parol2" name="parol2" type="password" autocomplete="new-password" minlength="8">
+            </div>
+          </div>
+          <span class="field-hint">Ən azı 8 simvol. Boş qalsa, hesab yaradılır, amma parol təyin olunana qədər giriş edə bilmir.</span>
+        {% endif %}
+        {% if mode == 'create' or can_write %}
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">{% if mode == 'create' %}Hesabı yarat{% else %}Yadda saxla{% endif %}</button>
+            <a class="btn btn-ghost" href="{{ url_for('admin.index') }}">Ləğv et</a>
+          </div>
+        {% endif %}
+      </form>
+    </section>
+
+    {% if mode == 'edit' %}
+      <div>
+        {% if can_write %}
+        <section class="card">
+          <div class="card-header"><h2>Parol</h2></div>
+          <p class="muted">Yeni parol iki dəfə yazılır və ekranda görünmür. Köhnə parol dərhal keçərsiz olur.</p>
+          <form method="post" class="form" action="{{ url_for('admin.set_password', user_id=user.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-row">
+              <div class="field"><label for="yeni-parol">Yeni parol</label><input id="yeni-parol" name="parol" type="password" autocomplete="new-password" minlength="8" required></div>
+              <div class="field"><label for="yeni-parol2">Təkrar</label><input id="yeni-parol2" name="parol2" type="password" autocomplete="new-password" minlength="8" required></div>
+            </div>
+            <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg> Parolu təyin et</button>
+          </form>
+        </section>
+
+        <section class="card {{ 'is-warn' if user.aktiv else '' }}">
+          <div class="card-header"><h2>Hesabın vəziyyəti</h2></div>
+          {% if user.aktiv %}
+            <p class="muted">Bloklanmış istifadəçi daxil ola bilmir; açıq sessiyası növbəti sorğuda bağlanır. Tarixçədəki qeydləri qalır.</p>
+          {% else %}
+            <p class="muted">Hesab bloklanıb. Blok götürüləndə istifadəçi mövcud parolu ilə yenidən daxil ola bilər.</p>
+          {% endif %}
+          <form method="post" action="{{ url_for('admin.toggle', user_id=user.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% if is_self %}
+              <button class="btn" type="button" disabled title="Öz hesabınızı bloklaya bilməzsiniz"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Blokla</button>
+            {% elif user.aktiv %}
+              <button class="btn btn-danger" type="submit"{% if blockers %} disabled title="Açıq işlər var"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Hesabı blokla</button>
+            {% else %}
+              <button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-unlock"/></svg> Bloku götür</button>
+            {% endif %}
+          </form>
+        </section>
+        {% endif %}
+
+        <section class="card">
+          <div class="card-header"><h2>Bu hesab üzrə dəyişikliklər</h2><a class="btn btn-sm" href="{{ url_for('admin.journal') }}">Bütün jurnal</a></div>
+          {% if events %}
+            <ul class="timeline">
+              {% for event in events %}
+                <li><span class="when">{{ event.vaxt | replace('T', ' ') | truncate(16, True, '') }}</span>
+                  <span><strong>{{ action_labels.get(event.action, event.action) }}</strong>{% if event.details %} · {{ event.details }}{% endif %}
+                    <span class="muted">· {{ event.admin_ad or '—' }}</span></span></li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="muted" style="margin:0">Hələ qeyd yoxdur. Hesab 13_istifadeciler.csv-dən yüklənib.</p>
+          {% endif %}
+        </section>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var form = document.getElementById('user-form'); if (!form) return;
+    var position = form.elements.vezife_kodu, team = form.elements.briqada, hint = document.getElementById('team-hint');
+    function sync() {
+      var option = position.selectedOptions[0];
+      var needsTeam = option && option.dataset.team === 'he';
+      team.required = !!needsTeam;
+      if (!needsTeam && option && option.value) team.value = '';
+      hint.textContent = needsTeam ? 'Bu vəzifə növbəlidir: A, B və ya C seçin.' : 'Gündüz vəzifəsi: briqada seçilmir.';
+      if (!option || !option.value) hint.textContent = 'Növbəli vəzifələr üçün məcburidir.';
+    }
+    position.addEventListener('change', sync); sync();
+  })();
+</script>
+{% endblock %}

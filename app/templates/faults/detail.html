@@ -1,67 +1,109 @@
 {% extends "base.html" %}
-{% block title %}Nasazlıq #{{ fault.id }} · Şirə zavodu{% endblock %}
+{% block page_title %}Nasazlıq #{{ fault.id }}{% endblock %}
+{% block page_subtitle %}{{ fault.nov_adi or 'Nasazlıq' }}{% if fault.qurgu_tag %} · {{ fault.qurgu_tag }}{% endif %}{% endblock %}
+{% block breadcrumbs %}<nav class="breadcrumbs" aria-label="Yol"><a href="{{ url_for('fault_pages.index') }}">Nasazlıqlar</a><span class="sep">/</span><span>#{{ fault.id }}</span></nav>{% endblock %}
+{% block page_actions %}
+  <span class="badge badge-{{ fault.status }}">{{ statuses.get(fault.status, fault.status or '—') }}</span>
+  <a class="btn" href="{{ url_for('fault_pages.index') }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Nasazlıqlara qayıt</a>
+{% endblock %}
 {% block content %}
-  <section class="shift-section">
-    <a class="shift-action" href="{{ url_for('fault_pages.index') }}">Nasazlıqlara qayıt</a>
-    <h1>Nasazlıq #{{ fault.id }}</h1>
-    <p><strong>{{ statuses.get(fault.status, fault.status or '—') }}</strong> · {{ fault.nov_adi or 'Nasazlıq' }}</p>
-    <dl>
-      <dt>Zona və qurğu</dt><dd>{{ fault.zona_kodu or '—' }} · {{ fault.qurgu_tag or '—' }}</dd>
-      <dt>Komponent</dt><dd>{{ fault.komponent_tag or '—' }}</dd>
-      <dt>Təsvir</dt><dd>{{ fault.tesvir or '—' }}</dd>
-      <dt>Dayanma</dt><dd>{{ {'he': 'Hə', 'yox': 'Yox'}.get(fault.dayanma, fault.dayanma or '—') }}</dd>
-      <dt>Açan şəxs</dt><dd>{{ fault.acan_ad or '—' }}</dd>
-      <dt>Məsul texnik</dt><dd>{{ fault.texnik_ad or '—' }}{% if fault.kime_oturulur %} · {{ fault.kime_oturulur }}{% endif %}</dd>
-      <dt>Açılma vaxtı</dt><dd>{{ fault.acilma or '—' }}</dd>
+  <div class="card">
+    <div class="card-header">
+      <h2>Kart məlumatları</h2>
+      {% if fault.dayanma == 'he' %}<span class="badge badge-danger">Dayanma var</span>{% elif fault.dayanma == 'yox' %}<span class="badge badge-muted no-dot">Dayanma yoxdur</span>{% endif %}
+    </div>
+    <dl class="dl-grid">
+      <div><dt>Zona və qurğu</dt><dd><span class="mono">{{ fault.zona_kodu or '—' }}</span> · <span class="mono">{{ fault.qurgu_tag or '—' }}</span></dd></div>
+      <div><dt>Komponent</dt><dd><span class="mono">{{ fault.komponent_tag or '—' }}</span></dd></div>
+      <div><dt>Dayanma</dt><dd>{{ {'he': 'Hə', 'yox': 'Yox'}.get(fault.dayanma, fault.dayanma or '—') }}</dd></div>
+      <div><dt>Açan şəxs</dt><dd>{{ fault.acan_ad or '—' }}</dd></div>
+      <div><dt>Məsul texnik</dt><dd>{{ fault.texnik_ad or '—' }}{% if fault.kime_oturulur %} <span class="muted">· {{ fault.kime_oturulur }}</span>{% endif %}</dd></div>
+      <div><dt>Açılma vaxtı</dt><dd>{% if fault.acilma %}{{ fault.acilma | replace('T', ' ') | truncate(16, True, '') }}{% else %}—{% endif %}</dd></div>
+      <div style="grid-column:1 / -1"><dt>Təsvir</dt><dd>{{ fault.tesvir or '—' }}</dd></div>
       {% if fault.baglanma %}
-        <dt>Səbəb</dt><dd>{{ fault.sebeb }}</dd>
-        <dt>Görülən iş</dt><dd>{{ fault.gorulen_is }}</dd>
+        <div style="grid-column:1 / -1"><dt>Səbəb</dt><dd>{{ fault.sebeb }}</dd></div>
+        <div style="grid-column:1 / -1"><dt>Görülən iş</dt><dd>{{ fault.gorulen_is }}</dd></div>
         {% set minutes = fault.dayanma_deq %}
-        <dt>Dayanma müddəti</dt><dd>{% if minutes is none %}—{% else %}{{ minutes | int if minutes == (minutes | int) else minutes }} dəq{% endif %}</dd>
-        <dt>Bağlanma vaxtı</dt><dd>{{ fault.baglanma }}</dd>
+        <div><dt>Dayanma müddəti</dt><dd>{% if minutes is none %}—{% else %}{{ minutes | int if minutes == (minutes | int) else minutes }} dəq{% endif %}</dd></div>
+        <div><dt>Bağlanma vaxtı</dt><dd>{{ fault.baglanma | replace('T', ' ') | truncate(16, True, '') }}</dd></div>
       {% endif %}
     </dl>
-    {% if action %}
+  </div>
+
+  {% if action %}
+    <div class="card is-accent">
+      <div class="card-header">
+        <h2>{{ action[1] }}</h2>
+        <span class="muted">Növbəti addım: {{ statuses.get(fault.status, fault.status) }} →
+          {% if action[0] == 'faults.accept' %}Qəbul edildi{% elif action[0] == 'faults.start_work' %}İcrada{% else %}Bağlandı{% endif %}</span>
+      </div>
       <p class="form-error" id="fault-error" role="alert" hidden></p>
-      <form method="post" class="shift-form" action="{{ url_for(action[0], fault_id=fault.id) }}" data-fault-api>
+      <form method="post" class="form" action="{{ url_for(action[0], fault_id=fault.id) }}" data-fault-api>
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         {% if action[0] == 'faults.close' %}
-          <label for="sebeb">Səbəb</label>
-          <textarea id="sebeb" name="sebeb" rows="3" maxlength="2000" required></textarea>
-          <label for="gorulen_is">Görülən iş</label>
-          <textarea id="gorulen_is" name="gorulen_is" rows="3" maxlength="2000" required></textarea>
-          <label for="dayanma_deq">Dayanma müddəti (dəq)</label>
-          <input id="dayanma_deq" name="dayanma_deq" type="number" min="0" max="1000000" step="any"{% if fault.dayanma == 'yox' %} value="0" readonly{% endif %} required>
+          <div class="field">
+            <label for="sebeb">Səbəb</label>
+            <textarea id="sebeb" name="sebeb" rows="3" maxlength="2000" required placeholder="Nasazlığın kök səbəbi"></textarea>
+          </div>
+          <div class="field">
+            <label for="gorulen_is">Görülən iş</label>
+            <textarea id="gorulen_is" name="gorulen_is" rows="3" maxlength="2000" required placeholder="Nə dəyişdirildi, nə təmir olundu"></textarea>
+            <span class="field-hint">Bu mətn gələcəkdə oxşar nasazlıqlarda həll kimi göstəriləcək.</span>
+          </div>
+          <div class="field">
+            <label for="dayanma_deq">Dayanma müddəti (dəq)</label>
+            <input id="dayanma_deq" name="dayanma_deq" type="number" min="0" max="1000000" step="any"{% if fault.dayanma == 'yox' %} value="0" readonly{% endif %} required>
+            {% if fault.dayanma == 'yox' %}<span class="field-hint">Nasazlıq dayanmasız açılıb — müddət 0 dəq olaraq qeyd edilir.</span>{% endif %}
+          </div>
+        {% else %}
+          <p class="form-note">Düyməni basdıqda kartın statusu dəyişir və tarixçəyə yazılır.</p>
         {% endif %}
-        <button type="submit" class="primary">{{ action[1] }}</button>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> {{ action[1] }}</button>
+        </div>
       </form>
-      <script src="{{ url_for('static', filename='fault-form.js') }}" defer></script>
-    {% endif %}
-    {% include "anbar/_fault_parts.html" %}
-    {% if fault.status != 'baglandi' %}
-      <h2>Oxşar əvvəlki nasazlıqlar</h2>
+    </div>
+  {% endif %}
+
+  {% include "anbar/_fault_parts.html" %}
+
+  {% if fault.status != 'baglandi' %}
+    <section class="section">
+      <div class="section-title"><h2>Oxşar əvvəlki nasazlıqlar</h2></div>
       {% if similar %}
-        <p>Bağlanmış və baxmaq icazəniz olan nasazlıqlardan seçilib.</p>
-        <ol>
+        <p class="muted">Bağlanmış və baxmaq icazəniz olan nasazlıqlardan seçilib.</p>
+        <div class="grid grid-3">
           {% for item in similar %}
-            <li>
-              <a href="{{ url_for('fault_pages.card', fault_id=item.id) }}">Nasazlıq #{{ item.id }} · {{ item.qurgu_tag }}</a>
-              <span> — oxşarlıq: {{ item.oxsarliq }}%</span>
+            <article class="card">
+              <div class="card-header">
+                <h3><a href="{{ url_for('fault_pages.card', fault_id=item.id) }}">Nasazlıq #{{ item.id }} · <span class="mono">{{ item.qurgu_tag }}</span></a></h3>
+                <span class="badge badge-brand no-dot" title="Oxşarlıq">{{ item.oxsarliq }}%</span>
+              </div>
               <p>{{ item.tesvir }}</p>
-              <p><strong>Səbəb:</strong> {{ item.sebeb or 'Qeyd edilməyib' }}<br>
-                <strong>Görülən iş:</strong> {{ item.gorulen_is or 'Qeyd edilməyib' }}</p>
-            </li>
+              <dl class="dl-grid">
+                <div><dt>Səbəb</dt><dd>{{ item.sebeb or 'Qeyd edilməyib' }}</dd></div>
+                <div><dt>Görülən iş</dt><dd>{{ item.gorulen_is or 'Qeyd edilməyib' }}</dd></div>
+              </dl>
+            </article>
           {% endfor %}
-        </ol>
+        </div>
       {% else %}
-        <p>Göstərilə bilən oxşar bağlı nasazlıq tapılmadı.</p>
+        <div class="empty"><strong>Oxşar nasazlıq yoxdur</strong>Göstərilə bilən oxşar bağlı nasazlıq tapılmadı.</div>
       {% endif %}
-    {% endif %}
-    {% if events %}
-      <h2>Status tarixçəsi</h2>
-      <ul>
-        {% for event in events %}<li>{{ statuses.get(event.status, event.status) }} · {{ event.vaxt }}</li>{% endfor %}
+    </section>
+  {% endif %}
+
+  {% if events %}
+    <div class="card">
+      <div class="card-header"><h2>Status tarixçəsi</h2><span class="muted">{{ events | length }} qeyd</span></div>
+      <ul class="timeline">
+        {% for event in events %}
+          <li><span class="when">{{ (event.vaxt or '—') | replace('T', ' ') | truncate(16, True, '') }}</span><span class="badge badge-{{ event.status }}">{{ statuses.get(event.status, event.status) }}</span></li>
+        {% endfor %}
       </ul>
-    {% endif %}
-  </section>
+    </div>
+  {% endif %}
+{% endblock %}
+{% block scripts %}
+  {% if action %}<script src="{{ url_for('static', filename='fault-form.js') }}" defer></script>{% endif %}
 {% endblock %}

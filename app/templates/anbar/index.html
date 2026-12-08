@@ -1,50 +1,87 @@
 {% extends "base.html" %}
-{% block title %}Anbar qalıqları · Şirə zavodu{% endblock %}
+{% block page_title %}Anbar qalıqları{% endblock %}
+{% block page_subtitle %}Qalıq hərəkətlərin cəmidir: başlanğıc qalıq + mədaxil − məxaric ± inventar düzəlişi.{% endblock %}
+{% block page_actions %}
+  <a class="btn" href="{{ url_for('warehouse.history') }}"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg> Hərəkət tarixçəsi</a>
+  <a class="btn" href="{{ url_for('warehouse.report') }}"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Anbar hesabatı</a>
+  {% if may_receive %}<a class="btn btn-primary" href="{{ url_for('warehouse.receive') }}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Mədaxil / inventar düzəlişi</a>{% endif %}
+{% endblock %}
 {% block content %}
-  <h1>Anbar qalıqları</h1>
-  <p class="form-note">Qalıq hərəkətlərin cəmidir: başlanğıc qalıq + mədaxil − məxaric ± inventar düzəlişi.</p>
   {% if alerts %}
     <div class="form-error" role="alert">
-      <strong>Xəbərdarlıq: {{ alerts | length }} hissənin qalığı minimumdan aşağıdır.</strong>
-      <ul>
-        {% for item in alerts %}
-          <li>{{ item.kod }} · {{ item.ad }}: qalıq {{ item.qaliq }} {{ item.vahid }}, minimum {{ item.min_qaliq | int if item.min_qaliq == (item.min_qaliq | int) else item.min_qaliq }}</li>
-        {% endfor %}
-      </ul>
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <span>
+        <strong>Xəbərdarlıq: {{ alerts | length }} hissənin qalığı minimumdan aşağıdır.</strong>
+        <ul>
+          {% for item in alerts %}
+            <li><a href="{{ url_for('warehouse.history', kod=item.kod) }}">{{ item.kod }}</a> · {{ item.ad }}: qalıq {{ item.qaliq }} {{ item.vahid }}, minimum {{ item.min_qaliq | int if item.min_qaliq == (item.min_qaliq | int) else item.min_qaliq }}</li>
+          {% endfor %}
+        </ul>
+      </span>
     </div>
   {% endif %}
-  <div class="shift-actions">
-    <a class="shift-action" href="{{ url_for('warehouse.history') }}">Hərəkət tarixçəsi</a>
-    <a class="shift-action" href="{{ url_for('warehouse.report') }}">Anbar hesabatı</a>
-    {% if may_receive %}<a class="shift-action" href="{{ url_for('warehouse.receive') }}">Mədaxil / inventar düzəlişi</a>{% endif %}
+
+  {% set low_count = items | selectattr('asagi') | list | length %}
+  <div class="grid grid-3" style="margin-bottom:1.25rem">
+    <div class="kpi is-plain">
+      <span class="kpi-label">Ehtiyat hissə</span>
+      <span class="kpi-value">{{ items | length }}</span>
+      <span class="kpi-note">{% if q or only_low %}filtrə uyğun mövqe{% else %}anbarda qeydiyyatda olan mövqe{% endif %}</span>
+    </div>
+    <div class="kpi {% if low_count %}is-danger{% else %}is-ok{% endif %}">
+      <span class="kpi-label">Minimumdan aşağı</span>
+      <span class="kpi-value">{{ low_count }}</span>
+      <span class="kpi-note">{% if low_count %}sifariş tələb edir{% else %}bütün qalıqlar normadadır{% endif %}</span>
+    </div>
+    <div class="kpi is-info">
+      <span class="kpi-label">Normada</span>
+      <span class="kpi-value">{{ items | length - low_count }}</span>
+      <span class="kpi-note">qalığı minimumdan az olmayan mövqe</span>
+    </div>
   </div>
-  <form class="shift-form" method="get">
-    <label for="q">Axtarış</label>
-    <input type="search" id="q" name="q" value="{{ q }}" placeholder="Kod, ad və ya rəf">
-    <div class="shift-actions">
+
+  <form class="toolbar" method="get">
+    <div class="field is-wide">
+      <label for="q">Axtarış</label>
+      <input type="search" id="q" name="q" value="{{ q }}" placeholder="Kod, ad və ya rəf">
+    </div>
+    <div class="choice-row">
       <label><input type="checkbox" name="asagi" value="1"{% if only_low %} checked{% endif %}> Yalnız minimumdan aşağı</label>
-      <button type="submit">Göstər</button>
-      <a class="shift-action" href="{{ url_for('warehouse.index') }}">Filtrləri təmizlə</a>
+    </div>
+    <div class="toolbar-actions">
+      <button type="submit" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Göstər</button>
+      {% if q or only_low %}<a class="btn btn-ghost" href="{{ url_for('warehouse.index') }}">Filtrləri təmizlə</a>{% endif %}
     </div>
   </form>
+
   {% if items %}
-    <div class="shift-table"><table class="stock-table">
-      <thead><tr><th scope="col">Material</th><th scope="col">Ad</th><th scope="col">Qalıq</th><th scope="col">Vahid</th><th scope="col">Min</th><th scope="col">Max</th><th scope="col">Rəf</th></tr></thead>
+    <div class="table-wrap"><table class="stock-table">
+      <thead><tr>
+        <th scope="col">Material</th>
+        <th scope="col">Ad</th>
+        <th scope="col" class="num">Qalıq</th>
+        <th scope="col">Vahid</th>
+        <th scope="col" class="num">Min</th>
+        <th scope="col" class="num">Max</th>
+        <th scope="col">Vəziyyət</th>
+        <th scope="col">Rəf</th>
+      </tr></thead>
       <tbody>
         {% for item in items %}
           <tr{% if item.asagi %} class="stock-low"{% endif %}>
-            <td><a href="{{ url_for('warehouse.history', kod=item.kod) }}">{{ item.kod }}</a></td>
-            <td>{{ item.ad }}</td>
-            <td>{% if item.asagi %}<strong>{{ item.qaliq }} · minimumdan aşağı</strong>{% else %}{{ item.qaliq }}{% endif %}</td>
+            <td><a class="mono" href="{{ url_for('warehouse.history', kod=item.kod) }}">{{ item.kod }}</a></td>
+            <td>{{ item.ad }}{% if item.kateqoriya %}<br><span class="muted" style="font-size:.85rem">{{ item.kateqoriya }}</span>{% endif %}</td>
+            <td class="num">{% if item.asagi %}<strong>{{ item.qaliq }}</strong>{% else %}{{ item.qaliq }}{% endif %}</td>
             <td>{{ item.vahid }}</td>
-            <td>{{ item.min_qaliq | int if item.min_qaliq == (item.min_qaliq | int) else item.min_qaliq }}</td>
-            <td>{{ item.max_qaliq | int if item.max_qaliq == (item.max_qaliq | int) else item.max_qaliq }}</td>
+            <td class="num">{{ item.min_qaliq | int if item.min_qaliq == (item.min_qaliq | int) else item.min_qaliq }}</td>
+            <td class="num">{{ item.max_qaliq | int if item.max_qaliq == (item.max_qaliq | int) else item.max_qaliq }}</td>
+            <td>{% if item.asagi %}<span class="badge badge-danger">Minimumdan aşağı</span>{% else %}<span class="badge badge-ok">Normada</span>{% endif %}</td>
             <td>{{ item.ref or '—' }}</td>
           </tr>
         {% endfor %}
       </tbody>
     </table></div>
   {% else %}
-    <p>Ehtiyat hissə tapılmadı.</p>
+    <div class="empty"><strong>Ehtiyat hissə tapılmadı.</strong>Axtarış sözünü dəyişin və ya filtrləri təmizləyin.</div>
   {% endif %}
 {% endblock %}
