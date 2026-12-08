@@ -14,7 +14,7 @@ Bu qeyd layihə komandası üçündür. Mentorun yoxlaması zamanı bu nüsxəd�
 - Daxil olmamış ziyarətçi `/login` səhifəsinə yönləndirilir.
 
 ### Admin paneli (istifadəçilər modulu)
-- Yeni blueprint `app/admin.py`, URL prefiksi `/istifadeciler`, səlahiyyət matrisində `istifadeciler` modulu. Yalnız `bas_muhendis` rolu (sistem administratoru, demo bazada `admin` hesabı) aça bilər.
+- Yeni blueprint `app/admin.py`, URL prefiksi `/istifadeciler`, səlahiyyət matrisində `istifadeciler` modulu. Yalnız `admin` rolu (sistem administratoru, demo bazada `admin` hesabı) aça bilər. Baş mühəndis bu bölməni görmür.
 - Səhifələr: filtrli istifadəçi siyahısı, yeni istifadəçi, redaktə (vəzifə, briqada), parol təyini, bloklama/açma, yalnız oxunan səlahiyyət matrisi, dəyişiklik jurnalı.
 - Qaydalar: login şablonu `^[a-z][a-z0-9_.-]{2,31}$`; parol ən azı 8 simvol; növbə rolları üçün briqada məcburidir; öz vəzifənizi dəyişə və özünüzü bloklaya bilməzsiniz; açıq nasazlığı olan texnik və ya açıq növbəsi olan növbə rəisi başqa briqadaya keçirilə və ya bloklana bilməz.
 - Baza: `users.aktiv` sütunu və `user_events` cədvəli (`models.py`-da əlavə edilib; köhnə bazalar ilk istifadədə avtomatik yenilənir).
@@ -22,7 +22,7 @@ Bu qeyd layihə komandası üçündür. Mentorun yoxlaması zamanı bu nüsxəd�
 - Sənəd: `docs/f7_istifadeciler.md`; README-də modul və zavod adı üçün yeni bölmələr var.
 
 ### Parollar necə idarə olunur
-- **Sistem administratoru** (bas_muhendis rolu) bütün istifadəçilərin, o cümlədən öz hesabının parolunu paneldən təyin edir: İdarə paneli → istifadəçi → "Parol" kartı (`/istifadeciler/<id>/parol`). Hər dəyişiklik jurnala yazılır.
+- **Sistem administratoru** (`admin` rolu) bütün istifadəçilərin, o cümlədən öz hesabının parolunu paneldən təyin edir: İstifadəçilər → istifadəçi → "Parol" kartı (`/istifadeciler/<id>/parol`). Hər dəyişiklik jurnala yazılır.
 - Adi istifadəçi öz parolunu özü dəyişə bilmir. Giriş səhifəsində də belə yazılıb: "Parolunuzu unutmusunuz? Sistem administratoru yeni parol təyin edir."
 - Komanda sətri yalnız ilk quraşdırma və ya adminin öz parolunu itirdiyi hal üçündür (panelə girişi olmadıqda):
 
